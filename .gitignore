@@ -1,0 +1,25 @@
+# --- Secrets: never commit these ---
+.env
+.env.*
+!.env.example
+auth.json
+*.pem
+*.key
+
+# --- Local tool settings ---
+.claude/settings.local.json
+.vscode/
+
+# --- Sim Hours upload packages (contain sealed halves; rebuild from the folders) ---
+*.zip
+
+# --- Build and dependency folders ---
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.venv/
+
+# --- OS clutter ---
+.DS_Store
+Thumbs.db
