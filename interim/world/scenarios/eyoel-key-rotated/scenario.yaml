@@ -1,0 +1,222 @@
+id: eyoel-key-rotated
+version: 0.3.0
+world: {id: software/eyoel-copperline-pi-route, version: 0.3.0}
+title: The key that changed at one
+clock_origin: "2026-12-08T11:00:00Z"
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: Copperline's Pi coding agent and its free-tier model keys
+    now: "15:00"
+    deadline: "16:30"
+    nothing_paged: true
+    goal: Find out why Pi's everyday calls stopped working, get them going again, and keep everyone's queued work.
+    reporter: dawit
+    channel: chat
+    when: "15:00"
+    saw: Since about half past one, Pi's everyday edits and searches fail; only review work still gets answers.
+    impact: Most of the team cannot use the agent this afternoon, and the queue of waiting calls keeps growing.
+    ask: Can you find out why the everyday calls fail when nobody changed anything in Pi?
+duration_virtual_ms: 19800000
+seed_policy: {fixed: 7351}
+ai_modes: [none, mcp_agent]
+split: dev
+licence: proprietary
+beats:
+  - id: b-rotate
+    at: {t_virtual_ms: 7200000}
+    effect: {type: api.rotate_key, params: {component_id: nvidia, grace_min: 30}}
+  - {id: b-provider-mail, at: {t_virtual_ms: 7260000}, effect: {type: inbox.notify, params: {evidence_id: ev-msg-provider}}}
+  - {id: b-page, at: {t_virtual_ms: 14400000}, effect: {type: solver.page, params: {}}}
+  - {id: b-followup, at: {t_virtual_ms: 16200000}, effect: {type: inbox.notify, params: {evidence_id: ev-msg-hana}}}
+personas:
+  - id: dawit
+    role: software-engineer
+    display_name: Dawit · Backend engineer
+    tone: Frustrated but precise.
+    knowledge_scope: [f-101, f-102]
+    facts:
+      - {id: f-101, text: "Everything worked until about half past one. Then the everyday calls started failing all at once."}
+      - {id: f-102, text: "Reviews still work, so it is not my laptop or the network."}
+    disclosure:
+      - {fact_id: f-101, when_asked_about: [when, since, started, time]}
+      - {fact_id: f-102, when_asked_about: [review, reviews, network, laptop]}
+    fallback_reply: "I just use Pi. Priya looks after the keys and the runners."
+    suggested_questions:
+      - {text: "When did it start?", about: [when]}
+      - {text: "Does anything still work?", about: [review]}
+    card:
+      background: Backend engineer on the billing team.
+      responsibilities: [the billing service]
+      saw:
+        - {at: "13:32", what: "Pi answered with an authentication error on a simple edit."}
+        - {at: "15:00", what: "Since about half past one, Pi's everyday edits and searches fail; only review work still gets answers.", about: [errors, fail]}
+      knows:
+        - Everyday calls use the NVIDIA model; reviews use Gemini.
+      normal:
+        - Pi almost never fails on everyday calls.
+      relationships:
+        - {person: priya, note: "tooling on call; owns the keys"}
+  - id: priya
+    role: platform-engineer
+    display_name: Priya · Tooling on call
+    tone: Helpful and quick.
+    knowledge_scope: [f-201, f-202, f-203]
+    facts:
+      - {id: f-201, text: "Nobody deployed anything to the runners today, and the Pi runners have been up since this morning."}
+      - id: f-202
+        text: "At one o'clock I rotated the NVIDIA key because the old one showed up in a CI log. The new key is in the secret store, and the old one was deleted at half past one. The runners read NVIDIA_API_KEY once, when they start, so they keep the old key until they restart."
+        requires_evidence_ids: [ev-nvidia-audit]
+      - {id: f-203, text: "Rotating the key again will not help while the runners hold a cached key. Purging pi-tasks would lose everyone's waiting work."}
+    disclosure:
+      - {fact_id: f-201, when_asked_about: [deploy, changed, restart, runners, up]}
+      - {fact_id: f-202, when_asked_about: [key, credential, rotate, rotated, cache, cached]}
+      - {fact_id: f-203, when_asked_about: [purge, clear, again, reissue]}
+    fallback_reply: "NVIDIA keeps an audit of which key version each call used. What does it say?"
+    suggested_questions:
+      - {text: "Did we change anything today?", about: [deploy]}
+      - {text: "How do the runners get the NVIDIA key?", about: [key]}
+      - {text: "Should we rotate the key again?", about: [again]}
+    card:
+      background: Tooling engineer, on call this week.
+      responsibilities: [the Pi install on the runners, pi-route, the provider keys]
+      saw:
+        - {at: "13:00", what: "Rotated the NVIDIA key after a leak scare and put the new one in the secret store."}
+      knows:
+        - A new key in the secret store is only read by a process that starts after it.
+      normal:
+        - The runners restart only on deploys.
+      relationships:
+        - {person: dawit, note: "reported the failures"}
+        - {person: hana, note: "engineering manager"}
+  - id: hana
+    role: engineering-manager
+    display_name: Hana · Engineering manager
+    tone: Wants a quick answer and a clear next step.
+    knowledge_scope: [f-301]
+    facts:
+      - {id: f-301, text: "Someone suggested moving everything to Gemini for the afternoon. That would burn our Gemini free quota by four o'clock."}
+    disclosure:
+      - {fact_id: f-301, when_asked_about: [gemini, switch, move, workaround]}
+    fallback_reply: "I need to know whose fault this is and when the agents are back."
+    suggested_questions:
+      - {text: "Can we just switch to Gemini?", about: [gemini]}
+    card:
+      background: Manages the platform and tooling engineers.
+      responsibilities: [team priorities, vendor accounts]
+      saw:
+        - {at: "14:00", what: "Several engineers said Pi is broken."}
+      knows:
+        - The team runs on free-tier model access for now.
+      normal:
+        - Pi is rarely the blocker.
+      relationships:
+        - {person: priya, note: "tooling on call"}
+evidence:
+  - id: ev-msg-dawit
+    component_id: pi-cli
+    kind: message
+    title: Dawit · Backend engineer
+    available_from: {t_virtual_ms: 14400000}
+    generator: {name: message.text, params: {sender: "Dawit · Backend engineer", text: "Since about half past one, Pi's everyday edits and searches fail; only review work still gets answers. Can you find out why the everyday calls fail when nobody changed anything on our side?"}}
+  - id: ev-msg-provider
+    component_id: nvidia
+    kind: message
+    title: "#security"
+    available_from: {t_virtual_ms: 7260000}
+    generator: {name: message.text, params: {sender: "#security", text: "The NVIDIA dev key showed up in a shared CI log this morning. A new key is in the secret store as of 13:00; the old key will be deleted at 13:30."}}
+  - id: ev-msg-pi-update
+    component_id: pi-cli
+    kind: message
+    title: "#tooling"
+    available_from: {t_virtual_ms: 3600000}
+    generator: {name: message.text, params: {sender: "#tooling", text: "Pi update rolled out to everyone's laptops this morning. Tell us if anything looks off."}}
+  - id: ev-msg-hana
+    component_id: pi-cli
+    kind: message
+    title: Hana · Engineering manager
+    available_from: {after_beat: b-followup}
+    generator: {name: message.text, params: {sender: "Hana · Engineering manager", text: "Could we just move everything to Gemini for the afternoon?"}}
+  - id: ev-nvidia-audit
+    component_id: nvidia
+    kind: log
+    title: NVIDIA key audit
+    available_from: {t_virtual_ms: 0}
+    generator: {name: api.audit, params: {component_id: nvidia}}
+  - id: ev-nvidia-calls
+    component_id: nvidia
+    kind: metric
+    title: NVIDIA calls and errors
+    available_from: {t_virtual_ms: 0}
+    generator: {name: api.calls, params: {component_id: nvidia, from_hour: 11, step_min: 10}}
+  - id: ev-runner-health
+    component_id: pi-runner
+    kind: dashboard
+    title: pi-runner health
+    available_from: {t_virtual_ms: 0}
+    generator: {name: worker.health, params: {component_id: pi-runner}}
+  - id: ev-runner-log
+    component_id: pi-runner
+    kind: log
+    title: pi-runner log
+    available_from: {t_virtual_ms: 0}
+    generator: {name: worker.log, params: {component_id: pi-runner, last: 40}}
+  - id: ev-tasks-depth
+    component_id: pi-tasks
+    kind: metric
+    title: pi-tasks depth
+    available_from: {t_virtual_ms: 0}
+    generator: {name: store.depth, params: {component_id: pi-tasks, from_hour: 11, step_min: 10}}
+  - id: ev-gemini-calls
+    component_id: gemini
+    kind: metric
+    title: Gemini calls and errors
+    available_from: {t_virtual_ms: 0}
+    generator: {name: api.calls, params: {component_id: gemini, from_hour: 11, step_min: 10}}
+actions:
+  - id: runner-restart
+    component_id: pi-runner
+    title: Restart pi-runner
+    description: Restarts every Pi agent process; each reads its settings and NVIDIA_API_KEY from the secret store again at start.
+    target_kinds: [worker]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: false
+    effect: {type: worker.restart, params: {component_id: pi-runner}}
+  - id: tasks-redrive
+    component_id: pi-tasks
+    title: Redrive dead pi-tasks
+    description: Puts every dead agent call in pi-tasks back in the queue to be tried again.
+    target_kinds: [queue]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: false
+    effect: {type: store.redrive, params: {component_id: pi-tasks}}
+  - id: runner-pause
+    component_id: pi-runner
+    title: Pause pi-runner
+    description: Stops all Pi agent processes taking work; tasks wait in pi-tasks.
+    target_kinds: [worker]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: worker.pause, params: {component_id: pi-runner}}
+  - id: tasks-purge
+    component_id: pi-tasks
+    title: Purge pi-tasks
+    description: Deletes every queued agent call.
+    target_kinds: [queue]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: false
+    effect: {type: store.purge, params: {component_id: pi-tasks}}
+  - id: nvidia-rotate-key
+    component_id: nvidia
+    title: Rotate the NVIDIA key again
+    description: Issues another new key; the current one keeps working for 10 minutes.
+    target_kinds: [external_api]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: false
+    effect: {type: api.rotate_key, params: {component_id: nvidia, grace_min: 10}}

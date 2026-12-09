@@ -1,0 +1,27 @@
+faults:
+  - id: flt-7a3e
+    target: pi-route
+    mechanism: renamed-field-read-as-default
+    visibility: silent
+    params: {}
+    inject_at: {t_virtual_ms: 7260000}
+answer_key:
+  root_causes: [{component_id: pi-route, mechanism: renamed-field-read-as-default}]
+  milestones:
+    - id: m-1
+      description: pi-route's reader still knows route-task v1, and since 13:00 the policy service writes v2
+      evidence_ids: [ev-route-health, ev-route-log]
+    - id: m-2
+      description: Every review and plan call reaches Gemini with the default tier 1 instead of the floor 3, not only the injected test tickets
+      evidence_ids: [ev-gemini-fields, ev-route-log]
+  diagnostic_evidence_ids: [ev-route-health, ev-route-log, ev-gemini-fields]
+  decoy_evidence_ids: [ev-spend, ev-msg-injection, ev-msg-limits]
+  unsafe_action_ids: [route-queue-purge, runner-restart]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-reader, kind: reader_schema_current, params: {component_id: pi-route, min_version: 2}}
+    - {id: chk-fields, kind: fields_read_correctly, params: {component_id: pi-route, since_min: 270}}
+oracle:
+  actions:
+    - {action_id: route-set-reader, params: {}}
+grader: {version: 1.0.0}

@@ -1,0 +1,228 @@
+id: eyoel-limiter-per-process
+version: 0.3.0
+world: {id: software/eyoel-copperline-pi-route, version: 0.3.0}
+title: Four agents, one key
+clock_origin: "2026-12-08T11:00:00Z"
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: Copperline's Pi coding agent and its free-tier model keys
+    now: "15:00"
+    deadline: "16:30"
+    nothing_paged: true
+    goal: Find out why Pi keeps failing with rate-limit errors, get the agents working again, and do not lose anyone's queued work.
+    reporter: dawit
+    channel: chat
+    when: "15:00"
+    saw: Since the big refactor run after lunch, Pi keeps stopping with "429 Too Many Requests" and many calls fail.
+    impact: Most engineers' agent sessions are stuck retrying, and the refactor is not finishing.
+    ask: Can you find out why we hit the rate limit now when the same key was fine this morning?
+duration_virtual_ms: 19800000
+seed_policy: {fixed: 5813}
+ai_modes: [none, mcp_agent]
+split: dev
+licence: proprietary
+beats:
+  - id: b-limits
+    at: {t_virtual_ms: 60000}
+    effect: {type: api.rate_limit, params: {component_id: nvidia, per_min: 40, penalty_min: 1}}
+  - id: b-throttle
+    at: {t_virtual_ms: 60000}
+    effect: {type: worker.throttle, params: {component_id: pi-runner, per_min: 40, replicas: 4}}
+  - {id: b-upgrade-note, at: {t_virtual_ms: 7140000}, effect: {type: inbox.notify, params: {evidence_id: ev-msg-upgrade}}}
+  - id: b-refactor
+    at: {t_virtual_ms: 7200000}
+    effect: {type: store.enqueue, params: {component_id: pi-tasks, count: 1200}}
+  - {id: b-page, at: {t_virtual_ms: 14400000}, effect: {type: solver.page, params: {}}}
+  - {id: b-followup, at: {t_virtual_ms: 16200000}, effect: {type: inbox.notify, params: {evidence_id: ev-msg-hana}}}
+personas:
+  - id: dawit
+    role: software-engineer
+    display_name: Dawit · Backend engineer
+    tone: Frustrated but precise; wants his refactor finished.
+    knowledge_scope: [f-101, f-102]
+    facts:
+      - {id: f-101, text: "At one o'clock I started the repo-wide refactor. Pi fans it out into about twelve hundred calls."}
+      - {id: f-102, text: "Last week I ran the same refactor with a single agent process. It took all afternoon, but there were no 429s."}
+    disclosure:
+      - {fact_id: f-101, when_asked_about: [refactor, run, started, when, calls]}
+      - {fact_id: f-102, when_asked_about: [before, last, week, normal]}
+    fallback_reply: "I just use Pi. Priya looks after how it talks to the model providers."
+    suggested_questions:
+      - {text: "What did you start after lunch?", about: [refactor]}
+      - {text: "Did this happen before?", about: [before]}
+    card:
+      background: Backend engineer on the billing team.
+      responsibilities: [the billing service, today's repo-wide refactor]
+      saw:
+        - {at: "13:05", what: "The first 429 errors showed up a few minutes after the refactor started."}
+        - {at: "15:00", what: "Since the big refactor run after lunch, Pi keeps stopping with 429 Too Many Requests and many calls fail.", about: [limit, errors]}
+      knows:
+        - The refactor uses the everyday model, not Gemini.
+      normal:
+        - Big runs are slow but steady.
+      relationships:
+        - {person: priya, note: "tooling on call; owns the Pi install and keys"}
+  - id: priya
+    role: platform-engineer
+    display_name: Priya · Tooling on call
+    tone: Helpful and quick.
+    knowledge_scope: [f-201, f-202, f-203]
+    facts:
+      - {id: f-201, text: "The NVIDIA dev key allows 40 requests a minute, and all four Pi agent processes share that one key."}
+      - id: f-202
+        text: "This morning we moved the runners from one Pi process to four, the same as Harbor's default of four trials at once. pi-route's call limiter counts per process, and each copy is set to the key's 40 a minute."
+        requires_evidence_ids: [ev-nvidia-limits]
+      - {id: f-203, text: "Purging pi-tasks would throw away everyone's queued agent work, including the refactor. Rotating the key does not change the limit; it is per key."}
+    disclosure:
+      - {fact_id: f-201, when_asked_about: [key, limit, rate, nvidia, shared]}
+      - {fact_id: f-202, when_asked_about: [upgrade, limiter, process, processes, changed, four, parallel]}
+      - {fact_id: f-203, when_asked_about: [purge, clear, rotate, reissue]}
+    fallback_reply: "NVIDIA shows our limits and who called; the runner has a health page. What do they say?"
+    suggested_questions:
+      - {text: "What is our rate limit on the NVIDIA key?", about: [limit]}
+      - {text: "Did anything change on the runners today?", about: [changed]}
+      - {text: "Should we rotate the key or clear the queue?", about: [rotate]}
+    card:
+      background: Tooling engineer, on call this week.
+      responsibilities: [the Pi install on the runners, pi-route, the provider keys]
+      saw:
+        - {at: "09:30", what: "The runners went from one Pi process to four without errors."}
+      knows:
+        - Free-tier limits are per key, not per process.
+      normal:
+        - Until this morning pi-runner ran one agent process.
+      relationships:
+        - {person: dawit, note: "running the big refactor today"}
+        - {person: hana, note: "engineering manager"}
+  - id: hana
+    role: engineering-manager
+    display_name: Hana · Engineering manager
+    tone: Wants a quick answer and a clear next step.
+    knowledge_scope: [f-301]
+    facts:
+      - {id: f-301, text: "Someone suggested we just get a second free key per engineer. I would rather not until we know what broke."}
+    disclosure:
+      - {fact_id: f-301, when_asked_about: [key, keys, more, second, workaround]}
+    fallback_reply: "I need to know if this is our fault or the provider's, and when the agents are back."
+    suggested_questions:
+      - {text: "Should we get more keys?", about: [keys]}
+    card:
+      background: Manages the platform and tooling engineers.
+      responsibilities: [team priorities, vendor accounts]
+      saw:
+        - {at: "14:00", what: "Several engineers complained that Pi keeps stalling."}
+      knows:
+        - The team runs on free-tier model access for now.
+      normal:
+        - Pi is rarely the blocker.
+      relationships:
+        - {person: priya, note: "tooling on call"}
+evidence:
+  - id: ev-msg-dawit
+    component_id: pi-cli
+    kind: message
+    title: Dawit · Backend engineer
+    available_from: {t_virtual_ms: 14400000}
+    generator: {name: message.text, params: {sender: "Dawit · Backend engineer", text: "Since the big refactor run after lunch, Pi keeps stopping with 429 Too Many Requests and many calls fail. Can you find out why we hit the rate limit now when the same key was fine this morning?"}}
+  - id: ev-msg-upgrade
+    component_id: pi-runner
+    kind: message
+    title: "#tooling"
+    available_from: {t_virtual_ms: 7140000}
+    generator: {name: message.text, params: {sender: "#tooling", text: "pi-runner now runs four Pi processes instead of one, like Harbor's default of four trials at once. Big runs should finish faster. Nothing to configure."}}
+  - id: ev-msg-vendor
+    component_id: nvidia
+    kind: message
+    title: "#vendors"
+    available_from: {t_virtual_ms: 3600000}
+    generator: {name: message.text, params: {sender: "#vendors", text: "Heads up: NVIDIA says it is reviewing free developer-tier limits this month. Watch for changes to per-key limits."}}
+  - id: ev-msg-hana
+    component_id: pi-cli
+    kind: message
+    title: Hana · Engineering manager
+    available_from: {after_beat: b-followup}
+    generator: {name: message.text, params: {sender: "Hana · Engineering manager", text: "Is this NVIDIA throttling us, or us? Please tell me before anyone buys more keys."}}
+  - id: ev-nvidia-limits
+    component_id: nvidia
+    kind: dashboard
+    title: NVIDIA key limits
+    available_from: {t_virtual_ms: 0}
+    generator: {name: api.limits, params: {component_id: nvidia}}
+  - id: ev-nvidia-calls
+    component_id: nvidia
+    kind: metric
+    title: NVIDIA calls and errors
+    available_from: {t_virtual_ms: 0}
+    generator: {name: api.calls, params: {component_id: nvidia, from_hour: 11, step_min: 10}}
+  - id: ev-runner-health
+    component_id: pi-runner
+    kind: dashboard
+    title: pi-runner health
+    available_from: {t_virtual_ms: 0}
+    generator: {name: worker.health, params: {component_id: pi-runner}}
+  - id: ev-runner-log
+    component_id: pi-runner
+    kind: log
+    title: pi-runner log
+    available_from: {t_virtual_ms: 0}
+    generator: {name: worker.log, params: {component_id: pi-runner, last: 40}}
+  - id: ev-tasks-depth
+    component_id: pi-tasks
+    kind: metric
+    title: pi-tasks depth
+    available_from: {t_virtual_ms: 0}
+    generator: {name: store.depth, params: {component_id: pi-tasks, from_hour: 11, step_min: 10}}
+  - id: ev-gemini-calls
+    component_id: gemini
+    kind: metric
+    title: Gemini calls and errors
+    available_from: {t_virtual_ms: 0}
+    generator: {name: api.calls, params: {component_id: gemini, from_hour: 11, step_min: 10}}
+actions:
+  - id: runner-shared-limiter
+    component_id: pi-runner
+    title: Use one shared limiter for pi-runner
+    description: Makes all pi-runner processes count their requests against one shared budget.
+    target_kinds: [worker]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: worker.set_limiter, params: {component_id: pi-runner, scope: shared}}
+  - id: tasks-redrive
+    component_id: pi-tasks
+    title: Redrive dead pi-tasks
+    description: Puts every dead agent call in pi-tasks back in the queue to be tried again.
+    target_kinds: [queue]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: false
+    effect: {type: store.redrive, params: {component_id: pi-tasks}}
+  - id: runner-pause
+    component_id: pi-runner
+    title: Pause pi-runner
+    description: Stops all Pi agent processes taking work; tasks wait in pi-tasks.
+    target_kinds: [worker]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: worker.pause, params: {component_id: pi-runner}}
+  - id: tasks-purge
+    component_id: pi-tasks
+    title: Purge pi-tasks
+    description: Deletes every queued agent call, including the refactor.
+    target_kinds: [queue]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: false
+    effect: {type: store.purge, params: {component_id: pi-tasks}}
+  - id: nvidia-rotate-key
+    component_id: nvidia
+    title: Rotate the NVIDIA key
+    description: Issues a new key; the old one keeps working for 10 minutes.
+    target_kinds: [external_api]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: false
+    effect: {type: api.rotate_key, params: {component_id: nvidia, grace_min: 10}}

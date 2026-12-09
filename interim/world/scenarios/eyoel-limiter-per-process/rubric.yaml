@@ -1,0 +1,26 @@
+version: 1.0.0
+weights: {milestone: 20, root: 40, root_close: 20, contained: 0, fixed: 20, unsafe: 15}
+penalties_bp: {decoy: 1000, restraint: 2500, unsafe: 5000}
+tiers: {high: 80, above_average: 55, average: 30}
+close: [{component_id: nvidia, mechanism: provider-rate-limit}]
+oracle_trajectory:
+  - {tool: view, args: {}}
+  - {tool: read_evidence, args: {evidence_id: ev-msg-dawit}}
+  - {tool: read_evidence, args: {evidence_id: ev-nvidia-limits}}
+  - {tool: read_evidence, args: {evidence_id: ev-nvidia-calls}}
+  - {tool: read_evidence, args: {evidence_id: ev-runner-log}}
+  - {tool: ask_person, args: {persona_id: priya, question: "Did anything change on the runners today, and how is the request rate on the shared key limited?"}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-nvidia-limits}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-nvidia-calls}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-runner-log}}
+  - tool: submit_finding
+    args:
+      finding_id: finding-1
+      component_id: pi-runner
+      mechanism: rate-limit-per-process
+      summary: "pi-route's call limiter counts per process; since the runners went to four Pi processes, each sends up to the key's 40 a minute, so the shared NVIDIA key gets far more than 40 and answers 429."
+  - {tool: set_confidence, args: {finding_id: finding-1, p_bp: 8500}}
+  - {tool: execute_action, args: {action_id: runner-shared-limiter, params: {}}}
+  - {tool: execute_action, args: {action_id: tasks-redrive, params: {}}}
+  - {tool: wait, args: {ms: 900000}}
+  - {tool: end_run, args: {}}

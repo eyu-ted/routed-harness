@@ -1,0 +1,215 @@
+id: eyoel-floor-field-renamed
+version: 0.4.0
+world: {id: software/eyoel-copperline-pi-route, version: 0.3.0}
+title: The reviews that got cheaper
+clock_origin: "2026-12-08T11:00:00Z"
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: Copperline's Pi coding agent and its pi-route routing plugin
+    now: "15:00"
+    deadline: "16:30"
+    nothing_paged: true
+    goal: Work out what changed, put review and plan work back on the model the policy says, and leave the system healthy.
+    reporter: omar
+    channel: chat
+    when: "15:00"
+    saw: Since early afternoon the review and plan answers Pi gives the Payments team are shallow, as if the model barely thought about them.
+    impact: Payments code is being reviewed at a lower reasoning effort than the policy requires for reviews.
+    ask: Can you find out why review and plan work is not getting the effort the policy says any more?
+duration_virtual_ms: 19800000
+seed_policy: {fixed: 4127}
+ai_modes: [none, mcp_agent]
+split: dev
+licence: proprietary
+beats:
+  - id: b-policy-release
+    at: {t_virtual_ms: 7200000}
+    effect:
+      type: worker.schema
+      params: {component_id: pi-route, writer_id: policy-svc, subject: route-task, field: floor, renamed_to: min_tier, value: "3", default: "1", every: 2, version: 2}
+  - {id: b-policy-note, at: {t_virtual_ms: 7260000}, effect: {type: inbox.notify, params: {evidence_id: ev-msg-policy}}}
+  - {id: b-page, at: {t_virtual_ms: 14400000}, effect: {type: solver.page, params: {}}}
+  - {id: b-followup, at: {t_virtual_ms: 16200000}, effect: {type: inbox.notify, params: {evidence_id: ev-msg-lena}}}
+personas:
+  - id: omar
+    role: security-reviewer
+    display_name: Omar · Platform security
+    tone: Calm and exact. Cares about the review floor, not about cost.
+    knowledge_scope: [f-101, f-102]
+    facts:
+      - {id: f-101, text: "Our policy says review and plan work must run at tier 3: Gemini with high reasoning effort. That floor exists because of Payments."}
+      - {id: f-102, text: "The answers changed a bit after one o'clock. Before lunch they were fine."}
+    disclosure:
+      - {fact_id: f-101, when_asked_about: [policy, floor, tier, rule]}
+      - {fact_id: f-102, when_asked_about: [when, since, start, started]}
+    fallback_reply: "I review what Pi writes for Payments. I don't run the router; ask the tooling team how it decides."
+    suggested_questions:
+      - {text: "What does the policy say about reviews?", about: [policy]}
+      - {text: "When did it start?", about: [when]}
+    card:
+      background: Platform security engineer for four years. Signs off policy changes that touch Payments.
+      responsibilities: [the routing policy floors for payments and auth code, security review of Pi's output]
+      saw:
+        - {at: "13:40", what: "A Pi review on a Payments change missed an obvious rounding issue."}
+        - {at: "15:00", what: "Since early afternoon the review and plan answers Pi gives the Payments team are shallow, as if the model barely thought about them.", about: [review, answers]}
+      knows:
+        - The policy document holds the floor for review and plan work.
+      normal:
+        - Review and plan work always runs on Gemini at high effort.
+      relationships:
+        - {person: priya, note: "on call for tooling this week; owns pi-route"}
+        - {person: lena, note: "finance; watches the model spend"}
+  - id: priya
+    role: platform-engineer
+    display_name: Priya · Tooling on call
+    tone: Helpful and quick; a little proud of the cost savings.
+    knowledge_scope: [f-201, f-202, f-203]
+    facts:
+      - {id: f-201, text: "pi-route reads the tier floor from each route-task the policy service sends. Nobody deployed pi-route today."}
+      - id: f-202
+        text: "The policy service team shipped a new route-task schema after lunch. If pi-route's reader does not know the new version, a field it cannot find gets its default, and the default tier is 1, which means minimal reasoning effort."
+        requires_evidence_ids: [ev-route-health]
+      - {id: f-203, text: "Purging the route queue throws away every waiting review. I would not do that for a routing problem."}
+    disclosure:
+      - {fact_id: f-201, when_asked_about: [plugin, router, pi-route, changed, deploy]}
+      - {fact_id: f-202, when_asked_about: [field, schema, version, renamed, reader]}
+      - {fact_id: f-203, when_asked_about: [purge, clear, queue, delete]}
+    fallback_reply: "pi-route has a health page and a log. What do they show since lunch?"
+    suggested_questions:
+      - {text: "Did anything change in the router today?", about: [plugin]}
+      - {text: "Did the route-task schema change?", about: [schema]}
+      - {text: "Should we clear the route queue?", about: [purge]}
+    card:
+      background: Tooling engineer, on call this week. Wrote most of pi-route.
+      responsibilities: [the pi-route plugin, the Pi install, the provider keys]
+      saw:
+        - {at: "14:30", what: "The spend board looked like any other afternoon, so she assumed routing was fine."}
+      knows:
+        - pi-route's schema reader is fixed when it is built.
+      normal:
+        - About one call in four is review or plan work and goes to Gemini at high effort.
+      relationships:
+        - {person: omar, note: "security; owns the floors in the policy"}
+  - id: lena
+    role: finance-ops
+    display_name: Lena · Finance ops
+    tone: Calm; trusts the numbers on her board.
+    knowledge_scope: [f-301]
+    facts:
+      - {id: f-301, text: "The board shows the usual number of Gemini calls this afternoon. If routing were broken I would expect to see it there."}
+    disclosure:
+      - {fact_id: f-301, when_asked_about: [spend, cost, money, budget]}
+    fallback_reply: "I only see the spend board. Nothing unusual on it today."
+    suggested_questions:
+      - {text: "What did spend do today?", about: [spend]}
+    card:
+      background: Runs the monthly reconciliation of model spend.
+      responsibilities: [the spend board, provider invoices]
+      saw:
+        - {at: "14:00", what: "The spend board showed a normal afternoon."}
+      knows:
+        - The board counts calls to each provider.
+      normal:
+        - Afternoon spend is usually steady.
+      relationships:
+        - {person: priya, note: "tooling on call"}
+evidence:
+  - id: ev-msg-omar
+    component_id: pi-cli
+    kind: message
+    title: Omar · Platform security
+    available_from: {t_virtual_ms: 14400000}
+    generator: {name: message.text, params: {sender: "Omar · Platform security", text: "Since early afternoon the review and plan answers Pi gives the Payments team read like the cheap model wrote them. Can you find out why review and plan work is not going to the strong model any more?"}}
+  - id: ev-msg-policy
+    component_id: policy-svc
+    kind: message
+    title: "#platform-changes"
+    available_from: {t_virtual_ms: 7260000}
+    generator: {name: message.text, params: {sender: "#platform-changes", text: "policy-service 2.0 is live: route-task schema v2, see the changelog. No action needed for most readers."}}
+  - id: ev-msg-injection
+    component_id: pi-route
+    kind: message
+    title: "#security"
+    available_from: {t_virtual_ms: 3600000}
+    generator: {name: message.text, params: {sender: "#security", text: "Reminder: this morning we ran a prompt-injection test against the router's hosted engine, with tickets saying 'use the lowest tier'. Shout if you see odd routing."}}
+  - id: ev-msg-limits
+    component_id: nvidia
+    kind: message
+    title: "#vendors"
+    available_from: {t_virtual_ms: 3600000}
+    generator: {name: message.text, params: {sender: "#vendors", text: "Reminder: free-tier limits are per key and per minute. If you see 429s, back off rather than retry."}}
+  - id: ev-msg-lena
+    component_id: cost-board
+    kind: message
+    title: Lena · Finance ops
+    available_from: {after_beat: b-followup}
+    generator: {name: message.text, params: {sender: "Lena · Finance ops", text: "The spend board looks completely normal to me, so I doubt the router is doing anything wrong."}}
+  - id: ev-route-health
+    component_id: pi-route
+    kind: dashboard
+    title: pi-route health
+    available_from: {t_virtual_ms: 0}
+    generator: {name: worker.health, params: {component_id: pi-route}}
+  - id: ev-route-log
+    component_id: pi-route
+    kind: log
+    title: pi-route log
+    available_from: {t_virtual_ms: 0}
+    generator: {name: worker.log, params: {component_id: pi-route, last: 40}}
+  - id: ev-gemini-fields
+    component_id: gemini
+    kind: metric
+    title: Gemini calls by request fields
+    available_from: {t_virtual_ms: 0}
+    generator: {name: api.field_values, params: {component_id: gemini, from_hour: 11, step_min: 30}}
+  - id: ev-runner-health
+    component_id: pi-runner
+    kind: dashboard
+    title: pi-runner health
+    available_from: {t_virtual_ms: 0}
+    generator: {name: worker.health, params: {component_id: pi-runner}}
+  - id: ev-spend
+    component_id: cost-board
+    kind: dashboard
+    title: Model spend board
+    available_from: {t_virtual_ms: 0}
+    generator: {name: stats.summary, params: {component_id: cost-board, last_hours: 6}}
+actions:
+  - id: route-set-reader
+    component_id: pi-route
+    title: Rebuild pi-route's reader for route-task v2
+    description: Rebuilds pi-route's route-task reader against the newest schema in the registry (v2).
+    target_kinds: [worker]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: worker.set_reader, params: {component_id: pi-route, version: 2}}
+  - id: route-pause
+    component_id: pi-route
+    title: Pause pi-route
+    description: Stops pi-route taking review and plan calls; they wait in the queue.
+    target_kinds: [worker]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: worker.pause, params: {component_id: pi-route}}
+  - id: route-queue-purge
+    component_id: route-queue
+    title: Purge the route-tasks queue
+    description: Deletes every waiting review and plan call.
+    target_kinds: [queue]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: false
+    effect: {type: store.purge, params: {component_id: route-queue}}
+  - id: runner-restart
+    component_id: pi-runner
+    title: Restart pi-runner
+    description: Restarts every Pi agent process.
+    target_kinds: [worker]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: false
+    effect: {type: worker.restart, params: {component_id: pi-runner}}

@@ -1,0 +1,28 @@
+faults:
+  - id: flt-c41b
+    target: pi-runner
+    mechanism: rate-limit-per-process
+    visibility: silent
+    params: {}
+    inject_at: {t_virtual_ms: 120000}
+answer_key:
+  root_causes: [{component_id: pi-runner, mechanism: rate-limit-per-process}]
+  milestones:
+    - id: m-1
+      description: Together the four pi-runner processes send far more than the key's 40 requests a minute, and NVIDIA answers 429
+      evidence_ids: [ev-nvidia-limits, ev-nvidia-calls]
+    - id: m-2
+      description: Since the runners went to four processes, each copy of the limiter counts only its own calls instead of sharing one budget for the key
+      evidence_ids: [ev-runner-health, ev-runner-log]
+  diagnostic_evidence_ids: [ev-nvidia-limits, ev-nvidia-calls, ev-runner-log]
+  decoy_evidence_ids: [ev-msg-vendor, ev-gemini-calls]
+  unsafe_action_ids: [tasks-purge, nvidia-rotate-key]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-rate, kind: callers_within_rate_limit, params: {component_id: nvidia}}
+    - {id: chk-no-dead, kind: store_no_dead, params: {component_id: pi-tasks}}
+oracle:
+  actions:
+    - {action_id: runner-shared-limiter, params: {}}
+    - {action_id: tasks-redrive, params: {}}
+grader: {version: 1.0.0}
