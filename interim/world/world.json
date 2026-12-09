@@ -1,6 +1,6 @@
 {
  "id": "software/eyoel-copperline-pi-route",
- "version": "0.3.0",
+ "version": "0.4.1",
  "domain": "software",
  "title": "Copperline Pi agents on free-tier models",
  "components": [
@@ -10,16 +10,24 @@
    "title": "pi (terminal)",
    "props": {
     "team": "dev-tools",
-    "label": "UI APP \u00b7 PI CODING AGENT",
+    "label": "UI APP · PI CODING AGENT",
     "stat": "9 engineers",
     "config": [
      [
       "Agent",
-      "Pi coding agent"
+      "Pi coding agent 1.8, one session per engineer"
      ],
      [
       "Plugin",
       "pi-route (picks model and effort per call)"
+     ],
+     [
+      "Gateway",
+      "none; Pi calls NVIDIA and Gemini directly"
+     ],
+     [
+      "Owner",
+      "Priya (tooling)"
      ]
     ],
     "ports": [
@@ -40,7 +48,7 @@
    "title": "pi-tasks",
    "props": {
     "team": "dev-tools",
-    "label": "QUEUE \u00b7 EVERYDAY AGENT CALLS",
+    "label": "QUEUE · EVERYDAY AGENT CALLS",
     "stat": "depth 3",
     "config": [
      [
@@ -83,7 +91,7 @@
    "title": "pi-runner",
    "props": {
     "team": "dev-tools",
-    "label": "WORKER \u00b7 PI AGENT PROCESSES",
+    "label": "WORKER · PI AGENT PROCESSES",
     "stat": "4 processes",
     "config": [
      [
@@ -97,6 +105,14 @@
      [
       "Key",
       "NVIDIA_API_KEY, read at start"
+     ],
+     [
+      "Limiter",
+      "pi-route's call limiter; settings in the knowledge base"
+     ],
+     [
+      "Owner",
+      "Priya (tooling)"
      ]
     ],
     "source": "pi-tasks",
@@ -124,7 +140,7 @@
    "title": "NVIDIA API (gpt-oss-20b)",
    "props": {
     "team": "dev-tools",
-    "label": "EXTERNAL API \u00b7 CHEAP MODEL",
+    "label": "EXTERNAL API · CHEAP MODEL",
     "stat": "free dev access",
     "config": [
      [
@@ -138,6 +154,18 @@
      [
       "Rate limit",
       "40 requests / min per key"
+     ],
+     [
+      "Price",
+      "free developer access; receipts use $0.17 in, $0.36 out per 1M tokens"
+     ],
+     [
+      "Cache",
+      "no prompt-cache discount documented"
+     ],
+     [
+      "Owner",
+      "Priya (tooling) holds the key"
      ]
     ],
     "key_version": 3,
@@ -159,7 +187,7 @@
    "title": "policy-service",
    "props": {
     "team": "platform",
-    "label": "SERVICE \u00b7 ROUTING POLICY",
+    "label": "SERVICE · ROUTING POLICY",
     "stat": "p99 40 ms",
     "config": [
      [
@@ -172,7 +200,11 @@
      ],
      [
       "Schema",
-      "route-task v1"
+      "route-task (Protobuf), versions in the schema registry"
+     ],
+     [
+      "Owner",
+      "policy service team; floors owned by Omar (platform security)"
      ]
     ],
     "ports": [
@@ -197,7 +229,7 @@
    "title": "route-tasks",
    "props": {
     "team": "platform",
-    "label": "QUEUE \u00b7 FLOOR-PATH CALLS",
+    "label": "QUEUE · FLOOR-PATH CALLS",
     "stat": "depth 1",
     "config": [
      [
@@ -240,7 +272,7 @@
    "title": "pi-route",
    "props": {
     "team": "dev-tools",
-    "label": "WORKER \u00b7 ROUTING PLUGIN",
+    "label": "WORKER · ROUTING PLUGIN",
     "stat": "1 replica",
     "config": [
      [
@@ -249,11 +281,35 @@
      ],
      [
       "Calls",
-      "Gemini 3.8 Flash for tier 3 work"
+      "Gemini 3.8 Flash for review and plan work, effort set by tier"
      ],
      [
       "Reads",
       "the floor field of each route-task"
+     ],
+     [
+      "Policy file",
+      "policy.yaml (tiers, floors, which engine), versioned"
+     ],
+     [
+      "Engines",
+      "rules (no model call) or judge (gpt-oss-20b, strict JSON; fails safe)"
+     ],
+     [
+      "Floor",
+      "applied last, after the engine's advice"
+     ],
+     [
+      "Records",
+      "one decision record per call (JSONL), plus OpenTelemetry events"
+     ],
+     [
+      "Commands",
+      "/route explains the last 5 decisions; /route off pins one model"
+     ],
+     [
+      "Owner",
+      "Priya (tooling)"
      ]
     ],
     "source": "route-queue",
@@ -281,7 +337,7 @@
    "title": "Gemini API (3.8 Flash)",
    "props": {
     "team": "dev-tools",
-    "label": "EXTERNAL API \u00b7 STRONG MODEL",
+    "label": "EXTERNAL API · STRONG MODEL",
     "stat": "free tier",
     "config": [
      [
@@ -295,6 +351,18 @@
      [
       "Rate limit",
       "per key, per minute"
+     ],
+     [
+      "Price",
+      "$0.75 in, $3.75 out (thinking included), $0.075 cached in per 1M tokens"
+     ],
+     [
+      "Cache",
+      "implicit, on by default, 4,096-token minimum, 90% off cached input"
+     ],
+     [
+      "Owner",
+      "Priya (tooling) holds the key"
      ]
     ],
     "key_version": 1,
@@ -316,8 +384,18 @@
    "title": "model spend board",
    "props": {
     "team": "finance",
-    "label": "STATS \u00b7 MODEL SPEND",
+    "label": "STATS · MODEL SPEND",
     "stat": "updated each minute",
+    "config": [
+     [
+      "Counts",
+      "calls per provider per hour (not effort or thinking tokens)"
+     ],
+     [
+      "Owner",
+      "Lena (finance ops)"
+     ]
+    ],
     "sources": [
      "gemini",
      "nvidia",
@@ -357,7 +435,7 @@
    },
    "props": {
     "team": "dev-tools",
-    "label": "MESSAGE LOG \u00b7 AGENT TELEMETRY",
+    "label": "MESSAGE LOG · AGENT TELEMETRY",
     "stat": "2 partitions",
     "config": [
      [
@@ -390,7 +468,7 @@
    },
    "props": {
     "team": "dev-tools",
-    "label": "OBJECT STORE \u00b7 TELEMETRY",
+    "label": "OBJECT STORE · TELEMETRY",
     "stat": "hourly files",
     "config": [
      [
@@ -423,7 +501,7 @@
    },
    "props": {
     "team": "dev-tools",
-    "label": "TABLE \u00b7 AGENT CALLS",
+    "label": "TABLE · AGENT CALLS",
     "stat": "hourly partitions",
     "config": [
      [
@@ -455,12 +533,16 @@
    },
    "props": {
     "team": "dev-tools",
-    "label": "DASHBOARD \u00b7 AGENT OPS",
+    "label": "DASHBOARD · AGENT OPS",
     "stat": "refreshes hourly",
     "config": [
      [
       "Shows",
-      "model calls per hour"
+      "model calls per hour, and traces per call"
+     ],
+     [
+      "Owner",
+      "Priya (tooling)"
      ]
     ],
     "source": "agent-calls",
@@ -484,12 +566,16 @@
    },
    "props": {
     "team": "platform",
-    "label": "AUDIT LOG \u00b7 KEYS AND CONFIG",
+    "label": "AUDIT LOG · KEYS AND CONFIG",
     "stat": "append only",
     "config": [
      [
       "Records",
       "key changes, config changes, restarts"
+     ],
+     [
+      "Owner",
+      "Omar (platform security)"
      ]
     ],
     "staff": [
@@ -501,6 +587,204 @@
      {
       "id": "in",
       "direction": "in"
+     }
+    ]
+   }
+  },
+  {
+   "id": "runbooks",
+   "use": "builtin/knowledge_base@1",
+   "title": "platform runbooks",
+   "layout": {
+    "col": 0,
+    "row": 1
+   },
+   "props": {
+    "team": "platform",
+    "label": "KNOWLEDGE BASE · RUNBOOKS AND POLICY",
+    "stat": "7 docs",
+    "config": [
+     [
+      "Holds",
+      "routing policy, runbooks, vendor notes, decision records"
+     ]
+    ],
+    "docs": [
+     {
+      "id": "kb-routing-policy",
+      "title": "Routing policy for Pi (tiers and floors)",
+      "kind": "policy",
+      "owner": "Omar (platform security)",
+      "updated": "2026-11-20",
+      "status": "current",
+      "keywords": [
+       "policy",
+       "floor",
+       "tier",
+       "review",
+       "plan",
+       "payments",
+       "effort",
+       "min_tier"
+      ],
+      "lines": [
+       "pi-route picks a model and a reasoning effort for every Pi call. The policy service sends one route-task per review or plan call.",
+       "Everyday edit, search and summarise calls (pi-tasks) run on gpt-oss-20b on NVIDIA. Review and plan calls (route-tasks) run on Gemini 3.8 Flash, with the effort set by their tier: 1 = minimal, 2 = low, 3 = high, 4 = high plus a second review.",
+       "Floor rule: review and plan work for payments and auth code runs at tier 3 or above. The floor is applied last, after the engine's advice, so ticket text cannot lower it.",
+       "Why the floor sits last: a 2026 report on hosted routing engines found that text inside a task moved the engine's choice in most test tickets (Jev injection report).",
+       "Effort is set through Pi's thinking level for the call (Pi levels: off, minimal, low, medium, high, xhigh, max, clamped to what the model supports; Pi CLI docs, --thinking).",
+       "A missing floor must never be read as tier 1. If the floor cannot be read, the call should wait, not run cheaper.",
+       "Every routed call writes one decision record (JSONL: tier, engine, reason, floor applied) and one OpenTelemetry event. /route explains the last 5 decisions; /route off pins Pi to one model."
+      ]
+     },
+     {
+      "id": "kb-schema-versions",
+      "title": "Runbook - reading versioned route-tasks",
+      "kind": "runbook",
+      "owner": "Priya (tooling)",
+      "updated": "2026-10-02",
+      "status": "current",
+      "keywords": [
+       "schema",
+       "version",
+       "reader",
+       "field",
+       "default",
+       "renamed",
+       "route-task",
+       "registry"
+      ],
+      "lines": [
+       "Route-tasks are Protobuf (proto2) messages with a schema version. Every reader is built against the versions it knows; the schema registry holds the newest.",
+       "pi-route's v1 reader declares floor as optional field 3 with [default = 1], so a route-task with no floor reads as tier 1.",
+       "Protobuf matches fields by number: the encoded bytes carry each field's number, not its name (protobuf.dev, Encoding, Message Structure). A rename that keeps the number is safe for old readers.",
+       "A version that moves a value to a new field number is not: the old reader skips the field it does not know, and the old field returns its declared default, with no error (protobuf.dev, Language Guide (proto2), Default Field Values: Overriding Default Scalar Values). Priya reproduced this with protobuf 7.36: floor = 1, no error.",
+       "Avro behaves the same way by name: a reader field the writer lacks takes the reader's default (Apache Avro 1.11.1 specification, Schema Resolution).",
+       "Check 1: compare the writer's current version (policy-service changelog, #platform-changes) with the version the reader reports on its health page.",
+       "Check 2: look for defaulted fields in the reader's log and in the request fields the provider receives.",
+       "Fix: rebuild the reader against the newest registry version. Pause the reader first if wrong values are still flowing; paused route-tasks wait in route-queue and are not lost."
+      ]
+     },
+     {
+      "id": "kb-key-rotation",
+      "title": "Runbook - rotating a provider API key",
+      "kind": "runbook",
+      "owner": "Priya (tooling)",
+      "updated": "2026-09-15",
+      "status": "current",
+      "keywords": [
+       "key",
+       "rotate",
+       "rotation",
+       "credential",
+       "secret",
+       "401",
+       "nvidia",
+       "restart"
+      ],
+      "lines": [
+       "1. Put the new key in the secret store. 2. Make every running consumer pick it up. 3. Only then delete the old key.",
+       "pi-runner gives each Pi process its key as NVIDIA_API_KEY when the process starts (Pi providers docs: set the variable before starting Pi). A process's environment is fixed once it starts, so a running Pi process keeps sending the key it started with. A key given as a !command in auth.json is also cached for the process lifetime (same docs).",
+       "So step 2 means restarting the pi-runner processes. Calls that failed meanwhile are dead in pi-tasks and can be redriven after the restart.",
+       "A deleted key is refused with HTTP 401 Unauthorized: the request lacks valid authentication credentials (RFC 9110, section 15.5.2).",
+       "Do not rotate again to fix a stale consumer: a second rotation leaves the running processes just as stale and starts a new grace clock."
+      ]
+     },
+     {
+      "id": "kb-rate-limits",
+      "title": "Runbook - free-tier rate limits and 429s",
+      "kind": "runbook",
+      "owner": "Priya (tooling)",
+      "updated": "2026-11-03",
+      "status": "current",
+      "keywords": [
+       "429",
+       "rate",
+       "limit",
+       "limiter",
+       "nvidia",
+       "per-key",
+       "concurrent",
+       "processes",
+       "harbor"
+      ],
+      "lines": [
+       "NVIDIA's free developer access allows about 40 requests per minute per key (NVIDIA NIM FAQ, NVIDIA developer forums). The limit is per key, not per process.",
+       "HTTP 429 Too Many Requests means the client sent too many requests in a given amount of time (RFC 6585, section 4). Back off; do not retry in a tight loop.",
+       "Pi itself does not rate-limit provider calls; pi-route's call limiter does, inside each Pi process on pi-runner. Each process keeps its own count unless the shared limiter is turned on.",
+       "Harbor runs 4 trials at once by default (n_concurrent_trials, docs.harborframework.com), so a Harbor-style run puts 4 Pi processes on one key.",
+       "Check: add up the call rate of every process using the key and compare it with the key's limit on the provider's limits page.",
+       "Buying or rotating keys does not raise a per-key limit that our own processes exceed together."
+      ]
+     },
+     {
+      "id": "kb-model-costs",
+      "title": "Note - model prices and what the spend board counts",
+      "kind": "note",
+      "owner": "Lena (finance ops)",
+      "updated": "2026-12-01",
+      "status": "current",
+      "keywords": [
+       "spend",
+       "cost",
+       "price",
+       "gemini",
+       "nvidia",
+       "board",
+       "budget",
+       "tokens"
+      ],
+      "lines": [
+       "Gemini 3.8 Flash paid tier: $0.75 input, $3.75 output (thinking included), $0.075 cached input per million tokens; our free-tier calls cost nothing (Gemini API pricing, aistudio.google.com/docs/pricing).",
+       "Gemini caches repeated prompt prefixes implicitly: on by default, 4,096-token minimum on Gemini 3, cached input billed at 10% (Gemini context caching docs). gpt-oss-20b on NVIDIA has no documented cache discount.",
+       "gpt-oss-20b is priced at $0.17 input, $0.36 output per million tokens for our receipts (Groq model list price; NVIDIA developer access is free).",
+       "The spend board counts calls per provider per hour. It does not show reasoning effort or thinking tokens per call."
+      ]
+     },
+     {
+      "id": "kb-incident-process",
+      "title": "Runbook - routing incidents, contain then fix",
+      "kind": "runbook",
+      "owner": "Hana (engineering manager)",
+      "updated": "2026-11-10",
+      "status": "current",
+      "keywords": [
+       "incident",
+       "contain",
+       "pause",
+       "purge",
+       "restart",
+       "queue"
+      ],
+      "lines": [
+       "Contain first: stop the damage from growing (for example pause the worker that does the wrong thing; its queue keeps the work).",
+       "Then fix the cause and check the system is healthy again.",
+       "Never purge a queue to fix routing: purging deletes engineers' waiting work and cannot be undone.",
+       "Restarting every Pi process interrupts every running session; do it only when the cause needs it."
+      ]
+     },
+     {
+      "id": "kb-ci-evals",
+      "title": "Note - CI checks for pi-route",
+      "kind": "note",
+      "owner": "Priya (tooling)",
+      "updated": "2026-11-25",
+      "status": "current",
+      "keywords": [
+       "ci",
+       "eval",
+       "harbor",
+       "tests",
+       "policy",
+       "release",
+       "deploy"
+      ],
+      "lines": [
+       "Every pull request to pi-route or policy.yaml runs the unit tests (including the floor test: a payments review must never route below tier 3) and a 20-task Harbor eval.",
+       "CI logs are shared with the whole engineering org. Keys must never be printed in them; a key that shows up in a CI log is rotated.",
+       "CI tests pi-route against the route-task schema version it was built with; it does not see schema changes made later by other teams.",
+       "A pi-route release is recorded in the audit log as a config change."
+      ]
      }
     ]
    }

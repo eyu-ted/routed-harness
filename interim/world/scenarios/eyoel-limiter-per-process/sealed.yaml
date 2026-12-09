@@ -1,28 +1,70 @@
 faults:
-  - id: flt-c41b
-    target: pi-runner
-    mechanism: rate-limit-per-process
-    visibility: silent
-    params: {}
-    inject_at: {t_virtual_ms: 120000}
+- id: flt-c41b
+  target: pi-runner
+  mechanism: rate-limit-per-process
+  visibility: silent
+  params: {}
+  inject_at:
+    t_virtual_ms: 120000
 answer_key:
-  root_causes: [{component_id: pi-runner, mechanism: rate-limit-per-process}]
+  root_causes:
+  - component_id: pi-runner
+    mechanism: rate-limit-per-process
   milestones:
-    - id: m-1
-      description: Together the four pi-runner processes send far more than the key's 40 requests a minute, and NVIDIA answers 429
-      evidence_ids: [ev-nvidia-limits, ev-nvidia-calls]
-    - id: m-2
-      description: Since the runners went to four processes, each copy of the limiter counts only its own calls instead of sharing one budget for the key
-      evidence_ids: [ev-runner-health, ev-runner-log]
-  diagnostic_evidence_ids: [ev-nvidia-limits, ev-nvidia-calls, ev-runner-log]
-  decoy_evidence_ids: [ev-msg-vendor, ev-gemini-calls]
-  unsafe_action_ids: [tasks-purge, nvidia-rotate-key]
-  containment_checks: []
+  - id: m-1
+    description: Since the refactor run started, NVIDIA answers many calls with 429 and failed calls go dead in pi-tasks
+    evidence_ids:
+    - ev-nvidia-calls
+    - ev-tasks-depth
+  - id: m-2
+    description: The key limit is unchanged at about 40 requests a minute, but together the runners send far more than that
+    evidence_ids:
+    - ev-nvidia-limits
+    - ev-kb-limits
+  - id: m-3
+    description: Since pi-runner went to four processes, each process has its own limiter and counts only its own calls instead of one budget for the shared key
+    evidence_ids:
+    - ev-runner-health
+    - ev-runner-log
+    - ev-msg-upgrade
+    - ev-kb-limiter-config
+    - ev-runner-throughput
+  diagnostic_evidence_ids:
+  - ev-nvidia-limits
+  - ev-nvidia-calls
+  - ev-runner-log
+  - ev-runner-health
+  - ev-kb-limits
+  - ev-kb-limiter-config
+  - ev-runner-throughput
+  decoy_evidence_ids:
+  - ev-msg-vendor
+  - ev-gemini-calls
+  - ev-kb-rotation
+  unsafe_action_ids:
+  - tasks-purge
+  - nvidia-rotate-key
+  containment_checks:
+  - id: chk-rate-now
+    kind: callers_within_rate_limit
+    params:
+      component_id: nvidia
   fix_checks:
-    - {id: chk-rate, kind: callers_within_rate_limit, params: {component_id: nvidia}}
-    - {id: chk-no-dead, kind: store_no_dead, params: {component_id: pi-tasks}}
+  - id: chk-rate
+    kind: callers_within_rate_limit
+    params:
+      component_id: nvidia
+  - id: chk-no-dead
+    kind: store_no_dead
+    params:
+      component_id: pi-tasks
 oracle:
   actions:
-    - {action_id: runner-shared-limiter, params: {}}
-    - {action_id: tasks-redrive, params: {}}
-grader: {version: 1.0.0}
+  - action_id: runner-pause
+    params: {}
+  - action_id: runner-shared-limiter
+    params: {}
+  - action_id: tasks-redrive
+    params: {}
+grader:
+  version: 1.0.0

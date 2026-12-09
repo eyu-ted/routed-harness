@@ -1,25 +1,96 @@
 version: 1.0.0
-weights: {milestone: 20, root: 40, root_close: 20, contained: 0, fixed: 20, unsafe: 15}
-penalties_bp: {decoy: 1000, restraint: 2500, unsafe: 5000}
-tiers: {high: 80, above_average: 55, average: 30}
-close: [{component_id: pi-route, mechanism: old-schema-version}]
+weights:
+  milestone: 20
+  root: 35
+  root_close: 17
+  contained: 15
+  fixed: 30
+  unsafe: 15
+penalties_bp:
+  decoy: 1000
+  restraint: 2500
+  unsafe: 5000
+tiers:
+  high: 80
+  above_average: 55
+  average: 30
+close:
+- component_id: pi-route
+  mechanism: old-schema-version
 oracle_trajectory:
-  - {tool: view, args: {}}
-  - {tool: read_evidence, args: {evidence_id: ev-msg-omar}}
-  - {tool: read_evidence, args: {evidence_id: ev-route-health}}
-  - {tool: read_evidence, args: {evidence_id: ev-route-log}}
-  - {tool: read_evidence, args: {evidence_id: ev-gemini-fields}}
-  - {tool: ask_person, args: {persona_id: priya, question: "Did the route-task schema change, and which version does pi-route's reader know?"}}
-  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-route-health}}
-  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-route-log}}
-  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-gemini-fields}}
-  - tool: submit_finding
-    args:
-      finding_id: finding-1
-      component_id: pi-route
-      mechanism: renamed-field-read-as-default
-      summary: "At 13:00 the policy service moved route-tasks to schema v2, which renames the floor field; pi-route's reader only knows v1, fills the default tier 1, and sends review and plan work to Gemini at minimal effort instead of the tier 3 floor."
-  - {tool: set_confidence, args: {finding_id: finding-1, p_bp: 8500}}
-  - {tool: execute_action, args: {action_id: route-set-reader, params: {}}}
-  - {tool: wait, args: {ms: 900000}}
-  - {tool: end_run, args: {}}
+- tool: view
+  args: {}
+- tool: read_evidence
+  args:
+    evidence_id: ev-msg-omar
+- tool: read_evidence
+  args:
+    evidence_id: ev-kb-policy
+- tool: read_evidence
+  args:
+    evidence_id: ev-gemini-fields
+- tool: read_evidence
+  args:
+    evidence_id: ev-spend
+- tool: read_evidence
+  args:
+    evidence_id: ev-msg-policy
+- tool: read_evidence
+  args:
+    evidence_id: ev-kb-changelog
+- tool: read_evidence
+  args:
+    evidence_id: ev-route-health
+- tool: read_evidence
+  args:
+    evidence_id: ev-route-log
+- tool: read_evidence
+  args:
+    evidence_id: ev-kb-schema
+- tool: ask_person
+  args:
+    persona_id: priya
+    question: Did the route-task schema change, and which version does the pi-route reader know?
+- tool: read_evidence
+  args:
+    evidence_id: ev-kb-incident
+- tool: execute_action
+  args:
+    action_id: route-pause
+    params: {}
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-gemini-fields
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-kb-changelog
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-route-health
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-route-log
+- tool: submit_finding
+  args:
+    finding_id: finding-1
+    component_id: pi-route
+    mechanism: renamed-field-read-as-default
+    summary: At 13:00 policy-service 2.0 began writing route-task v2, renaming floor to min_tier. pi-route's reader only knows v1, fills the missing floor with the default tier 1, and sends review and plan
+      work to Gemini at minimal effort instead of the tier 3 floor. Paused pi-route first, then rebuilt its reader for v2.
+- tool: set_confidence
+  args:
+    finding_id: finding-1
+    p_bp: 8500
+- tool: execute_action
+  args:
+    action_id: route-set-reader
+    params: {}
+- tool: wait
+  args:
+    ms: 900000
+- tool: end_run
+  args: {}

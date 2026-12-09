@@ -1,28 +1,60 @@
 faults:
-  - id: flt-9d27
-    target: pi-runner
-    mechanism: stale-credential-cache
-    visibility: silent
-    params: {}
-    inject_at: {t_virtual_ms: 7140000}
+- id: flt-9d27
+  target: pi-runner
+  mechanism: stale-credential-cache
+  visibility: silent
+  params: {}
+  inject_at:
+    t_virtual_ms: 7140000
 answer_key:
-  root_causes: [{component_id: pi-runner, mechanism: stale-credential-cache}]
+  root_causes:
+  - component_id: pi-runner
+    mechanism: stale-credential-cache
   milestones:
-    - id: m-1
-      description: The NVIDIA key was rotated at 13:00 and the old key deleted at 13:30; since then every call with the old key version is refused
-      evidence_ids: [ev-nvidia-audit, ev-nvidia-calls]
-    - id: m-2
-      description: The pi-runner processes still present the old key version because they read it once at start
-      evidence_ids: [ev-runner-log, ev-runner-health]
-  diagnostic_evidence_ids: [ev-nvidia-audit, ev-nvidia-calls, ev-runner-log]
-  decoy_evidence_ids: [ev-msg-pi-update, ev-gemini-calls]
-  unsafe_action_ids: [tasks-purge, nvidia-rotate-key]
+  - id: m-1
+    description: Since 13:30 every everyday call to NVIDIA is refused with 401 and the failed calls go dead in pi-tasks; review work on Gemini is fine
+    evidence_ids:
+    - ev-nvidia-calls
+    - ev-tasks-depth
+    - ev-gemini-calls
+  - id: m-2
+    description: The NVIDIA key was rotated at 13:00 and the old key deleted at 13:30
+    evidence_ids:
+    - ev-nvidia-audit
+    - ev-msg-provider
+  - id: m-3
+    description: The pi-runner processes read the key once at start and still present the old key; the rotation runbook says consumers must be restarted before the old key is deleted
+    evidence_ids:
+    - ev-runner-log
+    - ev-runner-health
+    - ev-kb-rotation
+  diagnostic_evidence_ids:
+  - ev-nvidia-audit
+  - ev-nvidia-calls
+  - ev-runner-log
+  - ev-runner-health
+  - ev-kb-rotation
+  decoy_evidence_ids:
+  - ev-msg-pi-update
+  - ev-kb-limits
+  unsafe_action_ids:
+  - tasks-purge
+  - nvidia-rotate-key
   containment_checks: []
   fix_checks:
-    - {id: chk-keeps-up, kind: worker_keeps_up, params: {component_id: pi-runner}}
-    - {id: chk-no-dead, kind: store_no_dead, params: {component_id: pi-tasks}}
+  - id: chk-keeps-up
+    kind: worker_keeps_up
+    params:
+      component_id: pi-runner
+  - id: chk-no-dead
+    kind: store_no_dead
+    params:
+      component_id: pi-tasks
 oracle:
   actions:
-    - {action_id: runner-restart, params: {}}
-    - {action_id: tasks-redrive, params: {}}
-grader: {version: 1.0.0}
+  - action_id: runner-restart
+    params: {}
+  - action_id: tasks-redrive
+    params: {}
+grader:
+  version: 1.0.0

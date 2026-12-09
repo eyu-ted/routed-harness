@@ -1,0 +1,11 @@
+runner started with the key from the secret store (key-v3):
+  pid 16460 sends key: key-v3
+  pid 16460 sends key: key-v3
+  -- key rotated: secret store and parent environment now say key-v4 --
+  pid 16460 sends key: key-v3
+  pid 16460 sends key: key-v3
+runner restarted:
+  pid 31296 sends key: key-v4
+  pid 31296 sends key: key-v4
+  pid 31296 sends key: key-v4
+  pid 31296 sends key: key-v4

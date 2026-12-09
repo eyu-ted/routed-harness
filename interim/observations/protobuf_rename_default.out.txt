@@ -1,0 +1,16 @@
+protobuf 7.36.2, implementation: upb
+
+1. v1 writer, floor=3 -> v1 reader: parsed OK, no error
+    floor = 3   HasField('floor') = True
+    field numbers the v1 reader did not know (kept, never read): []
+2. v2 writer (min_tier moved to field 7), min_tier=3 -> v1 reader: parsed OK, no error
+    floor = 1   HasField('floor') = False
+    field numbers the v1 reader did not know (kept, never read): [7, 8]
+3. v2 writer (min_tier kept field 3), min_tier=3 -> v1 reader: parsed OK, no error
+    floor = 3   HasField('floor') = True
+    field numbers the v1 reader did not know (kept, never read): [8]
+
+4. the same v2 task as Protobuf JSON: {   "taskId": "900104",   "kind": "plan",   "minTier": 3 }
+    strict JSON parse into v1: ParseError: Message type "copperline.RouteTask" has no field named "minTier" at "RouteTask".
+ Available Fields(except extensions): "['taskId', 'kind', 'floor']"
+    JSON parse into v1 with ignore_unknown_fields=True: floor = 1, HasField('floor') = False
