@@ -6,7 +6,18 @@ A Pi plugin that routes each LLM call and sub-task to a model and reasoning effo
 Model pool: Gemini 3.8 Flash (Google, strong) and gpt-oss-20b on NVIDIA's developer API (cheap),
 both on free tiers.
 
-Status: environment setup only. The plugin, policy, design and run commands will be added here.
+Status: interim (Sim Hours world and scenarios). The plugin, policy, design and run commands will be added
+for the final submission.
+
+## What is here
+
+| Path | What it is |
+|---|---|
+| `interim/world/` | The Sim Hours world (`world.yaml`, `world.json`), its notes (`world.md`) and the three scenarios as loaded |
+| `interim/ADMISSION.md` | Admission results for each scenario and what we changed to pass |
+| `interim/SOURCES.md` | Where each assumption in the world and scenarios comes from |
+| `interim/drafts/` | First design notes, kept for history; not the admitted scenarios |
+| `PREDICTIONS.md` | Our probability that each failure happens to our real plugin, and why |
 
 ## Setup
 

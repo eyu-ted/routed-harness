@@ -23,3 +23,7 @@ __pycache__/
 # --- OS clutter ---
 .DS_Store
 Thumbs.db
+
+# --- Course material and old Sim Hours working copies (not part of the submission) ---
+simhours-skills/
+interim/simhours/
