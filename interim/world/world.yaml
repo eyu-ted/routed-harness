@@ -1,0 +1,360 @@
+id: software/eyoel-copperline-pi-route
+version: 0.3.0
+domain: software
+title: Copperline Pi agents on free-tier models
+components:
+- id: pi-cli
+  use: builtin/ui_app@1
+  title: pi (terminal)
+  props:
+    team: dev-tools
+    label: UI APP · PI CODING AGENT
+    stat: 9 engineers
+    config:
+    - - Agent
+      - Pi coding agent
+    - - Plugin
+      - pi-route (picks model and effort per call)
+    ports:
+    - id: out
+      direction: out
+  layout:
+    col: 0
+    row: 0
+- id: pi-tasks
+  use: builtin/queue@1
+  title: pi-tasks
+  props:
+    team: dev-tools
+    label: QUEUE · EVERYDAY AGENT CALLS
+    stat: depth 3
+    config:
+    - - Holds
+      - edit, search and summarise calls
+    - - Retry
+      - fixed, 1 min
+    - - Dead after
+      - 5 receives
+    rate_per_min: 30
+    first_id: 500100
+    max_attempts: 5
+    retry_after_min: 1
+    backoff: fixed
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+  layout:
+    col: 1
+    row: 0
+- id: pi-runner
+  use: builtin/worker@1
+  title: pi-runner
+  props:
+    team: dev-tools
+    label: WORKER · PI AGENT PROCESSES
+    stat: 4 processes
+    config:
+    - - Drains
+      - pi-tasks
+    - - Calls
+      - gpt-oss-20b on NVIDIA (free dev key)
+    - - Key
+      - NVIDIA_API_KEY, read at start
+    source: pi-tasks
+    target: nvidia
+    batch_per_min: 60
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+  layout:
+    col: 2
+    row: 0
+- id: nvidia
+  use: builtin/external_api@1
+  title: NVIDIA API (gpt-oss-20b)
+  props:
+    team: dev-tools
+    label: EXTERNAL API · CHEAP MODEL
+    stat: free dev access
+    config:
+    - - Model
+      - gpt-oss-20b
+    - - Credential
+      - secrets://nvidia/dev-key
+    - - Rate limit
+      - 40 requests / min per key
+    key_version: 3
+    ports:
+    - id: in
+      direction: in
+  layout:
+    col: 3
+    row: 0
+- id: policy-svc
+  use: builtin/service@1
+  title: policy-service
+  props:
+    team: platform
+    label: SERVICE · ROUTING POLICY
+    stat: p99 40 ms
+    config:
+    - - Owns
+      - routing policy document
+    - - Writes
+      - route-tasks (review and plan calls, with their tier floor)
+    - - Schema
+      - route-task v1
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+  layout:
+    col: 1
+    row: 1
+- id: route-queue
+  use: builtin/queue@1
+  title: route-tasks
+  props:
+    team: platform
+    label: QUEUE · FLOOR-PATH CALLS
+    stat: depth 1
+    config:
+    - - Holds
+      - review and plan calls with their tier floor
+    - - Retry
+      - fixed, 1 min
+    - - Dead after
+      - 5 receives
+    rate_per_min: 8
+    first_id: 900100
+    max_attempts: 5
+    retry_after_min: 1
+    backoff: fixed
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+  layout:
+    col: 2
+    row: 1
+- id: pi-route
+  use: builtin/worker@1
+  title: pi-route
+  props:
+    team: dev-tools
+    label: WORKER · ROUTING PLUGIN
+    stat: 1 replica
+    config:
+    - - Drains
+      - route-tasks
+    - - Calls
+      - Gemini 3.8 Flash for tier 3 work
+    - - Reads
+      - the floor field of each route-task
+    source: route-queue
+    target: gemini
+    batch_per_min: 60
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+  layout:
+    col: 3
+    row: 1
+- id: gemini
+  use: builtin/external_api@1
+  title: Gemini API (3.8 Flash)
+  props:
+    team: dev-tools
+    label: EXTERNAL API · STRONG MODEL
+    stat: free tier
+    config:
+    - - Model
+      - gemini-3.8-flash
+    - - Credential
+      - secrets://google/ai-studio-key
+    - - Rate limit
+      - per key, per minute
+    key_version: 1
+    ports:
+    - id: in
+      direction: in
+  layout:
+    col: 4
+    row: 1
+- id: cost-board
+  use: builtin/stats_board@1
+  title: model spend board
+  props:
+    team: finance
+    label: STATS · MODEL SPEND
+    stat: updated each minute
+    sources:
+    - gemini
+    - nvidia
+    - pi-tasks
+    - route-queue
+    window_hours: 24
+    ports:
+    - id: in
+      direction: in
+  layout:
+    col: 4
+    row: 0
+- id: cost-meter
+  use: software/usage-meter@1.0.0
+  title: Token cost meter
+  props:
+    cached_price_bp: 1000
+    output_price_multiple: 5
+    daily_budget_minor: 3000
+- id: agent-telemetry
+  use: builtin/message_log@1
+  title: pi.telemetry (OpenTelemetry events)
+  layout:
+    col: 0
+    row: 2
+  props:
+    team: dev-tools
+    label: MESSAGE LOG · AGENT TELEMETRY
+    stat: 2 partitions
+    config:
+    - - Events
+      - 'one per model call: model, tier, tokens, status'
+    partitions: 2
+    rate_per_min: 20
+    retention_hours: 48
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: otel-store
+  use: builtin/object_store@1
+  title: telemetry store
+  layout:
+    col: 1
+    row: 2
+  props:
+    team: dev-tools
+    label: OBJECT STORE · TELEMETRY
+    stat: hourly files
+    config:
+    - - Holds
+      - hourly files of agent call events
+    role: sink
+    source: agent-telemetry
+    files: hourly_parquet
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: agent-calls
+  use: builtin/table@1
+  title: ops.agent_calls
+  layout:
+    col: 2
+    row: 2
+  props:
+    team: dev-tools
+    label: TABLE · AGENT CALLS
+    stat: hourly partitions
+    config:
+    - - Rows
+      - one per model call
+    source: otel-store
+    partitioned_by: hour
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+- id: ops-dashboard
+  use: builtin/dashboard@1
+  title: Agent ops dashboard (Grafana)
+  layout:
+    col: 3
+    row: 2
+  props:
+    team: dev-tools
+    label: DASHBOARD · AGENT OPS
+    stat: refreshes hourly
+    config:
+    - - Shows
+      - model calls per hour
+    source: agent-calls
+    metric: model calls
+    ratio_bp: 10000
+    ports:
+    - id: in
+      direction: in
+- id: agent-audit
+  use: builtin/audit_log@1
+  title: agent audit log
+  layout:
+    col: 4
+    row: 2
+  props:
+    team: platform
+    label: AUDIT LOG · KEYS AND CONFIG
+    stat: append only
+    config:
+    - - Records
+      - key changes, config changes, restarts
+    staff:
+    - Priya
+    - Dawit
+    - Omar
+    ports:
+    - id: in
+      direction: in
+connectors:
+- id: c-cli-tasks
+  from: pi-cli.out
+  to: pi-tasks.in
+  kind: query
+- id: c-tasks-runner
+  from: pi-tasks.out
+  to: pi-runner.in
+  kind: query
+- id: c-runner-nvidia
+  from: pi-runner.out
+  to: nvidia.in
+  kind: query
+- id: c-cli-policy
+  from: pi-cli.out
+  to: policy-svc.in
+  kind: query
+- id: c-policy-queue
+  from: policy-svc.out
+  to: route-queue.in
+  kind: query
+- id: c-queue-route
+  from: route-queue.out
+  to: pi-route.in
+  kind: query
+- id: c-route-gemini
+  from: pi-route.out
+  to: gemini.in
+  kind: query
+- id: c-tel-store
+  from: agent-telemetry.out
+  to: otel-store.in
+  kind: stream
+- id: c-store-table
+  from: otel-store.out
+  to: agent-calls.in
+  kind: batch
+- id: c-table-dash
+  from: agent-calls.out
+  to: ops-dashboard.in
+  kind: query
+context: {}
