@@ -1,0 +1,6 @@
+[pi-route] loaded (pi 1.8.0, pi-route 0.1.0); routing on; trace /work/docs/probes/phase1/traces/01a25fc0-c26b-7093-a9a9-3d74cd52a38d.jsonl
+[pi-route] routing OFF; Pi is pinned to google/gemini-3.5-flash-lite
+[pi-route] pi-route is OFF: Pi is pinned to google/gemini-3.5-flash-lite. Turn routing back on with /route on.
+Latest decisions:
+  11:39:59  Routing turned off; Pi is pinned to google/gemini-3.5-flash-lite.
+Trace: /work/docs/probes/phase1/traces/01a25fc0-c26b-7093-a9a9-3d74cd52a38d.jsonl

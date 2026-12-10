@@ -13,6 +13,9 @@ auth.json
 # --- Sim Hours upload packages (contain sealed halves; rebuild from the folders) ---
 *.zip
 
+# --- pi-route default trace folder (local test sessions) ---
+.pi-route/
+
 # --- Build and dependency folders ---
 node_modules/
 dist/

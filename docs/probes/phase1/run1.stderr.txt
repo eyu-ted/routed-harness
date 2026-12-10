@@ -1,0 +1,4 @@
+[pi-route] loaded (pi 1.8.0, pi-route 0.1.0); routing on; trace /work/docs/probes/phase1/traces/01a25fc0-c26b-7093-a9a9-3d74cd52a38d.jsonl
+[pi-route] pi-route is ON (Pi's model: pi-route/auto).
+No decisions yet.
+Trace: /work/docs/probes/phase1/traces/01a25fc0-c26b-7093-a9a9-3d74cd52a38d.jsonl

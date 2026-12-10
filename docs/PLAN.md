@@ -57,6 +57,10 @@ tasks per config. (The held-out ids are fixed, so in practice it means paying.)
 
 ## Phase 1: plugin skeleton (today)
 
+**Status: done 10 Dec 2026.** `pi install ./plugin` works; `plugin_loaded` trace line; `/route`, `/route off [strong|cheap]`,
+`/route on`; 10 unit tests (`node --test`, no extra packages). End-to-end evidence: `docs/probes/phase1/` (after `/route off`
+the next call was served by `google/gemini-3.5-flash-lite`).
+
 | Step | What |
 |---|---|
 | 1.1 | `plugin/` TypeScript package, install command (`pi install …` or the equivalent for the pinned version) |
