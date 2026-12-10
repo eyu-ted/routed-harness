@@ -40,8 +40,9 @@ export interface Policy {
   no_switch: { min_calls_between_switches: number; max_payback_calls: number; assume_cache_ttl_s: number };
   cost_ceiling: { id: string; usd_per_task: number; cap_tier: Tier };
   latency: { id: string; target_ms: number };
-  provider_error_fallback: { id: string; to_tier: Tier };
+  provider_error_fallback: { id: string; to_tier: Tier; after_failures: number };
   floors: { id: string; path_dirs: string[]; min_tier: Tier }[];
+  delegate: { id: string; tier: Tier; refuse_from_tier: Tier; timeout_s: number };
 }
 
 export interface ModelPrice {
@@ -123,7 +124,7 @@ export function parsePolicy(text: string): Policy {
   const p = obj(raw, "policy");
   keys(p, "policy", [
     "version", "engine", "models", "tiers", "start", "handover", "step_up", "step_down",
-    "no_switch", "cost_ceiling", "latency", "provider_error_fallback", "floors",
+    "no_switch", "cost_ceiling", "latency", "provider_error_fallback", "floors", "delegate",
   ]);
   const ids = new Set<string>();
 
@@ -205,10 +206,11 @@ export function parsePolicy(text: string): Policy {
   const latency = { id: ruleId(l.id, "latency.id", "LT", ids), target_ms: int(l.target_ms, "latency.target_ms", 1) };
 
   const f = obj(p.provider_error_fallback, "provider_error_fallback");
-  keys(f, "provider_error_fallback", ["id", "to_tier"]);
+  keys(f, "provider_error_fallback", ["id", "to_tier", "after_failures"]);
   const provider_error_fallback = {
     id: ruleId(f.id, "provider_error_fallback.id", "FB", ids),
     to_tier: tier(f.to_tier, "provider_error_fallback.to_tier"),
+    after_failures: int(f.after_failures, "provider_error_fallback.after_failures", 1, 10),
   };
 
   if (!Array.isArray(p.floors)) throw new PolicyError("floors: expected a list");
@@ -227,9 +229,18 @@ export function parsePolicy(text: string): Policy {
     };
   });
 
+  const dl = obj(p.delegate, "delegate");
+  keys(dl, "delegate", ["id", "tier", "refuse_from_tier", "timeout_s"]);
+  const delegate = {
+    id: ruleId(dl.id, "delegate.id", "DL", ids),
+    tier: tier(dl.tier, "delegate.tier"),
+    refuse_from_tier: tier(dl.refuse_from_tier, "delegate.refuse_from_tier"),
+    timeout_s: int(dl.timeout_s, "delegate.timeout_s", 10, 7200),
+  };
+
   return {
     version, engine, models, tiers, start, handover, step_up, step_down, no_switch,
-    cost_ceiling, latency, provider_error_fallback, floors,
+    cost_ceiling, latency, provider_error_fallback, floors, delegate,
   };
 }
 

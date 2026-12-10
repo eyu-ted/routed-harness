@@ -25,6 +25,13 @@ test("failing tests after an edit; a passing run resets it", () => {
   assert.equal(computeFeatures(c.messages, policy).failing_tests_after_edit, 0);
 });
 
+test("test runs are recognised by common names (run_tests.py too); a completed delegation is progress", () => {
+  const c = new Convo().user().call(NEMO, [edit("a.py")]).call(NEMO, [bash("python3 run_tests.py", false, "1 failed")]);
+  assert.equal(computeFeatures(c.messages, policy).failing_tests_after_edit, 1);
+  c.call(NEMO, [read("b.py")]).call(NEMO, [{ name: "delegate", args: { goal: "fix b" }, text: "Delegated sub-task completed" }]);
+  assert.equal(computeFeatures(c.messages, policy).calls_without_progress, 0);
+});
+
 test("repeat edits, calls without progress, clean streak", () => {
   const c = new Convo().user();
   c.call(NEMO, [edit("a.py")]).call(NEMO, [edit("a.py")]).call(NEMO, [edit("a.py", false)]);

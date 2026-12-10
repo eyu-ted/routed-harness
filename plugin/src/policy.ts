@@ -19,6 +19,7 @@ export interface RouterState {
   phase: "plan" | "build";
   tier: Tier; // the tier served on the latest routed call
   last_switch_call: number; // features.calls when the served tier last changed
+  strong_failures?: number; // failed strong-model requests in a row (FB-1)
 }
 
 export interface DecideInput {
@@ -75,12 +76,19 @@ export function decide(i: DecideInput): Decision {
   } else {
     tier = current;
   }
+  let strongFailures = 0;
   if (i.failed && i.failed.tier !== null && role(i.failed.tier) === "strong") {
-    tier = p.provider_error_fallback.to_tier;
-    fired.push(p.provider_error_fallback.id);
-    forced = true;
-    fbBlocked = true;
-    phase = "build";
+    strongFailures = (i.state?.strong_failures ?? 0) + 1;
+    forced = true; // a retry changes nothing else
+    if (strongFailures >= p.provider_error_fallback.after_failures) {
+      tier = p.provider_error_fallback.to_tier;
+      fired.push(p.provider_error_fallback.id);
+      fbBlocked = true;
+      phase = "build";
+      strongFailures = 0;
+    } else {
+      tier = i.failed.tier; // retry the same strong tier once more (Pi's own retry usually recovers)
+    }
   }
 
   if (!forced && current !== null) {
@@ -179,6 +187,7 @@ export function decide(i: DecideInput): Decision {
     phase,
     tier: served,
     last_switch_call: current === null || served !== current ? f.calls : i.state!.last_switch_call,
+    ...(strongFailures > 0 ? { strong_failures: strongFailures } : {}),
   };
 
   return {

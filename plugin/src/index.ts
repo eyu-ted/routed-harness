@@ -1,12 +1,15 @@
 // pi-route: entry point loaded by Pi (see package.json "pi.extensions").
-// Phase 2: policy.yaml + strict loader, signals, two engines, decision pipeline with floors last, pricer,
-// level-1 switching through the virtual model's route(), and an edit gate that enforces floors the platform
-// cannot serve. Phase 3 adds the delegate tool (level 2) and the receipt.
+// Level 1: the virtual model's route() picks model + effort before every call (policy.yaml, floors last, priced).
+// Level 2: the `delegate` tool runs a sub-task in a fresh child Pi that sees only a written spec.
+// Also: an edit gate that enforces floors the platform cannot serve, /route, and a receipt at the end of each run.
 //
 // Context integrity: this plugin never registers `context`, `context_with_system` or `before_provider_request`,
 // and never rewrites a message. It only picks the model and effort, and may block an edit under a floor path.
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { VERSION as PI_VERSION } from "@earendil-works/pi-coding-agent";
+import { Type } from "typebox";
+import { join } from "node:path";
+import { writeFileSync } from "node:fs";
 import { DEFAULT_PIN, PLUGIN_VERSION, VIRTUAL, label, type ModelRef } from "./config.ts";
 import { makeJudgeEngine } from "./engines/judge.ts";
 import { rulesEngine } from "./engines/rules.ts";
@@ -14,8 +17,27 @@ import type { Engine } from "./engines/types.ts";
 import { loadAll, PolicyError, type Loaded, type Tier } from "./policy-loader.ts";
 import { Recorder, traceDir } from "./recorder.ts";
 import { ROUTE_HELP, describeDecision, describeStatus, parseRouteArgs } from "./route-command.ts";
+import { decideDelegate, piInvocation, renderSpec, reportForParent, runChild, type ChildCall, type Spec } from "./delegate.ts";
+import { estimate } from "./pricer.ts";
+import { buildReceipt, renderReceipt } from "./receipt.ts";
 import { routeRequest } from "./router.ts";
-import { pathHasDir } from "./signals.ts";
+import { collectCalls, computeFeatures, pathHasDir, type Msg } from "./signals.ts";
+
+// Level 2 = this Pi is a delegated child (set by the parent's delegate tool). A child gets no delegate tool.
+const LEVEL: 1 | 2 = process.env.PI_ROUTE_LEVEL === "2" ? 2 : 1;
+const PARENT_ID = process.env.PI_ROUTE_PARENT_ID ?? null;
+
+const DelegateParams = Type.Object({
+  goal: Type.String({ description: "What the sub-task must achieve, in one or two sentences" }),
+  files: Type.Array(Type.Object({ path: Type.String(), why: Type.String({ description: "Why this file matters" }) }), { description: "Files the sub-task needs, each with why it matters" }),
+  known_facts: Type.Array(Type.String(), { description: "What you already learned (errors seen, causes found, what was tried)" }),
+  constraints: Type.Array(Type.String(), { description: "Rules the sub-task must keep (e.g. do not change the tests)" }),
+  done_when: Type.String({ description: "How to check it is done, e.g. a command whose output proves it" }),
+  return: Type.String({ description: "What the sub-task must report back" }),
+});
+
+const branchMessages = (ctx: any): Msg[] =>
+  (ctx.sessionManager.getBranch?.() ?? []).filter((e: any) => e?.type === "message" && e.message).map((e: any) => e.message);
 
 // Used ONLY to pin a model when policy.yaml cannot be loaded (routing is then refused, never guessed).
 const SAFE_PIN: ModelRef = { provider: "google", id: "gemini-3.5-flash-lite" };
@@ -40,6 +62,7 @@ export default function piRoute(pi: ExtensionAPI) {
   let compacted = false;
   let servedTier: Tier | null = null; // tier of the latest routed call (for the edit gate)
   let callIndex = 0;
+  let lastDecisionKey = ""; // notices and /route show a decision only when it changes something
 
   const getRecorder = (ctx: any): Recorder => {
     if (!recorder) {
@@ -47,6 +70,7 @@ export default function piRoute(pi: ExtensionAPI) {
         dir: traceDir(process.env, ctx.sessionManager.getCwd()),
         sessionId: ctx.sessionManager.getSessionId(),
         taskId: process.env.PI_ROUTE_TASK_ID ?? null,
+        base: { level: LEVEL, parent_id: PARENT_ID },
       });
     }
     return recorder;
@@ -112,12 +136,13 @@ export default function piRoute(pi: ExtensionAPI) {
       if (!model) throw new Error(`pi-route: ${routed.provider}/${routed.modelId} not found or has no API key`);
 
       if (routed.record) {
-        const written = rec.write(routed.record);
-        callIndex = routed.record.call_index as number;
         const d = routed.decision!;
-        if (routed.switched || d.from_tier === null || d.needs_delegate || d.held_by.length) {
-          rec.notice(describeDecision(written), ctx, d.needs_delegate ? "warning" : "info");
-        }
+        const key = JSON.stringify([d.rules_fired, d.held_by, d.tier, d.served_tier, d.needs_delegate]);
+        const notable = routed.switched || d.from_tier === null || (key !== lastDecisionKey && (d.rules_fired.length > 0 || d.held_by.length > 0 || d.needs_delegate));
+        lastDecisionKey = key;
+        const written = rec.write({ ...routed.record, notable });
+        callIndex = routed.record.call_index as number;
+        if (notable) rec.notice(describeDecision(written), ctx, d.needs_delegate ? "warning" : "info");
         servedTier = routed.tier;
       }
       routedAt = Date.now();
@@ -147,6 +172,7 @@ export default function piRoute(pi: ExtensionAPI) {
       policy_error: loadError ?? null,
       cheap_effort_supported: effortSupported,
       mode: ctx.mode ?? null,
+      cwd: ctx.sessionManager.getCwd(),
       selected_model: selected,
       routing_on: isRoutingOn(ctx.model),
     });
@@ -206,10 +232,116 @@ export default function piRoute(pi: ExtensionAPI) {
         rec.notice(`${fl.id}: blocked ${event.toolName} of ${path} (needs tier ${fl.min_tier}, this call ran on tier ${servedTier})`, ctx, "warning");
         return {
           block: true,
-          reason: `pi-route policy ${fl.id}: changes under ${fl.path_dirs.map((d) => d + "/").join(" or ")} must be made by the strong model. This call ran on the cheap model, so the edit was not applied. Describe the exact change needed instead; it will be handed to the strong model.`,
+          reason: `pi-route policy ${fl.id}: changes under ${fl.path_dirs.map((d) => d + "/").join(" or ")} must be made by the strong model. This call ran on the cheap model, so the edit was NOT applied. Use the delegate tool: write a spec (goal, files, known facts, constraints, done_when, return) and the strong model will make the change in a sub-task.`,
         };
       }
     }
+  });
+
+  // Level 2: the delegate tool. Only the parent has it (a child cannot delegate again).
+  if (LEVEL === 1 && loaded) {
+    const L = loaded;
+    pi.registerTool({
+      name: "delegate",
+      label: "Delegate",
+      description:
+        "Hand ONE self-contained sub-task to the strong model in a fresh session. The sub-task sees ONLY the spec you " +
+        "write, not this conversation, so put everything it needs in the spec. It works in the same directory with the " +
+        "same tools and reports back. Required for changes under protected folders (payments/, auth/) when pi-route " +
+        "blocks your edit; also useful when the same fix keeps failing.",
+      promptSnippet: "Hand a self-contained sub-task, with a written spec, to the strong model in a fresh session",
+      promptGuidelines: [
+        "Use delegate when pi-route blocked an edit under a protected folder (payments/, auth/): put the goal, the files, what you know, the constraints and a done_when check in the spec.",
+        "Use delegate when the same fix has failed several times; do not use delegate for steps you can do yourself.",
+      ],
+      parameters: DelegateParams,
+      async execute(_toolCallId: string, params: any, signal: AbortSignal | undefined, onUpdate: any, ctx: any) {
+        lastCtx = ctx;
+        const rec = getRecorder(ctx);
+        const spec: Spec = {
+          goal: String(params.goal ?? ""),
+          files: Array.isArray(params.files) ? params.files.map((f: any) => ({ path: String(f.path), why: String(f.why ?? "") })) : [],
+          known_facts: Array.isArray(params.known_facts) ? params.known_facts.map(String) : [],
+          constraints: Array.isArray(params.constraints) ? params.constraints.map(String) : [],
+          done_when: String(params.done_when ?? ""),
+          return: String(params.return ?? ""),
+        };
+        const routingOn = isRoutingOn(ctx.model);
+        // The parent's next call if it did the work itself (stay estimate on the tier it runs on now).
+        const feats = computeFeatures(branchMessages(ctx), L.policy);
+        const parentTier = routingOn ? servedTier : null;
+        let parentNext: number | null = null;
+        if (parentTier !== null) {
+          const ref = L.policy.models[L.policy.tiers[parentTier].model];
+          const side = { modelId: ref.id, effort: L.policy.tiers[parentTier].effort, price: L.prices.models[ref.id] };
+          parentNext = estimate({
+            from: side, to: side, prefix_tokens: feats.prompt_tokens_last, new_tokens: feats.new_tokens_est,
+            ms_since_last_call: feats.last?.timestamp ? Date.now() - feats.last.timestamp : null,
+            compacted_since_last_call: compacted, assume_cache_ttl_s: L.policy.no_switch.assume_cache_ttl_s,
+            avg_output_tokens: feats.avg_output_tokens, avg_new_tokens_per_call: feats.avg_new_tokens_per_call,
+          }).stay_usd;
+        }
+        const d = decideDelegate(L.policy, spec, parentTier, (t) => L.prices.models[L.policy.models[L.policy.tiers[t].model].id], parentNext);
+        const ref = L.policy.models[L.policy.tiers[d.tier].model];
+        const effort = L.policy.tiers[d.tier].effort;
+        const sessionId = ctx.sessionManager.getSessionId();
+        const delegate_id = `${sessionId}#d${rec.read((r) => r.event === "delegate_start").length + 1}`;
+        const parent_call = `${sessionId}#${callIndex}`;
+        const startRec = rec.write({
+          event: "delegate_start", level: 2, delegate_id, parent_id: parent_call, rules_fired: d.rules_fired,
+          refused_by: d.refused_by, tier: d.tier, to: { tier: d.tier, model: `${ref.provider}/${ref.id}`, effort },
+          floors: d.floors, estimate: d.estimate, spec,
+        });
+        rec.notice(describeDecision(startRec), ctx, d.ok ? "info" : "warning");
+        if (!d.ok) {
+          throw new Error(`pi-route ${d.refused_by}: you are already running on the strong model (tier ${parentTier}); do this sub-task yourself instead of delegating it.`);
+        }
+
+        const childDir = join(traceDir(process.env, ctx.sessionManager.getCwd()), "children");
+        const args = ["--mode", "json", "-p", "--provider", ref.provider, "--model", ref.id, "--thinking", effort, "--session-dir", childDir, renderSpec(spec)];
+        const inv = piInvocation(args);
+        const result = await runChild({
+          command: inv.command,
+          args: inv.args,
+          cwd: ctx.cwd ?? ctx.sessionManager.getCwd(),
+          env: { ...process.env, PI_ROUTE_LEVEL: "2", PI_ROUTE_PARENT_ID: delegate_id },
+          timeoutMs: L.policy.delegate.timeout_s * 1000,
+          signal,
+          onProgress: (n) => onUpdate?.({ content: [{ type: "text", text: `sub-task on ${ref.id}: ${n} calls so far` }], details: { delegate_id } }),
+        });
+        const sum = (k: "input" | "output" | "cacheRead" | "cacheWrite") => result.calls.reduce((n, c) => n + c.usage[k], 0);
+        const endRec = rec.write({
+          event: "delegate_end", level: 2, delegate_id, parent_id: parent_call, status: result.status, error: result.errorMessage,
+          calls: result.calls.length, models: [...new Set(result.calls.map((c) => `${c.provider}/${c.model}`))],
+          usage_reported: { input: sum("input"), cache_read: sum("cacheRead"), cache_write: sum("cacheWrite"), output: sum("output") },
+          duration_ms: result.durationMs, exit_code: result.exitCode, child_sessions: childDir,
+          child_calls: result.calls.map((c) => ({ provider: c.provider, model: c.model, thinkingLevel: c.thinkingLevel, usage: c.usage, stopReason: c.stopReason })),
+          stderr_tail: result.status === "completed" ? null : result.stderrTail.slice(-500),
+        });
+        rec.notice(describeDecision(endRec), ctx, result.status === "completed" ? "info" : "warning");
+        const text = reportForParent(result, `${ref.provider}/${ref.id}`);
+        if (result.status !== "completed") throw new Error(text);
+        return { content: [{ type: "text", text }], details: { delegate_id, status: result.status, calls: result.calls.length } };
+      },
+    });
+  }
+
+  // Receipt: at the end of every run (agent_settled), written next to the trace and printed in a few lines.
+  const writeReceipt = (ctx: any, print: boolean) => {
+    if (!loaded) return null;
+    const rec = getRecorder(ctx);
+    // Level-2 usage comes from the trace (delegate_end records), so a later process still counts it.
+    const children = rec
+      .read((r) => r.event === "delegate_end" && Array.isArray(r.child_calls))
+      .map((r) => ({ calls: (r.child_calls as ChildCall[]).filter((c) => c.stopReason !== "error" && c.stopReason !== "aborted").map((c) => ({ level: 2 as const, provider: c.provider, model: c.model, thinkingLevel: c.thinkingLevel, usage: c.usage })) }));
+    const receipt = buildReceipt(collectCalls(branchMessages(ctx)), children, loaded.policy, loaded.prices);
+    rec.write(receipt as unknown as Record<string, unknown> & { event: string });
+    writeFileSync(rec.file.replace(/\.jsonl$/, ".receipt.json"), JSON.stringify(receipt, null, 2) + "\n");
+    if (print) rec.notice(renderReceipt(receipt), ctx);
+    return receipt;
+  };
+  pi.on("agent_settled", async (_event: any, ctx: any) => {
+    if (LEVEL === 1) writeReceipt(ctx, true);
   });
 
   // Model changes made outside pi-route (e.g. the engineer's /model) are written down too.
@@ -230,6 +362,12 @@ export default function piRoute(pi: ExtensionAPI) {
 
       if (action.kind === "help") {
         rec.notice(`${action.error ? action.error + "\n" : ""}${ROUTE_HELP}`, ctx, action.error ? "warning" : "info");
+        return;
+      }
+
+      if (action.kind === "receipt") {
+        const r = writeReceipt(ctx, false);
+        rec.notice(r ? renderReceipt(r) : `no receipt: ${loadError}`, ctx);
         return;
       }
 

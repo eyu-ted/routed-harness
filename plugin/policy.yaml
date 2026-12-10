@@ -2,7 +2,7 @@
 # Every rule has an id; every trace record names the ids that fired. POLICY.md explains it in plain words.
 # Change a number here => bump `version`. The loader is strict: an unknown key or a bad value stops the
 # plugin from routing (it pins the strong model and says why); it never falls back to silent defaults.
-version: 1.0.0
+version: 1.1.0   # 1.1.0: + delegate (DL-1); FB-1 waits for 2 failures in a row. 1.0.0: Phase 2.
 
 engine:
   name: rules              # rules (no LLM, our Best engine) | judge (asks the cheap model)
@@ -50,8 +50,10 @@ cost_ceiling: { id: CE-1, usd_per_task: 0.25, cap_tier: 2 }
 # LT-1: when the last call took longer than the target, lower the effort by one tier on the same model.
 latency: { id: LT-1, target_ms: 20000 }
 
-# FB-1: when the strong model's provider fails (429 quota, 503 overloaded), retry on this tier.
-provider_error_fallback: { id: FB-1, to_tier: 2 }
+# FB-1: when the strong model's request fails after_failures times in a row (429 quota, 503 overloaded), retry on
+# to_tier. The first failure is retried on the strong model: in docs/probes/phase3 Pi's own retry recovered every
+# single Gemini 503 (4 of 4), while falling back at once lost Gemini for the rest of the task (XP-1).
+provider_error_fallback: { id: FB-1, to_tier: 2, after_failures: 2 }
 
 # Floors: applied LAST, after the engine, the step rules and the no-switch rules. They can only raise the tier.
 # A path matches when one of its folders has this name (payments/x.py, src/auth/token.py).
@@ -59,6 +61,12 @@ provider_error_fallback: { id: FB-1, to_tier: 2 }
 # and must be done by the strong model in a delegated sub-task.
 floors:
   - { id: FL-1, path_dirs: [payments, auth], min_tier: 3 }
+
+# DL-1 (level 2): a delegated sub-task runs in a fresh child Pi with only the parent's written spec.
+# Its cache is cold anyway, so there is no switch penalty; it gets at least this tier, and at least the floor
+# tier of any file in the spec. It is refused when the parent call already runs at refuse_from_tier or above
+# (the strong model should do the work itself). timeout_s ends a child that runs too long.
+delegate: { id: DL-1, tier: 3, refuse_from_tier: 3, timeout_s: 900 }
 
 # XP-1 is not a setting: Gemini rejects a turn that already holds another model's tool calls (HTTP 400,
 # docs/platform-notes.md 0.5b), so inside one turn the cheap model can never hand back to the strong one.

@@ -3,6 +3,7 @@ import type { WrittenRecord } from "./recorder.ts";
 
 export type RouteAction =
   | { kind: "status" }
+  | { kind: "receipt" }
   | { kind: "off"; pin: "strong" | "cheap" }
   | { kind: "on" }
   | { kind: "help"; error?: string };
@@ -11,6 +12,7 @@ export const ROUTE_HELP = [
   "/route              explain pi-route's latest decisions",
   "/route off [strong|cheap]  turn routing off and pin Pi to one model (default: strong, configuration A)",
   "/route on           turn routing back on",
+  "/route receipt      the receipt so far: model mix, list-price cost, cache hit rate, estimate if pinned to A",
 ].join("\n");
 
 export function parseRouteArgs(args: string, defaultPin: "strong" | "cheap"): RouteAction {
@@ -18,6 +20,7 @@ export function parseRouteArgs(args: string, defaultPin: "strong" | "cheap"): Ro
   if (words.length === 0 || words[0] === "status") return { kind: "status" };
   if (words[0] === "help") return { kind: "help" };
   if (words[0] === "on" && words.length === 1) return { kind: "on" };
+  if (words[0] === "receipt" && words.length === 1) return { kind: "receipt" };
   if (words[0] === "off") {
     if (words.length === 1) return { kind: "off", pin: defaultPin };
     if (words.length === 2 && (words[1] === "strong" || words[1] === "cheap")) return { kind: "off", pin: words[1] };
@@ -41,6 +44,7 @@ export function ruleWords(id: string): string {
     "XP-1": "the strong model cannot take over in the middle of this turn (Gemini rejects the cheap model's tool calls)",
     "NS-1": "too soon after the last switch",
     "NS-2": "the switch would not pay for its lost cache soon enough",
+    "DL-1": "a sub-task goes to a fresh child Pi that sees only the written spec",
   };
   if (words[id]) return words[id];
   if (id.startsWith("FL-")) return "a file under a protected folder is involved, so at least the floor tier";
@@ -68,6 +72,15 @@ export function describeDecision(r: WrittenRecord): string {
       if (r.needs_delegate) line += ". The strong model is needed but cannot take over here: hand this part to a strong sub-task";
       return `${time}  ${line}.`;
     }
+    case "delegate_start": {
+      const est = r.estimate as any;
+      const to = r.to as any;
+      if (r.refused_by) return `${time}  Refused a delegation (${String(r.refused_by)}): the main call already runs on ${modelEffort(to)}, so it should do the work itself.`;
+      const rules = ((r.rules_fired as string[]) ?? []).map((id) => `${id}: ${ruleWords(id)}`).join("; ");
+      return `${time}  Delegated sub-task ${String(r.delegate_id)} to ${modelEffort(to)}: "${String((r.spec as any)?.goal ?? "").slice(0, 80)}". Why: ${rules}; est. first child call ${usd(est?.child_first_call_usd)} (cold cache, no history), parent's next call ${usd(est?.parent_next_call_usd)}.`;
+    }
+    case "delegate_end":
+      return `${time}  Sub-task ${String(r.delegate_id)} ${String(r.status)}: ${String(r.calls)} calls in ${Math.round(Number(r.duration_ms) / 1000)} s${r.error ? ` (${String(r.error).slice(0, 100)})` : ""}.`;
     case "floor_block":
       return `${time}  ${String(r.rule)}: blocked ${String(r.tool)} of ${String(r.path)} (needs tier ${String(r.min_tier)}, the call ran on tier ${String(r.served_tier)}).`;
     case "route_off":

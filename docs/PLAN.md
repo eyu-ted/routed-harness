@@ -108,6 +108,23 @@ Gemini's 4,096-token cache minimum as cold.
 **Done when:** one dev session shows a delegated sub-task, a receipt, and a readable `/route`.
 **You push.**
 
+**Status: done 10 Dec 2026.** 60 unit tests pass (incl. `integrity.test.ts`: no `before_provider_request`/`context`
+hook anywhere in `plugin/src`). `docker/probes/phase3.sh`, two user turns:
+- Gemini plans and fixes `calc.py`; DN-1 hands over to Nemotron (priced).
+- Nemotron's tests fail, so UP-2 raises its effort, and the cache is kept.
+- Nemotron reads `payments/fee.py`: FL-1 + XP-1 apply, so the edit is **blocked**.
+- Nemotron calls **`delegate`** with a spec; a fresh Gemini child (level-2 trace, `parent_id`) fixes it in 8 calls.
+- `all passed`. The receipt printed (19 calls: 13 main + 6 in the child); `/route` and `/route receipt` from a later
+  process explain the decisions.
+
+Fixed on the way:
+- `/route` and the receipt read the trace file, so they work across `pi --continue` processes.
+- Notices only when a decision changes something.
+- `run_tests.py` is now recognised as a test run.
+- FB-1 waits for 2 failures.
+
+Evidence: `docs/probes/phase3/`.
+
 ## Phase 4: Harbor setup + practice runs (tomorrow)
 
 | Step | What |

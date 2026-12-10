@@ -272,6 +272,24 @@ prefix that is ~4 calls/minute on Gemini.
 NVIDIA's responses carry no rate-limit headers (checked 10 Dec), so its limit can only be read on build.nvidia.com
 or measured.
 
+### Gemini 3.5 Flash Lite errors during the Phase 2-3 sessions (10 Dec 2026, `docs/probes/phase2/`, `phase3/`)
+
+Flash Lite also returns 503 "high demand" now and then.
+- **Saved sessions:** 4 of 21 Gemini requests failed (19%). Phase 2 run B: 1 of 4. Phase 3 main: 1 of 3. Phase 3
+  child: 2 of 8.
+- **Two earlier Phase 3 runs** (files overwritten, console output only) failed 4 more times.
+- **Every failure inside a delegated child was recovered by Pi's own retry** on the next attempt (there is no routing
+  in a child).
+- **In the routed sessions, the first version of FB-1 moved to Nemotron at the first failure.** XP-1 then kept Gemini
+  out for the rest of the task; in phase2 run B the payments edit stayed blocked.
+
+**Change (policy 1.1.0):** FB-1 now retries the strong model once and falls back only after 2 failures in a row
+(`after_failures: 2`). Confirmed in `phase3/`: the Gemini 503 on main call 1 was retried on Gemini (trace: `reason: retry`, no rule fired), which answered,
+and the task went on to the normal DN-1 handover.
+
+Also seen: a delegated child's 503s show up as `stopReason: "error"` messages with zero usage; the receipt leaves
+them out of the call count and the cost, while `delegate_end.calls` counts attempts.
+
 ## Harbor 0.28.0 (tested)
 
 - Installed in `.venv` (host). `harbor.exe` is blocked by Windows ("Permission denied"); run it as

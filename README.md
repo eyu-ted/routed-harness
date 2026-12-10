@@ -10,12 +10,15 @@ both on free tiers.
 > gpt-oss-20b. NVIDIA retired gpt-oss-20b on 18 Nov 2026 (HTTP 410), and Gemini 3.8 Flash's free tier allows only
 > 20 requests per day. Evidence and tests: `docs/platform-notes.md`. The interim files are left unchanged.
 
-Status (10 Dec 2026): Phase 2 done, **level-1 routing**. Each task starts on the strong model to read and plan
-(rule ST-1). After its first edit it hands over once to the cheap model (DN-1), and that switch is priced before it
-happens. Step-up and step-down rules then change the cheap model's effort. Floors (FL-1: `payments/`, `auth/`) are
-applied last, and an edit the platform cannot route to the strong model is blocked. The rules live in
-`plugin/policy.yaml`. Not built yet: the delegate tool (level 2) and the receipt (Phase 3), and the Harbor run command
-(Phase 4).
+Status (10 Dec 2026): Phase 3 done, **both routing levels, receipt and `/route`**.
+- **Level 1:** each task starts on the strong model to read and plan (rule ST-1). After its first edit it hands over
+  once to the cheap model (DN-1), and that switch is priced before it happens. Step-up and step-down rules then
+  change the cheap model's effort. Floors (FL-1: `payments/`, `auth/`) are applied last.
+- **Level 2:** the `delegate` tool runs a sub-task in a fresh child Pi on the strong model. The child sees only the
+  written spec. It is how a floor-path edit, blocked for the cheap model, still gets done.
+- **Receipt:** printed and saved at the end of each run.
+- **Rules:** live in `plugin/policy.yaml`.
+- **Not built yet:** the Harbor run command (Phase 4).
 
 ## What is here
 
@@ -75,15 +78,26 @@ and prints the exact error.
 | `/route off` | Turns routing off and pins Pi to configuration A's model (`google/gemini-3.5-flash-lite`) |
 | `/route off cheap` | Same, but pins the cheap model (`nvidia/nemotron-3.5-lightning-30b-a3b`) |
 | `/route on` | Turns routing back on (`pi-route/auto`) |
+| `/route receipt` | The receipt so far: model mix, list-price cost (cached in / uncached in / out), cache hit rate, switches, delegations, and an **estimated** cost had the task been pinned to configuration A |
+
+- **Delegate tool** (level 2): the model calls `delegate` with a spec: `goal`, `files` (path + why), `known_facts`,
+  `constraints`, `done_when`, `return`. A child `pi` process runs on the tier the policy picks (DL-1: at least tier 3,
+  and at least the floor of any file in the spec), in the same folder, with **only** the spec, and its report comes back
+  as the tool result. The child's own trace starts with `plugin_loaded` at `level: 2` and a `parent_id`; its Pi session
+  goes to `$PI_ROUTE_TRACE_DIR/children/`. A delegation is refused when the main call already runs on the strong model.
+- **Receipt:** at the end of every run, `<session-id>.receipt.json` next to the trace, a `receipt` trace record, and a
+  few printed lines. "Paid" is $0 (free tiers); list prices come from `plugin/prices.yaml`.
 
 - **Trace:** one JSON line per event in `$PI_ROUTE_TRACE_DIR/<session-id>.jsonl` (default `.pi-route/traces/` in the
   working directory). The first line of each Pi start is `plugin_loaded` with the Pi and plugin versions.
   `PI_ROUTE_TASK_ID`, if set, is copied into every record.
 - **Trace records:** `route_decision` before every routed call (signals, the engine's advice, rules fired, rules
   that held a switch, the stay/switch estimate, what a switch loses), `usage_reported` after it (the provider's token
-  counts and latency), `floor_block`, `compaction`, `route_off`/`route_on`.
-- **Notices:** each switch or other notable decision prints one line starting `[pi-route]` on stderr (and in Pi's UI
-  when there is one).
+  counts and latency), `floor_block`, `delegate_start`/`delegate_end` (level 2, with `parent_id`, the spec, the
+  estimate and the child's reported usage), `compaction`, `receipt`, `route_off`/`route_on`.
+- **Notices:** each switch, and each decision that changes something, prints one line starting `[pi-route]` on stderr
+  (and in Pi's UI when there is one). `/route` reads the trace file, so it also explains decisions made by an earlier
+  `pi --continue` process of the same session.
 
 ## Tests
 
@@ -91,5 +105,14 @@ and prints the exact error.
 docker run --rm -v "$PWD:/work" -w /work/plugin pi-route-dev npm test     # unit tests (node --test)
 docker run --rm --env-file .env -v "$PWD:/work" pi-route-dev bash /work/docker/probes/phase1.sh   # /route on/off check
 docker run --rm --env-file .env -v "$PWD:/work" pi-route-dev bash /work/docker/probes/phase2.sh   # two routed sessions
+docker run --rm --env-file .env -v "$PWD:/work" pi-route-dev bash /work/docker/probes/phase3.sh   # delegation, receipt, /route
 ```
+
+## Credits
+
+- `plugin/src/delegate.ts`: the child-process part (start `pi --mode json -p`, read `message_end` events, add up usage)
+  is adapted from Pi's example `examples/extensions/subagent/index.ts` (MIT, `@earendil-works/pi-coding-agent` 1.8.0).
+  Ours: the spec format, the level-2 decision (DL-1 + floors + estimate) and the trace records.
+- The plan-strong/build-cheap shape follows Pi's example `examples/extensions/jev-router.ts` (same package); the code is ours.
+- `yaml@2.9.0` (ISC) parses `policy.yaml` and `prices.yaml`.
 

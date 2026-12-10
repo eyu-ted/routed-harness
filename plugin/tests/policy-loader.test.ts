@@ -7,7 +7,8 @@ test("the shipped policy.yaml and prices.yaml load and agree", () => {
   const p = parsePolicy(POLICY_TEXT);
   const prices = parsePrices(PRICES_TEXT);
   checkPricesCoverPolicy(p, prices);
-  assert.equal(p.version, "1.0.0");
+  assert.equal(p.version, "1.1.0");
+  assert.deepEqual(p.delegate, { id: "DL-1", tier: 3, refuse_from_tier: 3, timeout_s: 900 });
   assert.equal(p.engine.name, "rules");
   assert.deepEqual(p.tiers[1], { model: "cheap", effort: "low" });
   assert.equal(p.start.tier, 3);

@@ -166,15 +166,20 @@ test("LT-1: a slow last call lowers the effort on the same model", async () => {
   assert.ok(r.decision!.rules_fired.includes("LT-1"));
 });
 
-test("FB-1: when the strong model's request fails, the retry goes to the cheap model", async () => {
+test("FB-1: the first strong-model failure is retried on Gemini; the second in a row goes to the cheap model", async () => {
   const c = new Convo().user().call(GEMINI, [read("a.py")]);
-  const r = await route(c.messages, { phase: "plan", tier: 3, last_switch_call: 0 }, rulesEngine, {
-    reason: "retry",
-    failed: { model: { provider: "google", id: "gemini-3.5-flash-lite" }, thinkingLevel: "medium", message: { errorMessage: "429 RESOURCE_EXHAUSTED" } },
-  });
-  assert.equal(r.provider, "nvidia");
-  assert.deepEqual(r.decision!.rules_fired, ["FB-1"]);
-  assert.match(String((r.record!.failed as any).error), /429/);
+  const retry = { reason: "retry" as const, failed: { model: { provider: "google", id: "gemini-3.5-flash-lite" }, thinkingLevel: "medium", message: { errorMessage: "503 UNAVAILABLE" } } };
+  const first = await route(c.messages, { phase: "plan", tier: 3, last_switch_call: 0 }, rulesEngine, retry);
+  assert.equal(first.provider, "google");
+  assert.deepEqual(first.decision!.rules_fired, []);
+  assert.equal(first.state!.strong_failures, 1);
+  const second = await route(c.messages, first.state, rulesEngine, retry);
+  assert.equal(second.provider, "nvidia");
+  assert.deepEqual(second.decision!.rules_fired, ["FB-1"]);
+  assert.equal(second.state!.strong_failures, undefined, "the count resets after the fallback");
+  assert.match(String((second.record!.failed as any).error), /503/);
+  const ok = await route(c.messages, first.state, rulesEngine);
+  assert.equal(ok.state!.strong_failures, undefined, "a normal call clears the count");
 });
 
 test("direct requests (compaction summaries) go to tier 1 and leave the state alone", async () => {

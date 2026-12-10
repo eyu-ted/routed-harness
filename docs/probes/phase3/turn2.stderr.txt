@@ -1,0 +1,16 @@
+[pi-route] loaded (pi 1.8.0, pi-route 0.3.0, policy 1.1.0, engine rules); routing on; trace /work/docs/probes/phase3/traces/01a26047-43b6-7093-809c-4a16be9c4a1b.jsonl
+[pi-route] 14:07:27  call 6: nemotron-3.5-lightning-30b-a3b (low) -> nemotron-3.5-lightning-30b-a3b (high). Why: UP-2: tests fail after an edit; priced: switch $0.00003 vs stay $0.00003 for this call.
+[pi-route] 14:07:29  call 7: stayed on nemotron-3.5-lightning-30b-a3b (high); a change was held (NS-1: too soon after the last switch).
+[pi-route] 14:07:30  call 8: stayed on nemotron-3.5-lightning-30b-a3b (high). UP-2: tests fail after an edit; XP-1: the strong model cannot take over in the middle of this turn (Gemini rejects the cheap model's tool calls). The strong model is needed but cannot take over here: hand this part to a strong sub-task.
+[pi-route] 14:07:37  call 10: stayed on nemotron-3.5-lightning-30b-a3b (high). UP-2: tests fail after an edit; XP-1: the strong model cannot take over in the middle of this turn (Gemini rejects the cheap model's tool calls); FL-1: a file under a protected folder is involved, so at least the floor tier. The strong model is needed but cannot take over here: hand this part to a strong sub-task.
+[pi-route] FL-1: blocked edit of payments/fee.py (needs tier 3, this call ran on tier 2)
+[pi-route] 14:07:55  Delegated sub-task 01a26047-43b6-7093-809c-4a16be9c4a1b#d1 to gemini-3.5-flash-lite (medium): "Fix the bug in payments/fee.py where min(30, ...) should be max(30, ...) - the f". Why: DL-1: a sub-task goes to a fresh child Pi that sees only the written spec; FL-1: a file under a protected folder is involved, so at least the floor tier; est. first child call $0.00046 (cold cache, no history), parent's next call $0.00005.
+[pi-route] 14:09:11  Sub-task 01a26047-43b6-7093-809c-4a16be9c4a1b#d1 completed: 8 calls in 76 s.
+[pi-route] 14:09:11  call 12: stayed on nemotron-3.5-lightning-30b-a3b (high). FL-1: a file under a protected folder is involved, so at least the floor tier. The strong model is needed but cannot take over here: hand this part to a strong sub-task.
+[pi-route] receipt: 19 LLM calls (13 main, 6 in 1 delegated sub-task); 1 model switches, 1 effort-only changes
+  model mix:
+    gemini-3.5-flash-lite: 8 calls, 15599 in (0 cached), 1058 out, $0.0073
+    nemotron-3.5-lightning-30b-a3b: 11 calls, 34207 in (21120 cached), 1622 out, $0.0011
+  list-price cost $0.0084 (uncached in $0.0053, cached in $0.0002, out $0.0029); paid $0 (free tiers)
+  cache hit rate 42%
+  ESTIMATED cost if pinned to google/gemini-3.5-flash-lite (config A): $0.0159 (same tokens at its prices; an estimate, not a measurement)

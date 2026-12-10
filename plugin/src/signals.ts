@@ -50,7 +50,7 @@ const EDIT_TOOLS = new Set(["edit", "write"]);
 const PATH_TOOLS = new Set(["read", "edit", "write"]);
 
 // A bash command that runs tests. Broad on purpose; false positives only make the router more careful.
-const TEST_COMMAND = /\b(pytest|py\.test|unittest|tox|nox|nosetests|go test|cargo test|jest|vitest|mocha|mvn( -\S+)* test|gradle\w* test|make test|npm (run )?test|yarn test|pnpm test|test_\w+\.py|\w+_test\.py)\b/;
+const TEST_COMMAND = /\b(pytest|py\.test|unittest|tox|nox|nosetests|go test|cargo test|jest|vitest|mocha|mvn( -\S+)* test|gradle\w* test|make test|npm (run )?test|yarn test|pnpm test|\w*tests?\w*\.py)\b/; // the last part: test_x.py, x_test.py, run_tests.py, tests.py
 // Test output that shows failures.
 const TEST_FAILED = /(\b\d+ (failed|errors?)\b|\bFAILED\b|^FAIL\b|AssertionError|Traceback \(most recent call last\)|\bERRORS?\b)/m;
 
@@ -156,7 +156,8 @@ export function computeFeatures(messages: readonly Msg[], policy: Policy): Featu
   const events: { kind: "edit" | "test"; failed: boolean; call: number }[] = [];
   for (const c of calls) {
     for (const r of c.results) {
-      if (EDIT_TOOLS.has(r.name) && !r.isError) events.push({ kind: "edit", failed: false, call: c.index });
+      // A completed delegation changed files on the parent's behalf: progress, like an edit.
+      if ((EDIT_TOOLS.has(r.name) || r.name === "delegate") && !r.isError) events.push({ kind: "edit", failed: false, call: c.index });
       if (r.name === "bash" && r.command && TEST_COMMAND.test(r.command)) {
         events.push({ kind: "test", failed: r.isError || TEST_FAILED.test(r.text), call: c.index });
       }

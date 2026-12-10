@@ -46,6 +46,18 @@ test("only decision events are kept for /route, newest last, at most n", () => {
   assert.deepEqual(last.map((r) => r.n), [2, 3, 4, 5, 6]);
 });
 
+test("/route works across processes: a new Recorder on the same session reads earlier decisions from the file", () => {
+  const dir = join(mkdtempSync(join(tmpdir(), "pi-route-")), "traces");
+  const make = () => new Recorder({ dir, sessionId: "sess-1", now: fixedNow, stderr: () => {} });
+  const first = make();
+  first.write({ event: "route_decision", switched: true, from: { tier: 3 }, held_by: [], floors: [] });
+  first.write({ event: "route_decision", switched: false, from: { tier: 1 }, held_by: [], floors: [] }); // not notable
+  const second = make(); // same dir + session id, like `pi --continue`
+  const seen = second.lastDecisions(5);
+  assert.equal(seen.length, 1);
+  assert.equal(seen[0].switched, true);
+});
+
 test("notice goes to stderr with a prefix, and to the UI only when there is one", () => {
   const err: string[] = [];
   const shown: string[] = [];
