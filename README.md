@@ -3,8 +3,12 @@
 A Pi plugin that routes each LLM call and sub-task to a model and reasoning effort
 (TRP2 Week 1, "The Routed Harness").
 
-Model pool: Gemini 3.8 Flash (Google, strong) and gpt-oss-20b on NVIDIA's developer API (cheap),
+Model pool: Gemini 3.5 Flash Lite (Google, strong) and Nemotron 3.5 Lightning on NVIDIA's developer API (cheap),
 both on free tiers.
+
+> **Pool changed after the interim (10 Dec 2026).** The interim world and `PREDICTIONS.md` name Gemini 3.8 Flash and
+> gpt-oss-20b. NVIDIA retired gpt-oss-20b on 18 Nov 2026 (HTTP 410), and Gemini 3.8 Flash's free tier allows only
+> 20 requests per day. Evidence and tests: `docs/platform-notes.md`. The interim files are left unchanged.
 
 Status: interim (Sim Hours world and scenarios). The plugin, policy, design and run commands will be added
 for the final submission.

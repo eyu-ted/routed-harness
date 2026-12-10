@@ -1,0 +1,8 @@
+{"seq":0,"t":1796900617634,"mode":"setmodel-toolcall","event":"session_start","ctxModel":"nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"}
+{"seq":1,"t":1796900617643,"mode":"setmodel-toolcall","event":"turn_start","turnIndex":0,"ctxModel":"nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"}
+{"seq":2,"t":1796900618970,"mode":"setmodel-toolcall","event":"assistant","servedBy":"nvidia/nvidia/nemotron-3.5-lightning-30b-a3b","thinkingLevel":"medium","stop":"toolUse","tools":["bash"],"input":1559,"cacheRead":0}
+{"seq":3,"t":1796900618977,"mode":"setmodel-toolcall","event":"tool_call","tool":"bash"}
+{"seq":4,"t":1796900618982,"mode":"setmodel-toolcall","event":"model_select","from":"nvidia/nvidia/nemotron-3.5-lightning-30b-a3b","to":"google/gemini-3.5-flash-lite","source":"set"}
+{"seq":5,"t":1796900618986,"mode":"setmodel-toolcall","event":"switch_requested","where":"tool_call (during call 1's tool)","to":"google/gemini-3.5-flash-lite","found":true,"ok":true,"ctxModelAfter":"google/gemini-3.5-flash-lite"}
+{"seq":6,"t":1796900619004,"mode":"setmodel-toolcall","event":"turn_start","turnIndex":1,"ctxModel":"google/gemini-3.5-flash-lite"}
+{"seq":7,"t":1796900619878,"mode":"setmodel-toolcall","event":"assistant","servedBy":"google/gemini-3.5-flash-lite","thinkingLevel":"medium","stop":"error","tools":[],"input":0,"cacheRead":0}
