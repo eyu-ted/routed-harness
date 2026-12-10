@@ -6,7 +6,9 @@
 set -euo pipefail
 MODE="$1"; A="$2"; B="$3"
 OUT=/work/docs/probes; mkdir -p "$OUT"
-LOG="$OUT/nextcall-$MODE.jsonl"; : > "$LOG"
+# One file per mode AND direction, so later runs never overwrite earlier evidence.
+DIR_LABEL="${A%%:*}-to-${B%%:*}"
+LOG="$OUT/nextcall-$MODE.$DIR_LABEL.jsonl"; : > "$LOG"
 
 REPO=$(mktemp -d); cd "$REPO"; git init -q
 printf 'def add(a, b):\n    return a - b\n' > calc.py
@@ -24,7 +26,7 @@ tail -3 "$REPO/pi.err" || true
 echo "--- test: $(python3 test_calc.py 2>&1 | tail -1)"
 echo "--- extension log ($LOG):"; cat "$LOG"
 SESSION=$(ls "$REPO"/.sessions/*.jsonl | head -1)
-cp "$SESSION" "$OUT/nextcall-$MODE.session.jsonl"
+cp "$SESSION" "$OUT/nextcall-$MODE.$DIR_LABEL.session.jsonl"
 echo "--- session JSONL: model_change entries and the model of each assistant message, in order:"
 jq -c 'if .type=="message" and .message.role=="assistant" then {assistant: "\(.message.provider)/\(.message.model)", stop: .message.stopReason}
        elif .type=="model_change" then {model_change: .} else empty end' "$SESSION"

@@ -162,8 +162,8 @@ with a repeated long prompt in 0.6).
 | # | Probe | Result |
 |---|---|---|
 | T8 | `smoke.sh nvidia nemotron-3.5-lightning` (fix a bug, run a test) | **Passed.** 5 calls, 8 s, tools bash → read → edit → bash; test prints OK. First request only 1,560 tokens (empty repo). Calls 4–5 reported `cacheRead` 2,112. |
-| T9 | `cache.sh` on Nemotron, run 1 (25.7K-token prompt) | call 1 cacheRead 0 · call 2 cacheRead 25,344 (98%) · call 3 with **thinking medium→high** cacheRead 25,344 |
-| T10 | `cache.sh` on Nemotron, run 2 (**38,005-token first request**, above Pi's ~33K) | **Passed.** call 1 cacheRead 0 · call 2 cacheRead 35,904 (94%) · call 3 thinking→high cacheRead 38,016. `cacheWrite` always 0. |
+| T9 | `cache.sh` on Nemotron, run 1 (25.7K-token prompt; **session file overwritten by T10**, numbers from the console output only) | call 1 cacheRead 0 · call 2 cacheRead 25,344 (98%) · call 3 with **thinking medium→high** cacheRead 25,344 |
+| T10 | `cache.sh` on Nemotron, run 2 (**38,005-token first request**, above Pi's ~33K; file `cache-nvidia-nvidia_nemotron-3.5-lightning-30b-a3b.session.jsonl`) | **Passed.** call 1 cacheRead 0 · call 2 cacheRead 35,904 (94%) · call 3 thinking→high cacheRead 38,016. `cacheWrite` always 0. |
 | T11 | `smoke.sh google gemini-3.8-flash` | **Failed: 4 × HTTP 503.** Pi retried 4 times, then **`pi --print` exited 0** although no call succeeded. Runners must check `stopReason: "error"`, not the exit code. |
 | T12 | Gemini Interactions API, 3.8 Flash and 4 Hydrogen | 503 as well. |
 | T13 | `gemini_watch.sh` (every 2–3 min) | Every call 503 for both models from 10:05 to 10:17 UTC and still running (`docs/probes/gemini-availability.log`). |
@@ -176,7 +176,9 @@ with a repeated long prompt in 0.6).
 Task: the smoke bug-fix (6 calls). The test extension starts on A = Nemotron 3.5 Lightning and switches to
 B = Laguna XS 2.1 (both NVIDIA, because Gemini was down; to repeat across providers when Gemini is back).
 We read which physical model served each call from the assistant messages in Pi's session JSONL
-(`docs/probes/nextcall-<mode>.session.jsonl`) and from the extension's own log (`nextcall-<mode>.jsonl`).
+(`docs/probes/nextcall-<mode>.nvidia-to-nvidia.session.jsonl`) and from the extension's own log
+(`nextcall-<mode>.nvidia-to-nvidia.jsonl`). These files are from a re-run on 10 Dec ~11:30 UTC with the same result:
+the first runs' files were overwritten by later runs (a probe-script bug, fixed: file names now include the direction).
 
 | Mode | Switch made | Call 1 served by | Call 2 served by | Calls 3–6 |
 |---|---|---|---|---|

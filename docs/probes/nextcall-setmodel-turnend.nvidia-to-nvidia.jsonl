@@ -1,0 +1,15 @@
+{"seq":0,"t":1796901513435,"mode":"setmodel-turnend","event":"session_start","ctxModel":"nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"}
+{"seq":1,"t":1796901513442,"mode":"setmodel-turnend","event":"turn_start","turnIndex":0,"ctxModel":"nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"}
+{"seq":2,"t":1796901514493,"mode":"setmodel-turnend","event":"assistant","servedBy":"nvidia/nvidia/nemotron-3.5-lightning-30b-a3b","thinkingLevel":"medium","stop":"toolUse","tools":["bash"],"input":1561,"cacheRead":0}
+{"seq":3,"t":1796901514523,"mode":"setmodel-turnend","event":"model_select","from":"nvidia/nvidia/nemotron-3.5-lightning-30b-a3b","to":"nvidia/poolside/laguna-xs-2.1","source":"set"}
+{"seq":4,"t":1796901514529,"mode":"setmodel-turnend","event":"switch_requested","where":"turn_end of turn 0","to":"nvidia/poolside/laguna-xs-2.1","found":true,"ok":true,"ctxModelAfter":"nvidia/poolside/laguna-xs-2.1"}
+{"seq":5,"t":1796901514534,"mode":"setmodel-turnend","event":"turn_start","turnIndex":1,"ctxModel":"nvidia/poolside/laguna-xs-2.1"}
+{"seq":6,"t":1796901515927,"mode":"setmodel-turnend","event":"assistant","servedBy":"nvidia/poolside/laguna-xs-2.1","thinkingLevel":"medium","stop":"toolUse","tools":["read"],"input":1553,"cacheRead":0}
+{"seq":7,"t":1796901515935,"mode":"setmodel-turnend","event":"turn_start","turnIndex":2,"ctxModel":"nvidia/poolside/laguna-xs-2.1"}
+{"seq":8,"t":1796901517358,"mode":"setmodel-turnend","event":"assistant","servedBy":"nvidia/poolside/laguna-xs-2.1","thinkingLevel":"medium","stop":"toolUse","tools":["read"],"input":47,"cacheRead":1552}
+{"seq":9,"t":1796901517366,"mode":"setmodel-turnend","event":"turn_start","turnIndex":3,"ctxModel":"nvidia/poolside/laguna-xs-2.1"}
+{"seq":10,"t":1796901519343,"mode":"setmodel-turnend","event":"assistant","servedBy":"nvidia/poolside/laguna-xs-2.1","thinkingLevel":"medium","stop":"toolUse","tools":["edit"],"input":76,"cacheRead":1584}
+{"seq":11,"t":1796901519351,"mode":"setmodel-turnend","event":"turn_start","turnIndex":4,"ctxModel":"nvidia/poolside/laguna-xs-2.1"}
+{"seq":12,"t":1796901520504,"mode":"setmodel-turnend","event":"assistant","servedBy":"nvidia/poolside/laguna-xs-2.1","thinkingLevel":"medium","stop":"toolUse","tools":["bash"],"input":92,"cacheRead":1648}
+{"seq":13,"t":1796901520527,"mode":"setmodel-turnend","event":"turn_start","turnIndex":5,"ctxModel":"nvidia/poolside/laguna-xs-2.1"}
+{"seq":14,"t":1796901521722,"mode":"setmodel-turnend","event":"assistant","servedBy":"nvidia/poolside/laguna-xs-2.1","thinkingLevel":"medium","stop":"stop","tools":[],"input":76,"cacheRead":1728}
