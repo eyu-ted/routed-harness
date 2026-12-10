@@ -14,8 +14,17 @@ export interface WrittenRecord extends TraceRecord {
   task_id: string | null;
 }
 
-// Events that are routing decisions (shown by /route). Phase 2 adds "route_decision".
-export const DECISION_EVENTS = new Set(["route_decision", "route_off", "route_on"]);
+// Events shown by /route. A route_decision is shown only when something happened (a switch, the first call,
+// a held switch, a floor, or a needed delegation); "stayed on the same tier" decisions are only in the trace.
+export const DECISION_EVENTS = new Set(["route_decision", "route_off", "route_on", "floor_block"]);
+
+export function isNotable(r: TraceRecord): boolean {
+  if (!DECISION_EVENTS.has(r.event)) return false;
+  if (r.event !== "route_decision") return true;
+  const held = Array.isArray(r.held_by) ? r.held_by.length : 0;
+  const floors = Array.isArray(r.floors) ? r.floors.length : 0;
+  return r.switched === true || r.from === null || r.needs_delegate === true || held > 0 || floors > 0;
+}
 
 // Where traces go: PI_ROUTE_TRACE_DIR if set (Harbor runs set it), else <cwd>/.pi-route/traces.
 export function traceDir(env: Record<string, string | undefined>, cwd: string): string {
@@ -63,7 +72,7 @@ export class Recorder {
       ...record,
     };
     appendFileSync(this.file, JSON.stringify(written) + "\n");
-    if (DECISION_EVENTS.has(record.event)) this.decisions.push(written);
+    if (isNotable(record)) this.decisions.push(written);
     return written;
   }
 

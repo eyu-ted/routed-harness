@@ -1,0 +1,11 @@
+{
+  "providers": {
+    "nvidia": {
+      "modelOverrides": {
+        "nvidia/nemotron-3.5-lightning-30b-a3b": {
+          "compat": { "supportsReasoningEffort": true }
+        }
+      }
+    }
+  }
+}

@@ -167,8 +167,10 @@ payback  = how many later calls the cheaper model needs to earn the switch back
     tokens and gives no guaranteed TTL ("best-effort"); NVIDIA cached from ~2K tokens. Neither reports a write
     charge (`cacheWrite` 0), so `cache_write_premium` is 0 for both; the brief's 1.25× write premium does not apply
     to our pool, and DESIGN.md must say so.
-  - **Changing effort keeps the cache on NVIDIA but loses it on Gemini** (each tested twice). So the pricer
-    must treat an effort change on Gemini like a model switch (cold prefix), and on NVIDIA as free.
+  - **Changing effort keeps the cache on NVIDIA but loses it on Gemini** (Gemini tested twice, T16/T18; NVIDIA T20).
+    Pi only sends effort to Nemotron when `models.json` sets `compat.supportsReasoningEffort: true` (T19), so the
+    install includes that override. The pricer treats an effort change on Gemini like a model switch (cold prefix)
+    and on NVIDIA as free.
   - Gemini's free-tier 250K tokens-per-minute limit counts cached tokens too (inferred from a 429).
 
 ### (5) Switcher: level 1 routing, between LLM calls
@@ -201,6 +203,14 @@ payback  = how many later calls the cheaper model needs to earn the switch back
     `retry` and the router falls back to the previous model and logs it.
   - Injecting a dummy signature through `before_provider_request` would fix it but rewrites the request
     (rubric "Context integrity"), so we do not. Decision on the exact step-up path: **Phase 2, with the user.**
+  - **Decided 10 Dec: "plan strong, build cheap"** (the same shape as Pi's `examples/extensions/jev-router.ts`).
+    ST-1 starts every task on Gemini (tier 3); DN-1 hands over once to Nemotron after Gemini's first successful edit
+    (or 8 planning calls), priced like any switch. After that, level 1 only moves between tiers 1 and 2 (Nemotron
+    effort, cache kept). When a rule or a floor needs the strong model, the decision records it (`needs_delegate`,
+    `served_limited_by: "XP-1"`) and a floor-path edit is blocked by the `tool_call` gate; Phase 3's delegate tool
+    gives that work to a Gemini child with a fresh spec.
+  - Built in Phase 2: `plugin/src/{signals,policy,pricer,router,policy-loader}.ts`, `engines/{rules,judge}.ts`.
+    Engines return a **tier** (1–4) with confidence and reason, not a model name: the policy maps tiers to models.
 - Context the work receives: Pi's normal full conversation, unchanged. What a switch loses:
   - the old provider's prompt cache;
   - the other model's thinking blocks, which Pi drops after a switch (brief requirement 5);

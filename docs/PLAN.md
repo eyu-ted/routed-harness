@@ -87,6 +87,14 @@ the next call was served by `google/gemini-3.5-flash-lite`).
 **Done when:** all tests pass and a short dev-container session shows real switch decisions in the trace.
 **You push:** plugin code + tests. You read `policy.yaml` and ask me about any rule you can't explain.
 
+**Status: done 10 Dec 2026.** Step-up path chosen with the user: **plan strong, build cheap** (ST-1 start on Gemini,
+DN-1 hand over to Nemotron after the first edit). 47 unit tests pass (`plugin/tests/`). `docker/probes/phase2.sh`:
+run A planned on Gemini (6 calls), handed over at call 7 (priced), Nemotron finished, tests pass; run B hit a Gemini
+503, FB-1 moved the retry to Nemotron, and FL-1 blocked Nemotron's edit of `payments/fee.py`, so the task stopped
+unfixed until Phase 3's delegate exists. Evidence: `docs/probes/phase2/`. Found on the way: Pi does not send
+effort to Nemotron without `plugin/models.json` (platform-notes T19/T20), and the pricer must treat prompts below
+Gemini's 4,096-token cache minimum as cold.
+
 ## Phase 3: delegate + receipt (tomorrow)
 
 | Step | What |

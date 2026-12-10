@@ -25,10 +25,51 @@ export function parseRouteArgs(args: string, defaultPin: "strong" | "cheap"): Ro
   return { kind: "help", error: `unknown arguments "${args.trim()}"` };
 }
 
+// Each rule id in plain words (POLICY.md says the same at more length).
+export function ruleWords(id: string): string {
+  const words: Record<string, string> = {
+    "ST-1": "a new task starts on the strong model to read and plan",
+    "DN-1": "the strong model made its first edit (or planned long enough), so the cheap model takes over",
+    "DN-2": "several calls in a row went cleanly, so one tier down",
+    "UP-1": "commands keep failing",
+    "UP-2": "tests fail after an edit",
+    "UP-3": "the same file was edited again and again",
+    "UP-4": "no progress for several calls",
+    "LT-1": "the last call was too slow, so less effort",
+    "CE-1": "this task passed its cost ceiling",
+    "FB-1": "the strong model's provider failed, so the cheap model retries",
+    "XP-1": "the strong model cannot take over in the middle of this turn (Gemini rejects the cheap model's tool calls)",
+    "NS-1": "too soon after the last switch",
+    "NS-2": "the switch would not pay for its lost cache soon enough",
+  };
+  if (words[id]) return words[id];
+  if (id.startsWith("FL-")) return "a file under a protected folder is involved, so at least the floor tier";
+  return id;
+}
+
+const usd = (x: unknown) => (typeof x === "number" ? `$${x.toFixed(5)}` : "?");
+const modelEffort = (side: any) => (side ? `${String(side.model).split("/").pop()} (${side.effort})` : "?");
+
 // One decision record in plain words, e.g. "10:31:02  You turned routing off; Pi is pinned to google/...".
 export function describeDecision(r: WrittenRecord): string {
   const time = r.ts.slice(11, 19);
   switch (r.event) {
+    case "route_decision": {
+      const rules = (r.rules_fired as string[]) ?? [];
+      const held = (r.held_by as string[]) ?? [];
+      const est = r.estimate as any;
+      const why = rules.length ? rules.map((id) => `${id}: ${ruleWords(id)}`).join("; ") : "the engine's advice";
+      const price = est ? `; priced: switch ${usd(est.switch_usd)} vs stay ${usd(est.stay_usd)} for this call${est.payback_calls === null ? ", never pays back" : est.payback_calls > 0 ? `, pays back in ${est.payback_calls} calls` : ""}` : "";
+      let line: string;
+      if (r.from === null) line = `call ${r.call_index}: started on ${modelEffort(r.to)}. Why: ${why}`;
+      else if (r.switched) line = `call ${r.call_index}: ${modelEffort(r.from)} -> ${modelEffort(r.to)}. Why: ${why}${price}`;
+      else if (held.length) line = `call ${r.call_index}: stayed on ${modelEffort(r.to)}; a change was held (${held.map((h) => `${h}: ${ruleWords(h)}`).join("; ")})`;
+      else line = `call ${r.call_index}: stayed on ${modelEffort(r.to)}. ${why}`;
+      if (r.needs_delegate) line += ". The strong model is needed but cannot take over here: hand this part to a strong sub-task";
+      return `${time}  ${line}.`;
+    }
+    case "floor_block":
+      return `${time}  ${String(r.rule)}: blocked ${String(r.tool)} of ${String(r.path)} (needs tier ${String(r.min_tier)}, the call ran on tier ${String(r.served_tier)}).`;
     case "route_off":
       return r.ok
         ? `${time}  Routing turned off; Pi is pinned to ${String(r.pinned)}.`

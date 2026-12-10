@@ -1,0 +1,15 @@
+{"ev":"tool_call","tool":"bash","input":{"command":"python3 test_calc.py"}}
+{"ev":"tool_result","tool":"bash","input":{"command":"python3 test_calc.py"},"isError":true,"text":"Traceback (most recent call last):\n  File \"/tmp/tmp.2V0K6b2jEb/test_calc.py\", line 2, in <module>\n    assert add(2, 3) == 5, \"add is broken\"\n           ^^^^^^^^^^^^^^\nAssertionError: add is broken\n\n\nCommand exited with code 1"}
+{"ev":"tool_execution_end","tool":"bash","isError":true,"durationMs":66}
+{"ev":"tool_call","tool":"read","input":{"path":"/tmp/tmp.2V0K6b2jEb/test_calc.py"}}
+{"ev":"tool_call","tool":"read","input":{"path":"/tmp/tmp.2V0K6b2jEb/calc.py"}}
+{"ev":"tool_result","tool":"read","input":{"path":"/tmp/tmp.2V0K6b2jEb/test_calc.py"},"isError":false,"text":"from calc import add\nassert add(2, 3) == 5, \"add is broken\"\nprint(\"OK\")\n"}
+{"ev":"tool_execution_end","tool":"read","isError":false,"durationMs":7}
+{"ev":"tool_result","tool":"read","input":{"path":"/tmp/tmp.2V0K6b2jEb/calc.py"},"isError":false,"text":"def add(a, b):\n    return a - b\n"}
+{"ev":"tool_execution_end","tool":"read","isError":false,"durationMs":15}
+{"ev":"tool_call","tool":"edit","input":{"path":"/tmp/tmp.2V0K6b2jEb/calc.py","edits":[{"oldText":"return a - b","newText":"return a + b"}]}}
+{"ev":"tool_result","tool":"edit","input":{"path":"/tmp/tmp.2V0K6b2jEb/calc.py","edits":[{"oldText":"return a - b","newText":"return a + b"}]},"isError":false,"details":{"diff":" 1 def add(a, b):\n-2     return a - b\n+2     return a + b","patch":"--- /tmp/tmp.2V0K6b2jEb/calc.py\n+++ /tmp/tmp.2V0K6b2jEb/calc.py\n@@ -1,2 +1,2 @@\n def add(a, b):\n-    return a - b\n+    return a + b\n","firstChangedLine":2},"text":"Successfully replaced 1 block(s) in /tmp/tmp.2V0K6b2jEb/calc.py."}
+{"ev":"tool_execution_end","tool":"edit","isError":false,"durationMs":9}
+{"ev":"tool_call","tool":"bash","input":{"command":"python3 test_calc.py"}}
+{"ev":"tool_result","tool":"bash","input":{"command":"python3 test_calc.py"},"isError":false,"text":"OK\n"}
+{"ev":"tool_execution_end","tool":"bash","isError":false,"durationMs":45}

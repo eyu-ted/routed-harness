@@ -2,7 +2,7 @@
 # We pay $0 (free tiers). These are PUBLISHED list prices, used only for the "reference spend"
 # estimate: tokens x price. Reference spend is what the same tokens would have cost, not money saved.
 # USD per 1,000,000 tokens. Every entry names its source and the date it was read.
-version: 0.2.0   # 0.2.0: strong model changed from gemini-3.8-flash to gemini-3.5-flash-lite (free tier 20 RPD, see docs/platform-notes.md)
+version: 0.3.0   # 0.3.0: + effort_change_keeps_cache (tested). 0.2.0: strong model changed to gemini-3.5-flash-lite (free tier 20 RPD)
 
 models:
   gemini-3.5-flash-lite:            # strong model (configuration A)
@@ -13,6 +13,7 @@ models:
     cache_write_premium: 0.0        # implicit caching has no write charge; we never use explicit caches (storage $1.00/1M/h)
     cache_min_tokens: 4096          # caching page: "at least 4,096 input tokens on Gemini 4 and Gemini 3 models"
     cache_ttl_s: null               # "best-effort", no guaranteed lifetime
+    effort_change_keeps_cache: false  # tested twice: medium -> high gave cacheRead 0 (docs/platform-notes.md T16, T18)
     source: "aistudio.google.com/docs/pricing ('Gemini 3.5 Flash-Lite', Standard) and /docs/caching, read 2026-12-10"
     note: >-
       Free tier is 'Free of charge'; its data is used to improve Google products. The pricing page says free-tier
@@ -27,6 +28,7 @@ models:
     cache_write_premium: 0.0        # NVIDIA reported cacheWrite 0 in every probe
     cache_min_tokens: null          # unknown; cache hits observed from ~2.1K tokens (docs/probes)
     cache_ttl_s: null               # unknown; to measure
+    effort_change_keeps_cache: true   # tested: low -> high kept 35,904 cached tokens, with the models.json override (T20)
     source: "NVIDIA's free API has no price. Stand-in: OpenRouter host 'ModelRun' $0.05 in / $0.16 out (openrouter.ai/nvidia/nemotron-3.5-lightning, read 2026-12-10); cache read $0.01 from Pi 1.8.0's built-in openrouter catalog."
     note: "OpenRouter lists 6+ hosts from $0.02/$0.096 to $0.07/$0.20. We pick a mid price that matches Pi's own catalog."
 

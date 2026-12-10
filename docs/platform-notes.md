@@ -168,8 +168,9 @@ with a repeated long prompt in 0.6).
 | T12 | Gemini Interactions API, 3.8 Flash and 4 Hydrogen | 503 as well. |
 | T13 | `gemini_watch.sh` (every 2–3 min) | Every call 503 for both models from 10:05 to 10:17 UTC and still running (`docs/probes/gemini-availability.log`). |
 
-→ **Tested:** on NVIDIA, changing reasoning effort keeps the prompt cache (T9, T10). That answers the brief's
-"is changing effort cheaper than changing model?" for our cheap model. Gemini is still untested.
+→ ~~Tested: on NVIDIA, changing reasoning effort keeps the prompt cache (T9, T10).~~ **Withdrawn 10 Dec (see T19):**
+Pi's built-in entry for Nemotron has `compat.supportsReasoningEffort: false`, so in T9/T10 Pi sent **no**
+`reasoning_effort` at all. Calls 2 and 3 were the same kind of request, so they could not show anything about effort.
 
 ### 0.5 Next-call test (tested 10 Dec 2026, `docker/probes/nextcall.ts` + `nextcall.sh`)
 
@@ -247,8 +248,24 @@ Project "Default Gemini Project", free tier, read by the user on 10 Dec 2026:
 
 | T18 | `cache.sh`, run 3 (after the minute passed) | call 1 0 · call 2 cacheRead **38,929** · call 3 thinking medium→high: **cacheRead 0, input 43,082** |
 
+### Correction: Nemotron effort (tested 10 Dec 2026, Phase 2; `docker/probes/effort.sh` + `payloadlog.ts`)
+
+`payloadlog.ts` is a read-only probe extension: it logs the request Pi is about to send and changes nothing.
+Same ~38K-token prompt, one session, thinking low → low → high → low.
+
+| # | Setup | What Pi sent | Usage per call (input / cacheRead) |
+|---|---|---|---|
+| T19 | Pi as shipped (`effort-off.*`) | **no `reasoning_effort` on any call**, whatever `--thinking` said | 38,001/0 · 2,113/35,904 · 26/38,016 · 51/38,016 |
+| T20 | `models.json` override `compat.supportsReasoningEffort: true` (`effort-on.*`) | `reasoning_effort` low, low, **high**, low | 37,999/0 · 2,111/35,904 · **2,136/35,904** · 49/38,016 |
+
+→ **Finding (replaces T9/T10's claim):** Pi only sends effort to Nemotron with the override. With it, **the cache survives
+an effort change on NVIDIA** (T20 call 3 at high still read 35,904 cached tokens, and call 4 back at low read 38,016).
+Thinking length went 662 → 1,206 characters from low to high on this tiny question, so the setting reaches the model.
+→ The override is part of the pi-route install (`plugin/models.json`, see README). Without it, tier 1 and tier 2 would
+be the same request.
+
 → **Finding (tested twice, T16 + T18): on Gemini 3.5 Flash Lite, changing reasoning effort loses the prompt cache; on NVIDIA
-Nemotron it keeps it (T9, T10).** So "change effort instead of model" saves the cache on one provider and not the other.
+Nemotron it keeps it (T20, with the models.json override; T9/T10 did not test this, see the correction below).** So "change effort instead of model" saves the cache on one provider and not the other.
 → **The 250K TPM limit counts all input tokens, cached ones too** (inferred from T17's arithmetic). With a 60K-token
 prefix that is ~4 calls/minute on Gemini.
 
@@ -269,7 +286,7 @@ or measured.
 | | Gemini 3.5 Flash Lite (strong, A) | Nemotron 3.5 Lightning (cheap, B) |
 |---|---|---|
 | Input / output / cache read, $ per 1M | 0.30 / 2.50 / 0.03 (paid tier, Google pricing page) | 0.05 / 0.16 / 0.01 (stand-in: OpenRouter host ModelRun; Pi catalog) |
-| Cache | implicit, ≥ 4,096 tokens, "best-effort" TTL, no write charge; **effort change loses it** (T16, T18) | from ~2K tokens, write 0, TTL unknown; **effort change keeps it** (T9, T10) |
+| Cache | implicit, ≥ 4,096 tokens, "best-effort" TTL, no write charge; **effort change loses it** (T16, T18) | from ~2K tokens, write 0, TTL unknown; **effort change keeps it** (T20, needs the override) |
 | Free tier | "Free of charge"; data used to improve Google products | NVIDIA trial API, $0 |
 | Free-tier limits | **15 RPM, 250K TPM (cached tokens count), 500 RPD**, per project, RPD resets 08:00 UTC (dashboard + 429 body) | not published; no rate-limit headers; forum posts say ~40 RPM. To measure in practice runs |
 | Full first Pi request | ✅ 42,614 tokens (T16) | ✅ 38,005 tokens (T10) |
@@ -298,7 +315,7 @@ The 3× rule holds on both.
 - [x] 0.3 Harbor 0.28.0 installed; dataset `swe-rebench/swe-rebench-leaderboard`; ids listed
 - [x] 0.4 Dev container; both pool models pass a real Pi coding task (T8, T15)
 - [x] 0.5 Next-call test: next call, all 3 methods; cross-provider constraint found (0.5b)
-- [x] 0.6 Cache test on both providers, incl. effort change (T9, T10, T16, T18)
+- [x] 0.6 Cache test on both providers, incl. effort change (T10, T16, T18; NVIDIA effort corrected in Phase 2 by T19, T20)
 - [x] 0.7 Limits: Google from the dashboard and a 429 body; NVIDIA unpublished (measure in Phase 4); run budget above
 - [x] 0.8 `plugin/prices.yaml` 0.2.0 with sources (10 Dec 2026)
 - [ ] Optional: user reads the NVIDIA limit on build.nvidia.com

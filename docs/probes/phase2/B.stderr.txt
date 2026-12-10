@@ -1,0 +1,5 @@
+[pi-route] loaded (pi 1.8.0, pi-route 0.2.0, policy 1.0.0, engine rules); routing on; trace /work/docs/probes/phase2/traces/01a26030-36c5-7667-ba84-17880ae0ab80.jsonl
+[pi-route] 13:41:47  call 1: started on gemini-3.5-flash-lite (medium). Why: ST-1: a new task starts on the strong model to read and plan.
+[pi-route] 13:42:07  call 4: gemini-3.5-flash-lite (medium) -> nemotron-3.5-lightning-30b-a3b (high). Why: FB-1: the strong model's provider failed, so the cheap model retries; FL-1: a file under a protected folder is involved, so at least the floor tier; priced: switch $0.00008 vs stay $0.00007 for this call, pays back in 1 calls. The strong model is needed but cannot take over here: hand this part to a strong sub-task.
+[pi-route] FL-1: blocked edit of payments/fee.py (needs tier 3, this call ran on tier 2)
+[pi-route] 13:42:14  call 5: stayed on nemotron-3.5-lightning-30b-a3b (high); a change was held (NS-1: too soon after the last switch). The strong model is needed but cannot take over here: hand this part to a strong sub-task.

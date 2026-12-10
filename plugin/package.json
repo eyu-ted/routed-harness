@@ -1,6 +1,6 @@
 {
   "name": "pi-route",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A Pi plugin that routes each LLM call and sub-task to a model and reasoning effort, and explains every decision.",
   "type": "module",
   "private": true,
@@ -8,6 +8,9 @@
   "license": "MIT",
   "pi": {
     "extensions": ["./src/index.ts"]
+  },
+  "dependencies": {
+    "yaml": "2.9.0"
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*"

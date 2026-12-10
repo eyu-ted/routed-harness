@@ -1,0 +1,64 @@
+# pi-route policy. The policy is the boss: engines only give advice, and this file decides.
+# Every rule has an id; every trace record names the ids that fired. POLICY.md explains it in plain words.
+# Change a number here => bump `version`. The loader is strict: an unknown key or a bad value stops the
+# plugin from routing (it pins the strong model and says why); it never falls back to silent defaults.
+version: 1.0.0
+
+engine:
+  name: rules              # rules (no LLM, our Best engine) | judge (asks the cheap model)
+  min_confidence: 0.5      # advice below this confidence is ignored (a failed judge answers 0)
+  judge_timeout_ms: 8000   # judge only: after this the advice counts as failed (confidence 0)
+
+models:
+  strong: { provider: google, id: gemini-3.5-flash-lite }                 # configuration A
+  cheap:  { provider: nvidia, id: nvidia/nemotron-3.5-lightning-30b-a3b } # configuration B
+
+# A tier is a model plus a reasoning effort. Higher tier = more capable and dearer.
+tiers:
+  1: { model: cheap,  effort: low }
+  2: { model: cheap,  effort: high }
+  3: { model: strong, effort: medium }
+  4: { model: strong, effort: high }
+
+# ST-1 "plan strong": every task starts on the strong model, which reads the code and plans.
+start: { id: ST-1, tier: 3 }
+
+# DN-1 "build cheap": after the strong model's first successful edit, or after max_plan_calls calls,
+# hand over to the cheap model once. Priced like any switch (NS-2 can hold it).
+handover: { id: DN-1, to_tier: 1, max_plan_calls: 8 }
+
+# Step up one tier when any of these fires (a floor on top of the engine's advice).
+step_up:
+  - { id: UP-1, signal: failed_commands, at_least: 2, window_calls: 3 }   # 2 failed commands in the last 3 calls
+  - { id: UP-2, signal: failing_tests_after_edit, at_least: 1 }           # tests fail after an edit
+  - { id: UP-3, signal: repeat_edits_same_file, at_least: 3 }             # the same file edited 3+ times
+  - { id: UP-4, signal: calls_without_progress, at_least: 6 }             # 6 calls with no edit and no new test result
+
+# Step down one tier (build phase only, and only when no step-up rule fired).
+step_down:
+  - { id: DN-2, signal: clean_streak_calls, at_least: 5 }                 # 5 calls in a row with no failed tool
+
+# No-switch rules: keep the current tier although something asked to move.
+no_switch:
+  min_calls_between_switches: 2   # NS-1: at least 2 calls since the last switch
+  max_payback_calls: 4            # NS-2: a switch that loses the cache must pay back within 4 calls
+  assume_cache_ttl_s: 300         # used when prices.yaml has no TTL for the provider (both are "unknown")
+
+# CE-1: when the list-price estimate of this task passes the ceiling, cap at the cap tier (floors still apply).
+cost_ceiling: { id: CE-1, usd_per_task: 0.25, cap_tier: 2 }
+
+# LT-1: when the last call took longer than the target, lower the effort by one tier on the same model.
+latency: { id: LT-1, target_ms: 20000 }
+
+# FB-1: when the strong model's provider fails (429 quota, 503 overloaded), retry on this tier.
+provider_error_fallback: { id: FB-1, to_tier: 2 }
+
+# Floors: applied LAST, after the engine, the step rules and the no-switch rules. They can only raise the tier.
+# A path matches when one of its folders has this name (payments/x.py, src/auth/token.py).
+# When the platform cannot serve the floor tier (XP-1 below), edits under these paths are blocked instead
+# and must be done by the strong model in a delegated sub-task.
+floors:
+  - { id: FL-1, path_dirs: [payments, auth], min_tier: 3 }
+
+# XP-1 is not a setting: Gemini rejects a turn that already holds another model's tool calls (HTTP 400,
+# docs/platform-notes.md 0.5b), so inside one turn the cheap model can never hand back to the strong one.
