@@ -31,6 +31,7 @@ export interface ToolResultInfo {
   text: string;
   path: string | null; // file path for read/edit/write
   command: string | null; // bash command
+  key: string | null; // tool name + arguments of the call that produced it (LP-1 compares these)
 }
 
 // One successful LLM call (assistant message) and the tool results it led to.
@@ -42,7 +43,7 @@ export interface CallInfo {
   usage: Usage;
   timestamp: number | null;
   inCurrentTurn: boolean; // after the latest user message
-  toolCalls: { name: string; path: string | null; command: string | null }[];
+  toolCalls: { name: string; path: string | null; command: string | null; key: string }[];
   results: ToolResultInfo[];
 }
 
@@ -62,13 +63,20 @@ function textOf(content: unknown): string {
     .join("\n");
 }
 
+// Stable text form of a tool call (object keys sorted), so two identical calls compare equal.
+const stable = (v: unknown): string =>
+  Array.isArray(v) ? `[${v.map(stable).join(",")}]`
+  : v && typeof v === "object" ? `{${Object.keys(v as object).sort().map((k) => `${JSON.stringify(k)}:${stable((v as any)[k])}`).join(",")}}`
+  : JSON.stringify(v) ?? "null";
+export const callKey = (name: string, args: unknown) => `${name} ${stable(args ?? {})}`;
+
 const isOk = (m: Msg) => m.role === "assistant" && m.stopReason !== "error" && m.stopReason !== "aborted";
 
 // Turn Pi's message list into per-call records.
 export function collectCalls(messages: readonly Msg[]): CallInfo[] {
   const lastUser = messages.map((m) => m.role).lastIndexOf("user");
   const calls: CallInfo[] = [];
-  const byToolCallId = new Map<string, { call: CallInfo; name: string; path: string | null; command: string | null }>();
+  const byToolCallId = new Map<string, { call: CallInfo; name: string; path: string | null; command: string | null; key: string }>();
   messages.forEach((m, i) => {
     if (isOk(m)) {
       const call: CallInfo = {
@@ -88,8 +96,9 @@ export function collectCalls(messages: readonly Msg[]): CallInfo[] {
           const args = b.arguments ?? {};
           const path = PATH_TOOLS.has(b.name) && typeof args.path === "string" ? args.path : null;
           const command = b.name === "bash" && typeof args.command === "string" ? args.command : null;
-          call.toolCalls.push({ name: b.name, path, command });
-          if (typeof b.id === "string") byToolCallId.set(b.id, { call, name: b.name, path, command });
+          const key = callKey(b.name, args);
+          call.toolCalls.push({ name: b.name, path, command, key });
+          if (typeof b.id === "string") byToolCallId.set(b.id, { call, name: b.name, path, command, key });
         }
       }
       calls.push(call);
@@ -103,6 +112,7 @@ export function collectCalls(messages: readonly Msg[]): CallInfo[] {
         text: textOf(m.content),
         path: origin?.path ?? null,
         command: origin?.command ?? null,
+        key: origin?.key ?? null,
       });
     }
   });
@@ -125,6 +135,8 @@ export interface Features {
   calls_without_progress: number; // calls since the last successful edit or test run
   // step-down signal
   clean_streak_calls: number; // latest calls in a row with no failed tool result
+  // loop guard (LP-1)
+  identical_calls: number; // the latest tool results in a row from the same call (name + arguments) with the same output
   // floors
   sensitive: { floor_id: string; path: string }[];
   // plan/build facts
@@ -187,6 +199,18 @@ export function computeFeatures(messages: readonly Msg[], policy: Policy): Featu
     clean_streak_calls++;
   }
 
+  // LP-1: the same call giving the same output again and again teaches the model nothing new. Practice B sphinx:
+  // `finish {}` -> "Tool finish not found" 488 times in a row; a live check (docs/probes/phase5) looped on
+  // `finish; echo "exit code: $?"`, which does not fail. In every other practice session the longest run is 1.
+  const results = calls.flatMap((c) => c.results);
+  let identical_calls = 0;
+  const lastR = results.length ? results[results.length - 1] : null;
+  for (let i = results.length - 1; i >= 0 && lastR !== null && lastR.key !== null; i--) {
+    const r = results[i];
+    if (r.key !== lastR.key || r.text !== lastR.text || r.isError !== lastR.isError) break;
+    identical_calls++;
+  }
+
   const sensitive: Features["sensitive"] = [];
   for (const fl of policy.floors) {
     for (const c of calls) {
@@ -225,6 +249,7 @@ export function computeFeatures(messages: readonly Msg[], policy: Policy): Featu
     repeat_edits_same_file,
     calls_without_progress,
     clean_streak_calls,
+    identical_calls,
     sensitive,
     strong_calls,
     strong_edits,

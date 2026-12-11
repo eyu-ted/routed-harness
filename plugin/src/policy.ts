@@ -2,8 +2,8 @@
 //
 //   start / fallback (ST-1, FB-1)
 //   -> plan->build handover (DN-1) or the engine's advice (build phase)
-//   -> step-up / step-down rules (UP-*, DN-2), latency (LT-1), cost ceiling (CE-1)
-//   -> no-switch rules (NS-1 too soon, NS-2 does not pay back)
+//   -> step-up / step-down rules (UP-*, DN-2), latency (LT-1), hand-back (HB-1), cost ceiling (CE-1)
+//   -> no-switch rules (NS-1 too soon, NS-3 step down too soon, NS-2 does not pay back)
 //   -> platform limit (XP-1: no strong model after another provider's tool calls in this turn)
 //   -> FLOORS LAST (FL-*): can only raise the tier, whatever came before.
 //
@@ -31,6 +31,7 @@ export interface DecideInput {
   spend_usd: number; // list-price estimate of the task so far
   last_latency_ms: number | null;
   price: (from: Tier, to: Tier) => Estimate; // the pricer, bound to this call's cache facts
+  handback?: boolean; // HB-1 sent its note before this call: go to the strong model if the platform allows it
 }
 
 export interface Decision {
@@ -120,26 +121,47 @@ export function decide(i: DecideInput): Decision {
     }
 
     // LT-1: the last call was too slow -> one effort step down on the same model (never against a step-up).
+    let slow = false;
     if (!ups.length && i.last_latency_ms !== null && i.last_latency_ms > p.latency.target_ms) {
       const lower = (tier - 1) as Tier;
       if (tier > 1 && role(lower) === role(tier)) {
         tier = lower;
         fired.push(p.latency.id);
+        slow = true;
       }
     }
 
+    // HB-1: the note has ended the turn -> the strong model takes over now, even if this one call looks calm.
+    // (Practice rerun: the note went in after 8 calls that wanted Gemini; the next call's signals were quiet,
+    // the router stepped DOWN, and the one hand-back was wasted.) Not subject to NS-1; NS-3 then holds it 5 calls.
+    let handedBack = false;
+    if (i.handback && !xpBlocked) {
+      const lowestStrong = Math.min(...([1, 2, 3, 4] as Tier[]).filter((t) => role(t) === "strong")) as Tier;
+      if (tier < lowestStrong) tier = lowestStrong;
+      fired.push(p.handback.id);
+      handedBack = true;
+    }
+
     // CE-1: over the cost ceiling -> cap.
+    let capped = false;
     if (i.spend_usd >= p.cost_ceiling.usd_per_task && tier > p.cost_ceiling.cap_tier) {
       tier = p.cost_ceiling.cap_tier;
       fired.push(p.cost_ceiling.id);
+      capped = true;
     }
 
     // 4. No-switch rules.
     if (tier !== current) {
       // NS-1 counts from the last real switch; the start (last_switch_call 0) is not one.
       const lastSwitch = i.state?.last_switch_call ?? 0;
-      if (lastSwitch > 0 && f.calls - lastSwitch < p.no_switch.min_calls_between_switches) {
+      if (handedBack && !capped) {
+        // HB-1 is a decision already taken (once per task); the no-switch rules do not undo it.
+      } else if (lastSwitch > 0 && f.calls - lastSwitch < p.no_switch.min_calls_between_switches) {
         held.push("NS-1");
+      } else if (tier < current && !handover && !capped && !slow && f.calls - lastSwitch < p.no_switch.min_calls_before_step_down) {
+        // NS-3: go up fast, come down slowly. Only for the engine's advice and DN-2; not for DN-1 (its own
+        // trigger), CE-1 (the cap always applies) or LT-1 (a slow call is a fact, not a noisy score).
+        held.push("NS-3");
       } else {
         const est = i.price(current, tier);
         // Only a move to a cheaper model has a payback; a step up is a quality call, priced but not held here.

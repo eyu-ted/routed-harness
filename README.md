@@ -10,14 +10,19 @@ both on free tiers.
 > gpt-oss-20b. NVIDIA retired gpt-oss-20b on 18 Nov 2026 (HTTP 410), and Gemini 3.8 Flash's free tier allows only
 > 20 requests per day. Evidence and tests: `docs/platform-notes.md`. The interim files are left unchanged.
 
-Status (10 Dec 2026): Phase 3 done, **both routing levels, receipt and `/route`**.
+**Read first:** [DESIGN.md](DESIGN.md) (how it works and why), [POLICY.md](POLICY.md) (every rule in plain words, with
+its line of code), [KNOWN_GAPS.md](KNOWN_GAPS.md) (what it does not do).
+
+Status (11 Dec 2026): Phase 5, **policy 1.3.0 frozen before the held-out ids**.
 - **Level 1:** each task starts on the strong model to read and plan (rule ST-1). After its first edit it hands over
   once to the cheap model (DN-1), and that switch is priced before it happens. Step-up and step-down rules then
   change the cheap model's effort. Floors (FL-1: `payments/`, `auth/`) are applied last.
 - **Level 2:** the `delegate` tool runs a sub-task in a fresh child Pi on the strong model. The child sees only the
   written spec. It is how a floor-path edit, blocked for the cheap model, still gets done.
 - **Receipt:** printed and saved at the end of each run.
-- **Rules:** live in `plugin/policy.yaml`.
+- **Rules:** live in `plugin/policy.yaml`. Policy 1.3.0 adds three rules from the practice traces: NS-3 (a step down
+  waits 5 calls), LP-1 (stop a run after 5 identical calls with identical output) and HB-1 (one visible note that lets
+  the strong model take over again).
 - **Harbor:** `scripts/run.sh` runs A, B and Best through Harbor (Phase 4, see "Running on Harbor").
 
 ## What is here
@@ -49,7 +54,7 @@ Status (10 Dec 2026): Phase 3 done, **both routing levels, receipt and `/route`*
 |---|---|
 | Pi | `@earendil-works/pi-coding-agent@1.8.0` (Node ≥ 22.19; the dev container uses Node 22.24) |
 | Harbor | `harbor==0.28.0` (agent adapter: `harbor/pi_route_agent.py`, built on Harbor's own `pi` agent) |
-| pi-route | 0.3.0 (`plugin/package.json`); policy 1.1.0; prices 0.3.0; one dependency: `yaml@2.9.0` (exact pin, no dependencies of its own) |
+| pi-route | 0.4.0 (`plugin/package.json`); policy 1.3.0; prices 0.4.0; one dependency: `yaml@2.9.0` (exact pin, no dependencies of its own) |
 
 ## Install pi-route
 
@@ -94,7 +99,8 @@ and prints the exact error.
 - **Trace records:** `route_decision` before every routed call (signals, the engine's advice, rules fired, rules
   that held a switch, the stay/switch estimate, what a switch loses), `usage_reported` after it (the provider's token
   counts and latency), `floor_block`, `delegate_start`/`delegate_end` (level 2, with `parent_id`, the spec, the
-  estimate and the child's reported usage), `compaction`, `receipt`, `route_off`/`route_on`.
+  estimate and the child's reported usage), `handback_note` (HB-1), `loop_stop` (LP-1), `compaction`, `receipt`,
+  `route_off`/`route_on`.
 - **Notices:** each switch, and each decision that changes something, prints one line starting `[pi-route]` on stderr
   (and in Pi's UI when there is one). `/route` reads the trace file, so it also explains decisions made by an earlier
   `pi --continue` process of the same session.
@@ -106,6 +112,7 @@ docker run --rm -v "$PWD:/work" -w /work/plugin pi-route-dev npm test     # unit
 docker run --rm --env-file .env -v "$PWD:/work" pi-route-dev bash /work/docker/probes/phase1.sh   # /route on/off check
 docker run --rm --env-file .env -v "$PWD:/work" pi-route-dev bash /work/docker/probes/phase2.sh   # two routed sessions
 docker run --rm --env-file .env -v "$PWD:/work" pi-route-dev bash /work/docker/probes/phase3.sh   # delegation, receipt, /route
+docker run --rm --env-file .env -v "$PWD:/work" pi-route-dev bash /work/docker/probes/phase5.sh   # LP-1 stop, HB-1 hand-back
 ```
 
 ## Running on Harbor

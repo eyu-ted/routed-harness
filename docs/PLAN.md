@@ -157,6 +157,15 @@ cache blocks in the pricer.
 **Done when:** a non-engineer could read POLICY.md, and every POLICY.md rule maps to code.
 **You push.** **Freeze the policy here.** No tuning after we see the held-out ids.
 
+**Status (11 Dec 2026, before any held-out id):** policy **1.3.0**, prices 0.4.0, pi-route 0.4.0, 70 unit tests.
+- 5.1: NS-3, LP-1, HB-1 and NVIDIA cache blocks, each from the practice runs (DESIGN.md table). Live checks:
+  `docker/probes/phase5.sh` (LP-1 stop, HB-1 hand-back). One Harbor rerun of Best on mutmut with policy 1.2.0
+  (`practice/jobs/best-practice-p5-mutmut`, failed like every config): it showed HB-1 wasted (stepped down after the
+  note), fixed in 1.3.0, and that NS-3 does not reduce effort changes on a real run (recorded, not tuned further).
+- 5.2: engine `rules` (DESIGN.md, "Engine choice").
+- 5.3: DESIGN.md, POLICY.md (with a rule → code table), README updated.
+- 5.4: KNOWN_GAPS.md started (18 items).
+
 ## Phase 6: held-out runs (Friday, when the ids arrive)
 
 | Step | What |

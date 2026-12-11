@@ -37,12 +37,14 @@ export interface Policy {
   handover: { id: string; to_tier: Tier; max_plan_calls: number };
   step_up: SignalRule<StepUpSignal>[];
   step_down: SignalRule<StepDownSignal>[];
-  no_switch: { min_calls_between_switches: number; max_payback_calls: number; assume_cache_ttl_s: number };
+  no_switch: { min_calls_between_switches: number; min_calls_before_step_down: number; max_payback_calls: number; assume_cache_ttl_s: number };
   cost_ceiling: { id: string; usd_per_task: number; cap_tier: Tier };
   latency: { id: string; target_ms: number };
   provider_error_fallback: { id: string; to_tier: Tier; after_failures: number };
   floors: { id: string; path_dirs: string[]; min_tier: Tier }[];
   delegate: { id: string; tier: Tier; refuse_from_tier: Tier; timeout_s: number };
+  handback: { id: string; after_calls: number };
+  loop_guard: { id: string; identical_calls: number };
 }
 
 export interface ModelPrice {
@@ -53,6 +55,7 @@ export interface ModelPrice {
   cache_write_premium: number; // 0.25 = a cache write costs 1.25x input
   cache_ttl_s: number | null;
   cache_min_tokens: number | null; // prompts shorter than this are never cached (Gemini: 4,096)
+  cache_block_tokens: number | null; // the cache counts whole blocks only (NVIDIA: 2,112); null = any length
   effort_change_keeps_cache: boolean;
 }
 
@@ -125,6 +128,7 @@ export function parsePolicy(text: string): Policy {
   keys(p, "policy", [
     "version", "engine", "models", "tiers", "start", "handover", "step_up", "step_down",
     "no_switch", "cost_ceiling", "latency", "provider_error_fallback", "floors", "delegate",
+    "handback", "loop_guard",
   ]);
   const ids = new Set<string>();
 
@@ -186,9 +190,10 @@ export function parsePolicy(text: string): Policy {
   if (step_up.length < 2) throw new PolicyError("step_up: the brief needs at least 2 step-up signals");
 
   const ns = obj(p.no_switch, "no_switch");
-  keys(ns, "no_switch", ["min_calls_between_switches", "max_payback_calls", "assume_cache_ttl_s"]);
+  keys(ns, "no_switch", ["min_calls_between_switches", "min_calls_before_step_down", "max_payback_calls", "assume_cache_ttl_s"]);
   const no_switch = {
     min_calls_between_switches: int(ns.min_calls_between_switches, "no_switch.min_calls_between_switches", 0, 1000),
+    min_calls_before_step_down: int(ns.min_calls_before_step_down, "no_switch.min_calls_before_step_down", 0, 1000),
     max_payback_calls: int(ns.max_payback_calls, "no_switch.max_payback_calls", 0, 1000),
     assume_cache_ttl_s: int(ns.assume_cache_ttl_s, "no_switch.assume_cache_ttl_s", 0, 86400),
   };
@@ -238,9 +243,17 @@ export function parsePolicy(text: string): Policy {
     timeout_s: int(dl.timeout_s, "delegate.timeout_s", 10, 7200),
   };
 
+  const hb = obj(p.handback, "handback");
+  keys(hb, "handback", ["id", "after_calls"]);
+  const handback = { id: ruleId(hb.id, "handback.id", "HB", ids), after_calls: int(hb.after_calls, "handback.after_calls", 1, 1000) };
+
+  const lg = obj(p.loop_guard, "loop_guard");
+  keys(lg, "loop_guard", ["id", "identical_calls"]);
+  const loop_guard = { id: ruleId(lg.id, "loop_guard.id", "LP", ids), identical_calls: int(lg.identical_calls, "loop_guard.identical_calls", 2, 1000) };
+
   return {
     version, engine, models, tiers, start, handover, step_up, step_down, no_switch,
-    cost_ceiling, latency, provider_error_fallback, floors, delegate,
+    cost_ceiling, latency, provider_error_fallback, floors, delegate, handback, loop_guard,
   };
 }
 
@@ -258,7 +271,7 @@ export function parsePrices(text: string): Prices {
   for (const [id, v] of Object.entries(obj(p.models, "prices.models"))) {
     const path = `prices.models.${id}`;
     const m = obj(v, path);
-    keys(m, path, ["provider", "input", "output", "cache_read", "cache_write_premium", "cache_ttl_s", "effort_change_keeps_cache", "source"], ["cache_min_tokens", "note"]);
+    keys(m, path, ["provider", "input", "output", "cache_read", "cache_write_premium", "cache_ttl_s", "effort_change_keeps_cache", "source"], ["cache_min_tokens", "cache_block_tokens", "note"]);
     if (typeof m.effort_change_keeps_cache !== "boolean") throw new PolicyError(`${path}.effort_change_keeps_cache: expected true or false`);
     models[id] = {
       provider: str(m.provider, `${path}.provider`),
@@ -268,6 +281,7 @@ export function parsePrices(text: string): Prices {
       cache_write_premium: num(m.cache_write_premium, `${path}.cache_write_premium`),
       cache_ttl_s: m.cache_ttl_s === null ? null : int(m.cache_ttl_s, `${path}.cache_ttl_s`),
       cache_min_tokens: m.cache_min_tokens === undefined || m.cache_min_tokens === null ? null : int(m.cache_min_tokens, `${path}.cache_min_tokens`),
+      cache_block_tokens: m.cache_block_tokens === undefined || m.cache_block_tokens === null ? null : int(m.cache_block_tokens, `${path}.cache_block_tokens`, 1),
       effort_change_keeps_cache: m.effort_change_keeps_cache,
     };
   }

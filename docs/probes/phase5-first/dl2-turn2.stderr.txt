@@ -1,0 +1,16 @@
+[pi-route] loaded (pi 1.8.0, pi-route 0.3.0, policy 1.2.0, engine rules); routing on; trace /work/docs/probes/phase5/dl2/traces/01a2649f-1d0c-715f-8b22-d87d327a57f3.jsonl
+[pi-route] 10:21:32  call 5: nemotron-3.5-lightning-30b-a3b (low) -> nemotron-3.5-lightning-30b-a3b (high). Why: UP-2: tests fail after an edit; priced: switch $0.00004 vs stay $0.00004 for this call.
+[pi-route] 10:21:33  call 6: stayed on nemotron-3.5-lightning-30b-a3b (high); a change was held (NS-1: too soon after the last switch).
+[pi-route] 10:21:35  call 7: stayed on nemotron-3.5-lightning-30b-a3b (high). UP-2: tests fail after an edit; XP-1: the strong model cannot take over in the middle of this turn (Gemini rejects the cheap model's tool calls). The strong model is needed but cannot take over here: hand this part to a strong sub-task.
+[pi-route] DL-2: told the model about delegate (strong model needed for 1 calls)
+[pi-route] 10:21:36  call 8: nemotron-3.5-lightning-30b-a3b (high) -> gemini-3.5-flash-lite (medium). Why: UP-2: tests fail after an edit; priced: switch $0.00090 vs stay $0.00007 for this call, never pays back.
+[pi-route] 10:21:38  Refused a delegation (DL-1): the main call already runs on gemini-3.5-flash-lite (medium), so it should do the work itself.
+[pi-route] 10:21:38  call 9: stayed on gemini-3.5-flash-lite (medium); a change was held (NS-1: too soon after the last switch).
+[pi-route] 10:21:40  call 10: stayed on gemini-3.5-flash-lite (medium); a change was held (NS-3: NS-3).
+[pi-route] receipt: 12 LLM calls (12 main, 0 in 0 delegated sub-tasks); 2 model switches, 1 effort-only changes
+  model mix:
+    gemini-3.5-flash-lite: 7 calls, 21991 in (0 cached), 1486 out, $0.0103
+    nemotron-3.5-lightning-30b-a3b: 5 calls, 12774 in (8448 cached), 429 out, $0.0004
+  list-price cost $0.0107 (uncached in $0.0068, cached in $0.0001, out $0.0038); paid $0 (free tiers)
+  cache hit rate 24%
+  ESTIMATED cost if pinned to google/gemini-3.5-flash-lite (config A): $0.0129 (same tokens at its prices; an estimate, not a measurement)

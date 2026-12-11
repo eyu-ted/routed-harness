@@ -7,7 +7,7 @@ test("the shipped policy.yaml and prices.yaml load and agree", () => {
   const p = parsePolicy(POLICY_TEXT);
   const prices = parsePrices(PRICES_TEXT);
   checkPricesCoverPolicy(p, prices);
-  assert.equal(p.version, "1.1.0");
+  assert.equal(p.version, "1.3.0");
   assert.deepEqual(p.delegate, { id: "DL-1", tier: 3, refuse_from_tier: 3, timeout_s: 900 });
   assert.equal(p.engine.name, "rules");
   assert.deepEqual(p.tiers[1], { model: "cheap", effort: "low" });
@@ -39,4 +39,15 @@ test("strict: bad values name their exact place", () => {
 test("prices must cover both pool models", () => {
   const p = parsePolicy(POLICY_TEXT.replace("id: gemini-3.5-flash-lite", "id: gemini-9-ultra"));
   assert.throws(() => checkPricesCoverPolicy(p, parsePrices(PRICES_TEXT)), /no entry for models.strong/);
+});
+
+test("Phase 5 settings are required too: NS-3, HB-1, LP-1", () => {
+  assert.throws(() => parsePolicy(POLICY_TEXT.replace(/^loop_guard:.*$/m, "")), /loop_guard: missing/);
+  assert.throws(() => parsePolicy(POLICY_TEXT.replace(/^handback:.*$/m, "")), /handback: missing/);
+  assert.throws(() => parsePolicy(POLICY_TEXT.replace(/^  min_calls_before_step_down:.*$/m, "")), /min_calls_before_step_down: missing/);
+  assert.throws(() => parsePolicy(POLICY_TEXT.replace("identical_calls: 5", "identical_calls: 1")), /loop_guard.identical_calls/);
+  const p = parsePolicy(POLICY_TEXT);
+  assert.equal(p.loop_guard.id, "LP-1");
+  assert.equal(p.handback.id, "HB-1");
+  assert.equal(p.no_switch.min_calls_before_step_down, 5);
 });

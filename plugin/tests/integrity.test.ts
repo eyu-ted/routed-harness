@@ -28,3 +28,14 @@ test("message_end and tool_result handlers never return a replacement", () => {
     assert.ok(!/return\s*\{/.test(body), `${ev} handler returns an object`);
   }
 });
+
+test("the only message pi-route adds is the one HB-1 note, appended as a steer message (never a rewrite)", () => {
+  let count = 0;
+  for (const f of files(SRC)) {
+    const code = readFileSync(f, "utf8").replace(/\/\/.*$/gm, "");
+    const calls = code.match(/pi\.(sendMessage|sendUserMessage)\(/g) ?? [];
+    count += calls.length;
+    if (calls.length) assert.match(code, /deliverAs:\s*"steer"/, `${f} adds a message without deliverAs steer`);
+  }
+  assert.equal(count, 1);
+});

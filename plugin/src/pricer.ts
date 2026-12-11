@@ -1,7 +1,8 @@
 // Pricer: before every change of model or effort, estimate "stay" vs "switch" for the next call, and how many
 // later calls the switch needs to pay itself back. Pure functions; prices come from prices.yaml (USD per 1M).
 //
-//   stay   = prefix x (warm ? cache_read : input)[current] + new x input[current]
+//   stay   = cached(prefix) x cache_read + (prefix - cached(prefix)) x input + new x input      [current; cold: all input]
+//            cached(prefix) = prefix rounded down to whole cache blocks (NVIDIA: 2,112 tokens; practice/estimates.md)
 //   switch = (prefix + new) x input[target] x (1 + cache_write_premium[target])     (target cache is cold)
 //
 // The brief's worked example: a 60,000-token prefix, cache read at 0.05x, a write premium of 1.25x, a target
@@ -41,6 +42,17 @@ export interface Estimate {
 }
 
 const per = (tokens: number, usdPerM: number) => (tokens * usdPerM) / 1e6;
+
+// The part of a prefix the provider reports as cached: nothing below its minimum, whole blocks only.
+export function cachedPart(p: ModelPrice, prefix: number): number {
+  if (p.cache_min_tokens !== null && prefix < p.cache_min_tokens) return 0;
+  return p.cache_block_tokens ? Math.floor(prefix / p.cache_block_tokens) * p.cache_block_tokens : prefix;
+}
+// A prefix read from a warm cache: the cached part at cache_read, the rest at input.
+const warmPrefix = (p: ModelPrice, prefix: number) => {
+  const c = cachedPart(p, prefix);
+  return per(c, p.cache_read) + per(prefix - c, p.input);
+};
 const round = (x: number) => Math.round(x * 1e8) / 1e8;
 
 // Whether the target can read the current prompt cache.
@@ -63,18 +75,15 @@ export function estimate(i: EstimateInput): Estimate {
   const keeps = sharesCache(i.from, i.to);
   const kind: Estimate["kind"] = i.from.modelId === i.to.modelId && i.from.effort === i.to.effort ? "none" : keeps ? "effort_keeps_cache" : "cache_lost";
 
-  const stay = per(i.prefix_tokens, warm ? i.from.price.cache_read : i.from.price.input) + per(i.new_tokens, i.from.price.input);
+  const stay = (warm ? warmPrefix(i.from.price, i.prefix_tokens) : per(i.prefix_tokens, i.from.price.input)) + per(i.new_tokens, i.from.price.input);
   const sw = keeps
     ? stay
     : per(i.prefix_tokens + i.new_tokens, i.to.price.input * (1 + i.to.price.cache_write_premium));
 
-  // A later call, once both caches are warm: the prefix at cache price (full price below the cache minimum),
-  // the growth at input, the output.
-  const later = (p: ModelPrice) => {
-    const prefix = i.prefix_tokens + i.new_tokens;
-    const cached = p.cache_min_tokens !== null && prefix < p.cache_min_tokens ? p.input : p.cache_read;
-    return per(prefix, cached) + per(i.avg_new_tokens_per_call, p.input) + per(i.avg_output_tokens, p.output);
-  };
+  // A later call, once both caches are warm: the cached part of the prefix at cache price (whole blocks, none
+  // below the cache minimum), the rest and the growth at input, the output.
+  const later = (p: ModelPrice) =>
+    warmPrefix(p, i.prefix_tokens + i.new_tokens) + per(i.avg_new_tokens_per_call, p.input) + per(i.avg_output_tokens, p.output);
   const saving = later(i.from.price) - later(i.to.price);
   const extra = sw - stay;
   const payback = extra <= 0 ? 0 : saving > 0 ? Math.ceil(extra / saving) : null;

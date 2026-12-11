@@ -41,10 +41,13 @@ export function ruleWords(id: string): string {
     "LT-1": "the last call was too slow, so less effort",
     "CE-1": "this task passed its cost ceiling",
     "FB-1": "the strong model's provider failed, so the cheap model retries",
-    "XP-1": "the strong model cannot take over in the middle of this turn (Gemini rejects the cheap model's tool calls)",
+    "XP-1": "the strong model cannot take over in the middle of this turn (Gemini rejects the cheap model's tool calls; HB-1 can end the turn)",
     "NS-1": "too soon after the last switch",
     "NS-2": "the switch would not pay for its lost cache soon enough",
+    "NS-3": "a step down waits until the current tier has served a few calls",
     "DL-1": "a sub-task goes to a fresh child Pi that sees only the written spec",
+    "HB-1": "the strong model was wanted for a while, so a note started a new turn and the strong model may take over",
+    "LP-1": "the same call kept giving the same output, so the run was stopped",
   };
   if (words[id]) return words[id];
   if (id.startsWith("FL-")) return "a file under a protected folder is involved, so at least the floor tier";

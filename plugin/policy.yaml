@@ -2,7 +2,8 @@
 # Every rule has an id; every trace record names the ids that fired. POLICY.md explains it in plain words.
 # Change a number here => bump `version`. The loader is strict: an unknown key or a bad value stops the
 # plugin from routing (it pins the strong model and says why); it never falls back to silent defaults.
-version: 1.1.0   # 1.1.0: + delegate (DL-1); FB-1 waits for 2 failures in a row. 1.0.0: Phase 2.
+version: 1.3.0   # 1.3.0: HB-1 commits the next call to the strong model (rerun practice/jobs/best-practice-p5-mutmut,
+                 # on 1.2.0, stepped DOWN right after the note). 1.2.0 (Phase 5, practice traces only): + NS-3, LP-1, HB-1. 1.1.0: + delegate (DL-1); FB-1 waits for 2 failures. 1.0.0: Phase 2.
 
 engine:
   name: rules              # rules (no LLM, our Best engine) | judge (asks the cheap model)
@@ -41,6 +42,9 @@ step_down:
 # No-switch rules: keep the current tier although something asked to move.
 no_switch:
   min_calls_between_switches: 2   # NS-1: at least 2 calls since the last switch
+  min_calls_before_step_down: 5   # NS-3: a step DOWN waits until the current tier has served 5 calls. Practice traces:
+                                  # one failed command lifted the effort, the next clean call dropped it (13 effort
+                                  # switches in 2 tasks; with NS-3 a replay gives 7; 6 or 8 give the same 7)
   max_payback_calls: 4            # NS-2: a switch that loses the cache must pay back within 4 calls
   assume_cache_ttl_s: 300         # used when prices.yaml has no TTL for the provider (both are "unknown")
 
@@ -68,5 +72,23 @@ floors:
 # (the strong model should do the work itself). timeout_s ends a child that runs too long.
 delegate: { id: DL-1, tier: 3, refuse_from_tier: 3, timeout_s: 900 }
 
+# HB-1 "hand back": when the rules have wanted the strong model for after_calls routed calls in a row but XP-1 kept
+# it out (not FB-1: then Gemini itself is failing), add ONE visible note to the session. Pi sends it to the model as a
+# user message, which starts a new turn, so XP-1 no longer applies and the next call can go to the strong model
+# (priced like any switch; its cache is cold once). Once per task. Found in a live check (docs/probes/phase5): Gemini
+# accepted the request right after such a note, 4 of 4 runs. Practice: the strong model was wanted for up to 12 calls
+# in a row and Nemotron never called delegate. The note is appended (Pi's sendMessage, "steer"); nothing is rewritten.
+# The call after the note goes to the strong model (at least tier 3) whatever its signals say; NS-3 then keeps it there
+# for at least 5 calls. (1.2.0 let that call follow its own, momentarily quiet, signals and stepped down instead.)
+handback: { id: HB-1, after_calls: 8 }
+
+# LP-1: when the latest identical_calls tool results came from the same call (same tool, same arguments) and gave the
+# same output, stop the run (ctx.abort). Practice B sphinx: after "The fix is complete", Nemotron called a tool that
+# does not exist (`finish {}`) 497 times until the 50-minute limit; the tests then passed. In every other practice
+# session the longest such run is 1. Stopping is safe: the verifier still runs, and a model that gets the same answer
+# to the same call 5 times in a row is not making progress.
+loop_guard: { id: LP-1, identical_calls: 5 }
+
 # XP-1 is not a setting: Gemini rejects a turn that already holds another model's tool calls (HTTP 400,
-# docs/platform-notes.md 0.5b), so inside one turn the cheap model can never hand back to the strong one.
+# docs/platform-notes.md 0.5b), so inside one turn the cheap model cannot hand back to the strong one. A turn ends at a
+# user message; HB-1 above is the one place pi-route adds one.

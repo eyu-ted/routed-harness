@@ -80,3 +80,32 @@ test("list spend uses cached and uncached prices", () => {
   // 10K x 0.30 + 40K x 0.03 + 1K x 2.50, per 1M
   assert.equal(Math.round(usd * 1e6), Math.round(10_000 * 0.3 + 40_000 * 0.03 + 1_000 * 2.5));
 });
+
+test("LP-1 signal: the same call with the same output repeated (`finish {}` in practice B sphinx) is counted", () => {
+  const finish = { name: "finish", args: {}, isError: true, text: "Tool finish not found" };
+  const c = new Convo().user().call(NEMO, [bash("pytest")]);
+  for (let i = 0; i < 5; i++) c.call(NEMO, [finish]);
+  assert.equal(computeFeatures(c.messages, policy).identical_calls, 5);
+  // Same tool, other arguments: a different call.
+  c.call(NEMO, [{ ...finish, args: { summary: "done" } }]);
+  assert.equal(computeFeatures(c.messages, policy).identical_calls, 1);
+  // Argument order does not matter.
+  const d = new Convo().user()
+    .call(NEMO, [{ name: "edit", args: { path: "a.py", x: 1 }, isError: true, text: "no" }])
+    .call(NEMO, [{ name: "edit", args: { x: 1, path: "a.py" }, isError: true, text: "no" }]);
+  assert.equal(computeFeatures(d.messages, policy).identical_calls, 2);
+  // A different result ends the streak.
+  d.call(NEMO, [{ name: "edit", args: { path: "a.py", x: 1 }, text: "ok" }]);
+  assert.equal(computeFeatures(d.messages, policy).identical_calls, 1);
+  // A call that does not fail but always prints the same thing is a loop too (live check, docs/probes/phase5).
+  const g = new Convo().user();
+  for (let i = 0; i < 5; i++) g.call(NEMO, [bash('finish; echo "exit code: $?"', true, "finish: command not found\nexit code: 127\n")]);
+  assert.equal(computeFeatures(g.messages, policy).identical_calls, 5);
+  // Same command, new output (tests after an edit): not a loop.
+  g.call(NEMO, [bash('finish; echo "exit code: $?"', true, "other output\n")]);
+  assert.equal(computeFeatures(g.messages, policy).identical_calls, 1);
+  // Failing calls that differ (a model trying different commands) never reach the guard.
+  const e = new Convo().user();
+  for (let i = 0; i < 6; i++) e.call(NEMO, [bash(`pytest -k t${i}`, false)]);
+  assert.equal(computeFeatures(e.messages, policy).identical_calls, 1);
+});

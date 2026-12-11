@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { ModelPrice } from "../src/policy-loader.ts";
-import { estimate, loses, type EstimateInput } from "../src/pricer.ts";
+import { cachedPart, estimate, loses, type EstimateInput } from "../src/pricer.ts";
 import { loaded } from "./helpers.ts";
 
 const unit = (p: Partial<ModelPrice>): ModelPrice => ({
-  provider: "x", input: 1, output: 1, cache_read: 0.05, cache_write_premium: 0.25, cache_ttl_s: 300, cache_min_tokens: null, effort_change_keeps_cache: true, ...p,
+  provider: "x", input: 1, output: 1, cache_read: 0.05, cache_write_premium: 0.25, cache_ttl_s: 300, cache_min_tokens: null, cache_block_tokens: null, effort_change_keeps_cache: true, ...p,
 });
 
 const base = (over: Partial<EstimateInput>): EstimateInput => ({
@@ -73,4 +73,22 @@ test("a step up never pays back in money (payback null) and lists what it loses"
   const l = loses({ ...base({}).from, provider: "google" }, { ...base({}).to, provider: "nvidia" }, true);
   assert.equal(l.length, 2);
   assert.match(l[0], /google prompt cache/);
+});
+
+test("NVIDIA caches whole 2,112-token blocks: the last partial block is priced as uncached (practice/estimates.md)", () => {
+  const nemo = loaded().prices.models["nvidia/nemotron-3.5-lightning-30b-a3b"];
+  assert.equal(nemo.cache_block_tokens, 2112);
+  // Real practice values (best-practice-1 call 19, best-practice-2 call 15): prefix -> reported cacheRead.
+  assert.equal(cachedPart(nemo, 9_647), 8_448);
+  assert.equal(cachedPart(nemo, 12_345), 10_560);
+  assert.equal(cachedPart(nemo, 2_000), 0);
+  const side = { modelId: "nvidia/nemotron-3.5-lightning-30b-a3b", price: nemo };
+  const e = estimate(base({ from: { ...side, effort: "low" }, to: { ...side, effort: "high" }, prefix_tokens: 9_647 }));
+  assert.equal(e.kind, "effort_keeps_cache");
+  const expected = (8_448 * nemo.cache_read + (9_647 - 8_448) * nemo.input) / 1e6;
+  assert.ok(Math.abs(e.stay_usd - expected) < 1e-8, `stay ${e.stay_usd} vs ${expected}`);
+  // Gemini has no block size: the whole prefix above its 4,096 minimum counts as cached.
+  const gem = loaded().prices.models["gemini-3.5-flash-lite"];
+  assert.equal(cachedPart(gem, 9_647), 9_647);
+  assert.equal(cachedPart(gem, 4_000), 0);
 });

@@ -1,0 +1,10 @@
+[pi-route] loaded (pi 1.8.0, pi-route 0.3.0, policy 1.2.0, engine rules); routing on; trace /work/docs/probes/phase5/dl2/traces/01a2649f-1d0c-715f-8b22-d87d327a57f3.jsonl
+[pi-route] 10:21:22  call 1: started on gemini-3.5-flash-lite (medium). Why: ST-1: a new task starts on the strong model to read and plan.
+[pi-route] 10:21:26  call 3: gemini-3.5-flash-lite (medium) -> nemotron-3.5-lightning-30b-a3b (low). Why: DN-1: the strong model made its first edit (or planned long enough), so the cheap model takes over; priced: switch $0.00011 vs stay $0.00065 for this call.
+[pi-route] receipt: 3 LLM calls (3 main, 0 in 0 delegated sub-tasks); 1 model switches, 0 effort-only changes
+  model mix:
+    gemini-3.5-flash-lite: 2 calls, 3750 in (0 cached), 356 out, $0.0020
+    nemotron-3.5-lightning-30b-a3b: 1 calls, 2273 in (0 cached), 81 out, $0.0001
+  list-price cost $0.0021 (uncached in $0.0012, cached in $0.0000, out $0.0009); paid $0 (free tiers)
+  cache hit rate 0%
+  ESTIMATED cost if pinned to google/gemini-3.5-flash-lite (config A): $0.0029 (same tokens at its prices; an estimate, not a measurement)

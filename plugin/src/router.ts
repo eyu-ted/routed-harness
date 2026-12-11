@@ -21,6 +21,7 @@ export interface RouterDeps {
   now: () => number;
   compactedSinceLastCall: () => boolean;
   lastLatencyMs: () => number | null;
+  handbackPending?: () => boolean; // HB-1 note sent, strong model not served yet
 }
 
 export interface Routed {
@@ -32,6 +33,7 @@ export interface Routed {
   decision: Decision | null;
   record: Record<string, unknown> | null; // trace record (null for direct requests)
   switched: boolean;
+  features: Features | null; // null for direct requests
 }
 
 const effortOf = (l: Loaded, t: Tier) => l.policy.tiers[t].effort;
@@ -52,7 +54,7 @@ export async function routeRequest(req: RouteRequestLike, deps: RouterDeps): Pro
   // Requests outside the agent loop (compaction summaries, extension calls) go to the cheapest tier, no state.
   if (req.reason === "direct") {
     const ref = refOf(l, 1);
-    return { tier: 1, provider: ref.provider, modelId: ref.id, effort: effortOf(l, 1), state: undefined, decision: null, record: null, switched: false };
+    return { tier: 1, provider: ref.provider, modelId: ref.id, effort: effortOf(l, 1), state: undefined, decision: null, record: null, switched: false, features: null };
   }
 
   const features: Features = computeFeatures(req.messages, p);
@@ -93,7 +95,7 @@ export async function routeRequest(req: RouteRequestLike, deps: RouterDeps): Pro
     ? { tier: tierOf(l, req.failed.model.provider, req.failed.model.id, req.failed.thinkingLevel), error: req.failed.message?.errorMessage ?? "unknown error" }
     : null;
 
-  const d = decide({ policy: p, features, state, advice, failed, spend_usd: spend, last_latency_ms: deps.lastLatencyMs(), price });
+  const d = decide({ policy: p, features, state, advice, failed, spend_usd: spend, last_latency_ms: deps.lastLatencyMs(), price, handback: deps.handbackPending?.() ?? false });
   const ref = refOf(l, d.served_tier);
   const switched = d.from_tier !== null && d.served_tier !== d.from_tier;
   const fromRef = d.from_tier ? refOf(l, d.from_tier) : null;
@@ -112,6 +114,7 @@ export async function routeRequest(req: RouteRequestLike, deps: RouterDeps): Pro
       repeat_edits_same_file: features.repeat_edits_same_file,
       calls_without_progress: features.calls_without_progress,
       clean_streak_calls: features.clean_streak_calls,
+      identical_calls: features.identical_calls,
       sensitive_paths: features.sensitive.map((s) => s.path),
       strong_calls: features.strong_calls,
       strong_edits: features.strong_edits,
@@ -140,5 +143,5 @@ export async function routeRequest(req: RouteRequestLike, deps: RouterDeps): Pro
     failed: failed ? { tier: failed.tier, error: failed.error.slice(0, 300) } : null,
   };
 
-  return { tier: d.served_tier, provider: ref.provider, modelId: ref.id, effort: effortOf(l, d.served_tier), state: d.state, decision: d, record, switched };
+  return { tier: d.served_tier, provider: ref.provider, modelId: ref.id, effort: effortOf(l, d.served_tier), state: d.state, decision: d, record, switched, features };
 }

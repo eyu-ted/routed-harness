@@ -1,0 +1,42 @@
+{
+  "event": "receipt",
+  "paid_usd": 0,
+  "calls": {
+    "total": 5,
+    "level1": 5,
+    "level2": 0
+  },
+  "by_model": {
+    "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": {
+      "calls": 5,
+      "uncached_input": 2945,
+      "cached_input": 8448,
+      "output": 217,
+      "usd_list": 0.00026645
+    }
+  },
+  "tokens": {
+    "uncached_input": 2945,
+    "cached_input": 8448,
+    "output": 217
+  },
+  "cost_usd_list": {
+    "total": 0.00026645,
+    "uncached_input": 0.00014725,
+    "cached_input": 0.00008448,
+    "output": 0.00003472
+  },
+  "cache_hit_rate": 0.742,
+  "switches": {
+    "model": 0,
+    "effort_only": 0
+  },
+  "delegations": 0,
+  "estimated_if_pinned_A": {
+    "usd": 0.00167944,
+    "model": "google/gemini-3.5-flash-lite",
+    "method": "ESTIMATE: the same token counts and the same cached/uncached split, priced at the strong model's list prices. A real A run makes different calls, so this is not a measured saving; the held-out A runs are the measurement."
+  },
+  "unpriced_models": [],
+  "prices_version": "0.4.0"
+}

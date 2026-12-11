@@ -1,0 +1,17 @@
+[pi-route] loaded (pi 1.8.0, pi-route 0.3.0, policy 1.2.0, engine rules); routing on; trace /work/docs/probes/phase5/lp1/traces/01a2649e-3322-7690-886f-4764907575cd.jsonl
+[pi-route] 10:20:23  call 1: started on gemini-3.5-flash-lite (medium). Why: ST-1: a new task starts on the strong model to read and plan.
+[pi-route] 10:20:38  call 4: gemini-3.5-flash-lite (medium) -> nemotron-3.5-lightning-30b-a3b (high). Why: FB-1: the strong model's provider failed, so the cheap model retries; priced: switch $0.00014 vs stay $0.00081 for this call.
+[pi-route] 10:20:40  call 5: stayed on nemotron-3.5-lightning-30b-a3b (high); a change was held (NS-1: too soon after the last switch).
+[pi-route] 10:20:54  call 7: stayed on nemotron-3.5-lightning-30b-a3b (high). UP-4: no progress for several calls; XP-1: the strong model cannot take over in the middle of this turn (Gemini rejects the cheap model's tool calls). The strong model is needed but cannot take over here: hand this part to a strong sub-task.
+[pi-route] DL-2: told the model about delegate (strong model needed for 8 calls)
+[pi-route] 10:21:05  call 15: nemotron-3.5-lightning-30b-a3b (high) -> gemini-3.5-flash-lite (medium). Why: UP-4: no progress for several calls; priced: switch $0.00130 vs stay $0.00013 for this call, never pays back.
+[pi-route] 10:21:06  call 16: stayed on gemini-3.5-flash-lite (medium); a change was held (NS-1: too soon after the last switch).
+[pi-route] 10:21:10  call 17: gemini-3.5-flash-lite (medium) -> gemini-3.5-flash-lite (high). Why: UP-4: no progress for several calls; priced: switch $0.00114 vs stay $0.00114 for this call.
+[pi-route] 10:21:14  call 19: stayed on gemini-3.5-flash-lite (high). UP-4: no progress for several calls.
+[pi-route] receipt: 22 LLM calls (22 main, 0 in 0 delegated sub-tasks); 2 model switches, 1 effort-only changes
+  model mix:
+    gemini-3.5-flash-lite: 11 calls, 37499 in (5902 cached), 1179 out, $0.0126
+    nemotron-3.5-lightning-30b-a3b: 11 calls, 37186 in (21120 cached), 1539 out, $0.0013
+  list-price cost $0.0139 (uncached in $0.0103, cached in $0.0004, out $0.0032); paid $0 (free tiers)
+  cache hit rate 36%
+  ESTIMATED cost if pinned to google/gemini-3.5-flash-lite (config A): $0.0219 (same tokens at its prices; an estimate, not a measurement)

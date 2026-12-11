@@ -211,6 +211,25 @@ once Nemotron has made tool calls.** Pi deletes another model's `thoughtSignatur
 signatures for every function call of the current turn. A new user message starts a new turn, so the check
 passes. A Harbor task is one user turn. Consequences for the design: `docs/ARCHITECTURE.md` section (5).
 
+### 0.5c A turn boundary inside one task (11 Dec 2026, Phase 5; `docker/probes/phase5.sh`)
+
+Found while testing a one-time note about the delegate tool. An extension message sent with
+`pi.sendMessage({customType, content, display: true}, {deliverAs: "steer"})` is stored in the session as a
+`custom_message` entry, and Pi passes it to the model (and to the virtual model's `route()`) as a **user** message.
+So it ends the turn, exactly like the second prompt in `turnboundary.sh` above:
+
+| Run | Before the note | After the note |
+|---|---|---|
+| `phase5-first/dl2` (note about delegate, test policy `after_calls: 1`) | call 7: Nemotron, `other_provider_tool_calls_this_turn` = [Nemotron] (XP-1) | call 8: router chose Gemini, **Gemini answered** (tool call `delegate`; refused by DL-1, then Gemini fixed `payments/fee.py` itself; tests: all passed) |
+| `phase5-first/lp1` (default `after_calls: 8`) | calls 7-14: Nemotron, XP-1 | calls 15-22: Gemini answered (some 503s, retried) |
+| `phase5/hb1`, policy 1.2.0 (the HB-1 rule, test policy `after_calls: 1`) | call 7: Nemotron, XP-1 | call 8: Gemini answered; read, edit of `payments/fee.py`, tests: all passed |
+| `phase5/hb1`, policy 1.3.0 (same check, rerun) | call 7: Nemotron, XP-1 | call 8: `HB-1` fired, Gemini answered; then two Gemini 503s → FB-1 back to Nemotron → FL-1 blocked its edit of `payments/fee.py` → Nemotron called `delegate` → a Gemini child fixed it in 8 calls; tests: all passed |
+
+→ **Tested 4 of 4: after a user-role message, Gemini accepts a history that holds Nemotron's earlier tool calls.**
+Policy 1.3.0 uses this on purpose as **HB-1** ("hand back"): once per task, after 8 routed calls in which the rules
+wanted the strong model but XP-1 kept it out. The note is appended and visible; nothing is rewritten. What it costs:
+one message in the context, and Gemini's cache is cold at the switch (priced, `estimate.kind = cache_lost`).
+
 ### Gemini outage and fallback probes (10 Dec 2026)
 
 - `gemini_watch.sh` log: 22 checks 10:05–10:32 UTC. Both models 503 throughout; **gemini-3.8-flash turned
@@ -378,6 +397,10 @@ them out of the call count and the cost, while `delegate_end.calls` counts attem
 called a `finish` tool 497 times. Pi has no such tool and answered `Tool finish not found` each time, until
 Harbor's 3,000 s limit. 81% of the calls and about 95% of the list cost were this loop. Evidence:
 `practice/jobs/B-practice-23/tox-dev__sphinx-autodoc-typehints-607__*/agent/pi/sessions/`.
+→ Policy 1.3.0 rule **LP-1** stops a run after 5 identical calls with identical output (in every other practice
+session the longest such run is 1). Live check `docs/probes/phase5/lp1`: after 5 × `echo checking`, `ctx.abort()`
+from `route()` ended the print-mode run (`stopReason: aborted`, Pi exit 0, 15 s). This applies to Best only;
+configurations A and B run plain Pi, so they can still loop (a fact about Pi, recorded in KNOWN_GAPS.md).
 
 ## Prices and limits (read 10 Dec 2026; `plugin/prices.yaml` 0.2.0)
 

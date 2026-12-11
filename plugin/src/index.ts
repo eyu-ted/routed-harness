@@ -4,7 +4,9 @@
 // Also: an edit gate that enforces floors the platform cannot serve, /route, and a receipt at the end of each run.
 //
 // Context integrity: this plugin never registers `context`, `context_with_system` or `before_provider_request`,
-// and never rewrites a message. It only picks the model and effort, and may block an edit under a floor path.
+// and never rewrites a message. It picks the model and effort, may block an edit under a floor path, may stop a
+// run stuck repeating one call with the same output (LP-1), and may append ONE visible note that hands the task back
+// to the strong model (HB-1).
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { VERSION as PI_VERSION } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
@@ -63,6 +65,11 @@ export default function piRoute(pi: ExtensionAPI) {
   let servedTier: Tier | null = null; // tier of the latest routed call (for the edit gate)
   let callIndex = 0;
   let lastDecisionKey = ""; // notices and /route show a decision only when it changes something
+  let strongWantedStreak = 0; // routed calls in a row where XP-1 kept the wanted strong model out (HB-1)
+  let handedBack = false; // HB-1 fires once per process
+  let handbackPending = false; // HB-1 note sent; the next call that the platform allows goes to the strong model
+  let handbackWaits = 0; // calls since the note while XP-1 still blocked (the note not delivered yet)
+  let loopStopped = false; // LP-1 fires once per process
 
   const getRecorder = (ctx: any): Recorder => {
     if (!recorder) {
@@ -120,6 +127,7 @@ export default function piRoute(pi: ExtensionAPI) {
           now: () => Date.now(),
           compactedSinceLastCall: () => compacted,
           lastLatencyMs: () => lastLatencyMs,
+          handbackPending: () => handbackPending,
         });
       } catch (e) {
         // Fail safe: an error inside pi-route must not end the session. Keep the model that answered last.
@@ -144,6 +152,51 @@ export default function piRoute(pi: ExtensionAPI) {
         callIndex = routed.record.call_index as number;
         if (notable) rec.notice(describeDecision(written), ctx, d.needs_delegate ? "warning" : "info");
         servedTier = routed.tier;
+        if (handbackPending) {
+          // Consumed once the turn has ended (no other provider's tool calls left in it); give up after 3 calls.
+          const delivered = (routed.features?.other_provider_tool_calls_this_turn.length ?? 1) === 0;
+          if (delivered || ++handbackWaits >= 3) {
+            handbackPending = false;
+            if (!delivered) rec.write({ event: "handback_not_delivered", rule: loaded.policy.handback.id, call_index: callIndex });
+          }
+        }
+
+        // LP-1: the run repeats one call with the same output -> stop it. The verifier still checks the work.
+        const lg = loaded.policy.loop_guard;
+        const same = routed.features?.identical_calls ?? 0;
+        if (!loopStopped && same >= lg.identical_calls) {
+          loopStopped = true;
+          const msgs = request.messages as any[];
+          const lastResult = [...msgs].reverse().find((m: any) => m?.role === "toolResult");
+          rec.write({ event: "loop_stop", rule: lg.id, call_index: callIndex, identical_calls: same, tool: lastResult?.toolName ?? null, last_output: String((lastResult?.content?.[0]?.text) ?? "").slice(0, 200) });
+          rec.notice(`${lg.id}: the last ${same} tool calls were the same call with the same output (${lastResult?.toolName ?? "?"}); stopping the run`, ctx, "warning");
+          try {
+            ctx.abort();
+          } catch (e) {
+            rec.write({ event: "loop_stop_failed", error: (e as Error).message.slice(0, 300) });
+          }
+        }
+
+        // HB-1: the rules have wanted the strong model for a while, but XP-1 kept it out of this turn -> one visible
+        // note. Pi sends it as a user message, a new turn starts, and the next route() may serve the strong model.
+        strongWantedStreak = d.needs_delegate && d.served_limited_by !== "FB-1" ? strongWantedStreak + 1 : 0;
+        const hb = loaded.policy.handback;
+        if (LEVEL === 1 && !handedBack && strongWantedStreak >= hb.after_calls) {
+          handedBack = true;
+          handbackPending = true;
+          const rules = [...new Set(d.rules_fired.filter((r) => r !== "XP-1"))].join(", ") || "step-up rules";
+          const text =
+            `[pi-route ${hb.id}] Routing note, not a new instruction: for the last ${strongWantedStreak} calls the routing ` +
+            `policy wanted the stronger model (${rules}), so the next steps run on ${label(loaded.policy.models.strong)}. ` +
+            `Continue the same task: review what has been tried so far, then go on.`;
+          rec.write({ event: "handback_note", rule: hb.id, call_index: callIndex, strong_wanted_calls: strongWantedStreak, rules });
+          rec.notice(`${hb.id}: the strong model was wanted for ${strongWantedStreak} calls; added a note so it can take over`, ctx, "info");
+          try {
+            pi.sendMessage({ customType: "pi-route", content: text, display: true }, { deliverAs: "steer" });
+          } catch (e) {
+            rec.write({ event: "handback_note_failed", error: (e as Error).message.slice(0, 300) });
+          }
+        }
       }
       routedAt = Date.now();
       const same = request.state && routed.state && JSON.stringify(request.state) === JSON.stringify(routed.state);

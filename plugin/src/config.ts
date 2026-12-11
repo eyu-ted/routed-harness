@@ -1,6 +1,6 @@
 // pi-route constants that are NOT policy. Models, tiers and rules live in policy.yaml (see policy-loader.ts).
 
-export const PLUGIN_VERSION = "0.3.0";
+export const PLUGIN_VERSION = "0.4.0";
 
 export interface ModelRef {
   provider: string;

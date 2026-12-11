@@ -1,6 +1,6 @@
 {
   "name": "pi-route",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "A Pi plugin that routes each LLM call and sub-task to a model and reasoning effort, and explains every decision.",
   "type": "module",
   "private": true,

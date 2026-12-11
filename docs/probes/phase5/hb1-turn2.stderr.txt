@@ -1,0 +1,20 @@
+[pi-route] loaded (pi 1.8.0, pi-route 0.4.0, policy 1.3.0, engine rules); routing on; trace /work/docs/probes/phase5/hb1/traces/01a264b4-90f7-76de-9566-caffc023f9bb.jsonl
+[pi-route] 10:45:23  call 5: nemotron-3.5-lightning-30b-a3b (low) -> nemotron-3.5-lightning-30b-a3b (high). Why: UP-2: tests fail after an edit; priced: switch $0.00004 vs stay $0.00004 for this call.
+[pi-route] 10:45:24  call 6: stayed on nemotron-3.5-lightning-30b-a3b (high); a change was held (NS-1: too soon after the last switch).
+[pi-route] 10:45:25  call 7: stayed on nemotron-3.5-lightning-30b-a3b (high). UP-2: tests fail after an edit; XP-1: the strong model cannot take over in the middle of this turn (Gemini rejects the cheap model's tool calls; HB-1 can end the turn). The strong model is needed but cannot take over here: hand this part to a strong sub-task.
+[pi-route] HB-1: the strong model was wanted for 1 calls; added a note so it can take over
+[pi-route] 10:45:27  call 8: nemotron-3.5-lightning-30b-a3b (high) -> gemini-3.5-flash-lite (medium). Why: UP-2: tests fail after an edit; HB-1: the strong model was wanted for a while, so a note started a new turn and the strong model may take over; priced: switch $0.00094 vs stay $0.00007 for this call, never pays back.
+[pi-route] 10:45:29  call 9: stayed on gemini-3.5-flash-lite (medium); a change was held (NS-1: too soon after the last switch).
+[pi-route] 10:45:37  call 9: gemini-3.5-flash-lite (medium) -> nemotron-3.5-lightning-30b-a3b (high). Why: FB-1: the strong model's provider failed, so the cheap model retries; FL-1: a file under a protected folder is involved, so at least the floor tier; priced: switch $0.00015 vs stay $0.00088 for this call. The strong model is needed but cannot take over here: hand this part to a strong sub-task.
+[pi-route] FL-1: blocked edit of payments/fee.py (needs tier 3, this call ran on tier 2)
+[pi-route] 10:45:41  call 10: stayed on nemotron-3.5-lightning-30b-a3b (high); a change was held (NS-1: too soon after the last switch). The strong model is needed but cannot take over here: hand this part to a strong sub-task.
+[pi-route] 10:45:44  Delegated sub-task 01a264b4-90f7-76de-9566-caffc023f9bb#d1 to gemini-3.5-flash-lite (medium): "Fix the fee function in payments/fee.py to use max instead of min, so the fee is". Why: DL-1: a sub-task goes to a fresh child Pi that sees only the written spec; FL-1: a file under a protected folder is involved, so at least the floor tier; est. first child call $0.00046 (cold cache, no history), parent's next call $0.00012.
+[pi-route] 10:46:15  Sub-task 01a264b4-90f7-76de-9566-caffc023f9bb#d1 completed: 8 calls in 31 s.
+[pi-route] 10:46:15  call 11: stayed on nemotron-3.5-lightning-30b-a3b (high); a change was held (NS-3: a step down waits until the current tier has served a few calls). The strong model is needed but cannot take over here: hand this part to a strong sub-task.
+[pi-route] receipt: 19 LLM calls (11 main, 8 in 1 delegated sub-task); 3 model switches, 1 effort-only changes
+  model mix:
+    gemini-3.5-flash-lite: 11 calls, 23157 in (0 cached), 1032 out, $0.0095
+    nemotron-3.5-lightning-30b-a3b: 8 calls, 24142 in (12672 cached), 1518 out, $0.0009
+  list-price cost $0.0105 (uncached in $0.0075, cached in $0.0001, out $0.0028); paid $0 (free tiers)
+  cache hit rate 27%
+  ESTIMATED cost if pinned to google/gemini-3.5-flash-lite (config A): $0.0171 (same tokens at its prices; an estimate, not a measurement)

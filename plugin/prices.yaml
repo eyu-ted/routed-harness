@@ -2,7 +2,7 @@
 # We pay $0 (free tiers). These are PUBLISHED list prices, used only for the "reference spend"
 # estimate: tokens x price. Reference spend is what the same tokens would have cost, not money saved.
 # USD per 1,000,000 tokens. Every entry names its source and the date it was read.
-version: 0.3.0   # 0.3.0: + effort_change_keeps_cache (tested). 0.2.0: strong model changed to gemini-3.5-flash-lite (free tier 20 RPD)
+version: 0.4.0   # 0.4.0: + cache_block_tokens (NVIDIA 2,112, practice/estimates.md). 0.3.0: + effort_change_keeps_cache (tested). 0.2.0: strong model changed to gemini-3.5-flash-lite (free tier 20 RPD)
 
 models:
   gemini-3.5-flash-lite:            # strong model (configuration A)
@@ -27,6 +27,8 @@ models:
     cache_read: 0.01
     cache_write_premium: 0.0        # NVIDIA reported cacheWrite 0 in every probe
     cache_min_tokens: null          # unknown; cache hits observed from ~2.1K tokens (docs/probes)
+    cache_block_tokens: 2112        # reported cacheRead is always a whole number of 2,112-token blocks; rounding the
+                                    # prefix down predicts it exactly in 12 of 13 practice switches (practice/estimates.md)
     cache_ttl_s: null               # unknown; to measure
     effort_change_keeps_cache: true   # tested: low -> high kept 35,904 cached tokens, with the models.json override (T20)
     source: "NVIDIA's free API has no price. Stand-in: OpenRouter host 'ModelRun' $0.05 in / $0.16 out (openrouter.ai/nvidia/nemotron-3.5-lightning, read 2026-12-10); cache read $0.01 from Pi 1.8.0's built-in openrouter catalog."
