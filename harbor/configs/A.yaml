@@ -1,0 +1,8 @@
+# Configuration A: stock Pi 1.8.0 pinned to the strong model. No plugin.
+# Keys come from .env via scripts/run.sh (see harbor/pi_route_agent.py).
+n_concurrent_trials: 1
+agents:
+  - import_path: pi_route_agent:PiKeys
+    model_name: google/gemini-3.5-flash-lite
+    kwargs:
+      version: "1.8.0"

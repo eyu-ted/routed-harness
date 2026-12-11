@@ -1,0 +1,24 @@
+LiteLLM could not resolve model 'nvidia/nemotron-3.5-lightning-30b-a3b'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+LiteLLM could not resolve model 'nvidia/nemotron-3.5-lightning-30b-a3b'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+  1/1 Running trials... --------------------------------------- 1:03:36 0:00:00
+swe-rebench/swe-rebench-leaderboard • pi • 
+nvidia/nemotron-3.5-lightning-30b-a3b
+┌────────┬────────────┐
+│ Trials │ Exceptions │
+├────────┼────────────┤
+│      0 │          1 │
+└────────┴────────────┘
+
+┌────────────────────────┬───────┐
+│ Exception              │ Count │
+├────────────────────────┼───────┤
+│ AgentSetupTimeoutError │     1 │
+└────────────────────────┴───────┘
+
+Job Info
+Total runtime: 1h 3m 36s
+Results written to practice\jobs\B-practice-1b\result.json
+Inspect results by running `harbor view practice\jobs`
+Share results by running `harbor upload practice\jobs\B-practice-1b`
+
+job dir: practice/jobs/B-practice-1b

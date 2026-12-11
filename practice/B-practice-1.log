@@ -1,0 +1,120 @@
+LiteLLM could not resolve model 'nvidia/nemotron-3.5-lightning-30b-a3b'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+Tip: There are many benchmarks available in Harbor's registry.
+Run `harbor datasets list` to see all available datasets.
+
+LiteLLM could not resolve model 'nvidia/nemotron-3.5-lightning-30b-a3b'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+Failed to download logs to practice\jobs\B-practice-1\spulec__freezegun-582__hzpjS8G\agent: Could not resolve container for compose service 'main' in project 'spulec__freezegun-582__hzpjs8g__env'.
+Traceback (most recent call last):
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\environments\docker\docker.py", line 1108, in start
+    await self._run_docker_compose_command(["build"])
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\environments\docker\docker.py", line 801, in _run_docker_compose_command
+    result = await self._collect_buffered_output(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\environments\docker\docker.py", line 831, in _collect_buffered_output
+    stdout_bytes, stderr_bytes = await process.communicate(input=stdin_data)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\subprocess.py", line 201, in communicate
+    stdin, stdout, stderr = await tasks.gather(stdin, stdout, stderr)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\subprocess.py", line 181, in _read_stream
+    output = await stream.read()
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py", line 706, in read
+    block = await self.read(self._limit)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py", line 713, in read
+    await self._wait_for_data('read')
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\trial\trial.py", line 1901, in _start_agent_environment
+    await asyncio.wait_for(
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py", line 519, in wait_for
+    async with timeouts.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\trial\trial.py", line 614, in run
+    await self._prepare()
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\trial\trial.py", line 657, in _prepare
+    await self._setup_agent_environment()
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\trial\trial.py", line 1895, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\trial\trial.py", line 1908, in _start_agent_environment
+    raise EnvironmentStartTimeoutError(
+harbor.trial.errors.EnvironmentStartTimeoutError: Environment start timed out after 1800.0 seconds
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\trial\trial.py", line 855, in _download_role_logs
+    await self.agent_environment.download_dir(
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\environments\docker\docker.py", line 1352, in download_dir
+    await self._platform.download_dir(source_dir, target_dir)
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 304, in download_dir
+    await self._download_via_engine_cp(f"{source_dir}/.", target_dir, service)
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 251, in _download_via_engine_cp
+    container = await self._resolve_service_container(service)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 230, in _resolve_service_container
+    raise RuntimeError(
+RuntimeError: Could not resolve container for compose service 'main' in project 'spulec__freezegun-582__hzpjs8g__env'.
+  1/1 Running trials... --------------------------------------- 0:32:10 0:00:00
+swe-rebench/swe-rebench-leaderboard • pi • 
+nvidia/nemotron-3.5-lightning-30b-a3b
+┌────────┬────────────┐
+│ Trials │ Exceptions │
+├────────┼────────────┤
+│      0 │          1 │
+└────────┴────────────┘
+
+┌──────────────────────────────┬───────┐
+│ Exception                    │ Count │
+├──────────────────────────────┼───────┤
+│ EnvironmentStartTimeoutError │     1 │
+└──────────────────────────────┴───────┘
+
+Job Info
+Total runtime: 32m 10s
+Results written to practice\jobs\B-practice-1\result.json
+Inspect results by running `harbor view practice\jobs`
+Share results by running `harbor upload practice\jobs\B-practice-1`
+
+Exception ignored in: <function _ProactorBasePipeTransport.__del__ at 0x000002709518F100>
+Traceback (most recent call last):
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py", line 116, in __del__
+    _warn(f"unclosed transport {self!r}", ResourceWarning, source=self)
+                               ^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py", line 80, in __repr__
+    info.append(f'fd={self._sock.fileno()}')
+                      ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_utils.py", line 102, in fileno
+    raise ValueError("I/O operation on closed pipe")
+ValueError: I/O operation on closed pipe
+Exception ignored in: <function BaseSubprocessTransport.__del__ at 0x000002709518D8A0>
+Traceback (most recent call last):
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_subprocess.py", line 125, in __del__
+    _warn(f"unclosed transport {self!r}", ResourceWarning, source=self)
+                               ^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_subprocess.py", line 78, in __repr__
+    info.append(f'stdout={stdout.pipe}')
+                         ^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py", line 80, in __repr__
+    info.append(f'fd={self._sock.fileno()}')
+                      ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_utils.py", line 102, in fileno
+    raise ValueError("I/O operation on closed pipe")
+ValueError: I/O operation on closed pipe
+job dir: practice/jobs/B-practice-1

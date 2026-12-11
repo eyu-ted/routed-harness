@@ -1,0 +1,44 @@
+Inference credentials: 1 mappings across 2 trials
+pi / native default (2 trials): native authentication; base URL=unknown (configured/default); API format=Agent/SDK default (unknown)
+Skipping image OS validation for hb__3969451034a87cb3b89ba509a60455fb: docker inspect returned 1
+Running command: chmod 644 /tmp/pi-runtime.tgz
+Command outputs captured
+Running command: set -euo pipefail; tar -xzf /tmp/pi-runtime.tgz -C "$HOME" && . ~/.nvm/nvm.sh && node -v && pi --version
+Command outputs captured
+Running command: rm -f /tmp/pi-runtime.tgz
+Command outputs captured
+Running command: pi_instruction_9d59c2f07de14c1f986125070fa6282f="$PI_INSTRUCTION_9D59C2F07DE14C1F986125070FA6282F"; unset PI_INSTRUCTION_9D59C2F07DE14C1F986125070FA6282F; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_9d59c2f07de14c1f986125070fa6282f" | pi --print --mode json --session-dir /logs/agent/pi/sessions --model nvidia/nemotron-3.5-lightning-30b-a3b 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to practice\jobs\B-practice-23\boxed__mutmut-363__fB2B3CS\agent\trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__7665b56ca2a3175f41c93993f8f2fb0b: docker inspect returned 1
+Running command: chmod 644 /tmp/pi-runtime.tgz
+Command outputs captured
+Running command: set -euo pipefail; tar -xzf /tmp/pi-runtime.tgz -C "$HOME" && . ~/.nvm/nvm.sh && node -v && pi --version
+Command outputs captured
+Running command: rm -f /tmp/pi-runtime.tgz
+Command outputs captured
+Running command: pi_instruction_99384ed631fd43169532538e5668662e="$PI_INSTRUCTION_99384ED631FD43169532538E5668662E"; unset PI_INSTRUCTION_99384ED631FD43169532538E5668662E; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_99384ed631fd43169532538e5668662e" | pi --print --mode json --session-dir /logs/agent/pi/sessions --model nvidia/nemotron-3.5-lightning-30b-a3b 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Wrote Pi trajectory to practice\jobs\B-practice-23\tox-dev__sphinx-autodoc-typehint__i4oPrQm\agent\trajectory.json
+Collecting main service artifacts
+Not retrying trial because an error is excluded by the retry policy

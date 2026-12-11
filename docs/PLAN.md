@@ -138,6 +138,13 @@ Evidence: `docs/probes/phase3/`.
 **Done when:** one full practice loop works end to end and `analyze.py` produces a table.
 **You push** (practice outputs stay out of `RESULTS.md`).
 
+**Status (11 Dec 2026, 07:40 UTC): done.** A, B and Best each ran the 3 practice tasks (Best: 2 of 3, out of
+time before the Gemini reset). Table: `practice/analysis.md`; estimates vs reported: `practice/estimates.md`;
+findings and fixes: `docs/platform-notes.md` ("Harbor 0.28.0 in Phase 4"). Added on the way: runtime tarball,
+`prefetch.sh`, Gemini proxy, key unset + `redact_keys.py`. Carried to Phase 5: `finish`-tool loop guard,
+effort flapping (no hold time between tiers 1 and 2), Nemotron never chose `delegate`, NVIDIA 2,112-token
+cache blocks in the pricer.
+
 ## Phase 5: tune + write the design docs (tomorrow → Friday morning)
 
 | Step | What |

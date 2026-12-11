@@ -1,0 +1,19 @@
+{
+  "fail_to_pass": {
+    "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_func_fixture": "PASSED",
+    "tests/test_class_decorator.py::test_decorator_with_argument_named_func[a]": "PASSED",
+    "tests/test_class_decorator.py::test_decorator_with_argument_named_func[b]": "PASSED",
+    "tests/test_class_decorator.py::test_freezegun_decorator_first_parametrize_second[a]": "PASSED",
+    "tests/test_class_decorator.py::test_freezegun_decorator_first_parametrize_second[b]": "PASSED"
+  },
+  "pass_to_pass": {
+    "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_fixture": "PASSED",
+    "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_without_fixture": "PASSED",
+    "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_yield_fixture": "PASSED",
+    "tests/test_class_decorator.py::test_freezegun_with_argument_named_arg[a]": "PASSED",
+    "tests/test_class_decorator.py::test_freezegun_with_argument_named_arg[b]": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

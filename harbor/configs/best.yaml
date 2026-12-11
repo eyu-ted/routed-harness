@@ -1,0 +1,11 @@
+# Best configuration: Pi 1.8.0 + the pi-route plugin (plugin/policy.yaml decides
+# which model serves each call). Traces land in <trial>/agent/pi-route/.
+n_concurrent_trials: 1
+# Harbor cannot check keys for pi-route/auto (it is not a real provider); the
+# adapter checks GEMINI_API_KEY and NVIDIA_API_KEY itself before `pi --print`.
+skip_credential_checks: true
+agents:
+  - import_path: pi_route_agent:PiRoute
+    model_name: pi-route/auto
+    kwargs:
+      version: "1.8.0"

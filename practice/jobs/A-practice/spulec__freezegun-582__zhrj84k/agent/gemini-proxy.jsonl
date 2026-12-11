@@ -1,0 +1,2 @@
+{"ts":"2026-12-11T06:49:08.505Z","event":"listening","port":8787,"upstream":"https://generativelanguage.googleapis.com","max_per_min":14}
+{"ts":"2026-12-11T06:49:33.454Z","event":"pace_wait","wait_ms":35943,"in_window":14}

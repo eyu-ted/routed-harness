@@ -1,0 +1,2495 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a263df-c694-74f9-a385-4961cb4f6468",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "google/gemini-3.5-flash-lite"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-11T06:52:19.575Z",
+      "source": "user",
+      "message": "Incompatibility with Pydantic model which contains a method\nFor the following minimal example:\n```python\nfrom pydantic import BaseModel\n\nclass Model(BaseModel):\n    max_retries: int = 2\n\n    def get_max_tries(self) -> int:\n        return self.max_retries + 1\n```\n\nrunning `mutmut run` produces error:\n```\n> mutmut run\n\u2826 Generating mutants\n    done in 1ms\n\u2807 Running stats     \n=========================================================================================================================================================================================================== ERRORS ============================================================================================================================================================================================================\n_____________________________________________________________________________________________________________________________________________________________________________________________ ERROR collecting tests/test_main.py _____________________________________________________________________________________________________________________________________________________________________________________________\ntests/test_main.py:1: in <module>\n    from src.main import Model\nsrc/main.py:49: in <module>\n    class Model(BaseModel):\n../.venv/lib/python3.12/site-packages/pydantic/_internal/_model_construction.py:113: in __new__\n    private_attributes = inspect_namespace(\n../.venv/lib/python3.12/site-packages/pydantic/_internal/_model_construction.py:506: in inspect_namespace\n    raise PydanticUserError(\nE   pydantic.errors.PydanticUserError: A non-annotated attribute was detected: `x\u01c1Model\u01c1get_max_tries__mutmut_mutants = {'x\u01c1Model\u01c1get_max_tries__mutmut_1': <function Model.x\u01c1Model\u01c1get_max_tries__mutmut_1 at 0x1062d4c20>, 'x\u01c1Model\u01c1get_max_tries__mutmut_2': <function Model.x\u01c1Model\u01c1get_max_tries__mutmut_2 at 0x1062d4cc0>}`. All model fields require a type annotation; if `x\u01c1Model\u01c1get_max_tries__mutmut_mutants` is not meant to be a field, you may be able to resolve this error by annotating it as a `ClassVar` or updating `model_config['ignored_types']`.\nE   \nE   For further information visit https://errors.pydantic.dev/2.10/u/model-field-missing-annotation\n=================================================================================================================================================================================================== short test summary info ===================================================================================================================================================================================================\nERROR tests/test_main.py - pydantic.errors.PydanticUserError: A non-annotated attribute was detected: `x\u01c1Model\u01c1get_max_tries__mutmut_mutants = {'x\u01c1Model\u01c1get_max_tries__mutmut_1': <function Model.x\u01c1Model\u01c1get_max_tries__mutmut_1 at 0x1062d4c20>, 'x\u01c1Model\u01c1get_max_tries__mutmut_2': <function Model.x\u01c1Model\u01c1get_max_tries__mutmut_2 at 0x1062d4cc0>}`. All model fields require a type annotation; if `x\u01c1Model\u01c1get_max_tr...\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.13s\nfailed to collect stats. runner returned 2\n```\n\nThe content of `mutants/src/main.py`:\n```python\nfrom inspect import signature as _mutmut_signature\n\ndef _mutmut_trampoline(orig, mutants, *args, **kwargs):\n    import os\n    mutant_under_test = os.environ['MUTANT_UNDER_TEST']\n    if mutant_under_test == 'fail':\n        from mutmut.__main__ import MutmutProgrammaticFailException\n        raise MutmutProgrammaticFailException('Failed programmatically')      \n    elif mutant_under_test == 'stats':\n        from mutmut.__main__ import record_trampoline_hit\n        record_trampoline_hit(orig.__module__ + '.' + orig.__name__)\n        result = orig(*args, **kwargs)\n        return result  # for the yield case\n    prefix = orig.__module__ + '.' + orig.__name__ + '__mutmut_'\n    if not mutant_under_test.startswith(prefix):\n        result = orig(*args, **kwargs)\n        return result  # for the yield case\n    mutant_name = mutant_under_test.rpartition('.')[-1]\n    result = mutants[mutant_name](*args, **kwargs)\n    return result\n\n\nfrom inspect import signature as _mutmut_signature\n\ndef _mutmut_yield_from_trampoline(orig, mutants, *args, **kwargs):\n    import os\n    mutant_under_test = os.environ['MUTANT_UNDER_TEST']\n    if mutant_under_test == 'fail':\n        from mutmut.__main__ import MutmutProgrammaticFailException\n        raise MutmutProgrammaticFailException('Failed programmatically')      \n    elif mutant_under_test == 'stats':\n        from mutmut.__main__ import record_trampoline_hit\n        record_trampoline_hit(orig.__module__ + '.' + orig.__name__)\n        result = yield from orig(*args, **kwargs)\n        return result  # for the yield case\n    prefix = orig.__module__ + '.' + orig.__name__ + '__mutmut_'\n    if not mutant_under_test.startswith(prefix):\n        result = yield from orig(*args, **kwargs)\n        return result  # for the yield case\n    mutant_name = mutant_under_test.rpartition('.')[-1]\n    result = yield from mutants[mutant_name](*args, **kwargs)\n    return result\n\n\nfrom pydantic import BaseModel\n\n\nclass Model(BaseModel):\n    max_retries: int = 2\n\n    def x\u01c1Model\u01c1get_max_tries__mutmut_orig(self) -> int:\n        return self.max_retries + 1\n\n    def x\u01c1Model\u01c1get_max_tries__mutmut_1(self) -> int:\n        return self.max_retries - 1\n\n    def x\u01c1Model\u01c1get_max_tries__mutmut_2(self) -> int:\n        return self.max_retries + 2\n\n    x\u01c1Model\u01c1get_max_tries__mutmut_mutants = {\n    'x\u01c1Model\u01c1get_max_tries__mutmut_1': x\u01c1Model\u01c1get_max_tries__mutmut_1, \n        'x\u01c1Model\u01c1get_max_tries__mutmut_2': x\u01c1Model\u01c1get_max_tries__mutmut_2\n    }\n\n    def get_max_tries(self, *args, **kwargs):\n        result = _mutmut_trampoline(object.__getattribute__(self, \"x\u01c1Model\u01c1get_max_tries__mutmut_orig\"), object.__getattribute__(self, \"x\u01c1Model\u01c1get_max_tries__mutmut_mutants\"), *args, **kwargs)\n        return result \n\n    get_max_tries.__signature__ = _mutmut_signature(x\u01c1Model\u01c1get_max_tries__mutmut_orig)\n    x\u01c1Model\u01c1get_max_tries__mutmut_orig.__name__ = 'x\u01c1Model\u01c1get_max_tries'\n```\n\nis this something that is going to be fixed?",
+      "extra": {
+        "pi_event_id": "cd204ba9",
+        "pi_parent_id": "83090685"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-11T06:52:22.341Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "c06b393a",
+        "pi_parent_id": "cd204ba9",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-11T06:52:25.555Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_1947706356114416760",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "git status"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_1947706356114416760",
+            "content": "fatal: not a git repository (or any of the parent directories): .git\n\n\nCommand exited with code 128",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 3076,
+        "completion_tokens": 51,
+        "cached_tokens": 0,
+        "cost_usd": 0.0010503,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 31,
+          "pi_total_tokens": 3127
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "cd901187",
+        "pi_parent_id": "8811700c",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "qZ0ba_PCCojbxs0P07LY0Q4",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-11T06:52:26.842Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_3053612839403525384",
+          "function_name": "bash",
+          "arguments": {
+            "command": "pwd && ls -la",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_3053612839403525384",
+            "content": "/\ntotal 80\ndrwxr-xr-x   1 root root 4096 Dec 11 06:52 .\ndrwxr-xr-x   1 root root 4096 Dec 11 06:52 ..\n-rwxr-xr-x   1 root root    0 Dec 11 06:51 .dockerenv\n-rw-r--r--   1 root root  247 Jan  1  1970 .env\nlrwxrwxrwx   1 root root    7 Aug 12  2024 bin -> usr/bin\ndrwxr-xr-x   2 root root 4096 Mar 29  2024 boot\ndrwxr-xr-x   5 root root  340 Dec 11 06:51 dev\ndrwxr-xr-x   1 root root 4096 Dec 11 06:51 etc\ndrwxr-xr-x   2 root root 4096 Mar 29  2024 home\ndrwxr-xr-x   2 root root 4096 Dec 11 06:52 installed-agent\n-rw-rw-rw-   1 root root 7263 Jan  1  1970 issue.md\nlrwxrwxrwx   1 root root    7 Aug 12  2024 lib -> usr/lib\nlrwxrwxrwx   1 root root    9 Aug 12  2024 lib64 -> usr/lib64\ndrwxr-xr-x   1 root root 4096 Dec 11 06:52 logs\ndrwxr-xr-x   2 root root 4096 Aug 12  2024 media\ndrwxr-xr-x   2 root root 4096 Aug 12  2024 mnt\ndrwxr-xr-x   1 root root 4096 Feb 13  2026 opt\ndr-xr-xr-x 220 root root    0 Dec 11 06:51 proc\ndrwx------   1 root root 4096 Dec 11 06:52 root\ndrwxr-xr-x   1 root root 4096 Feb 13  2026 run\nlrwxrwxrwx   1 root root    8 Aug 12  2024 sbin -> usr/sbin\ndrwxr-xr-x   2 root root 4096 Aug 12  2024 srv\ndr-xr-xr-x  12 root root    0 Dec 11 06:51 sys\ndrwxr-xr-x   8 root root 4096 Jan  1  1970 testbed\ndrwxrwxrwt   1 root root 4096 Dec 11 06:52 tmp\ndrwxr-xr-x   1 root root 4096 Jan  1  1970 usr\ndrwxr-xr-x   1 root root 4096 Jan  1  1970 var",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 3163,
+        "completion_tokens": 55,
+        "cached_tokens": 0,
+        "cost_usd": 0.0010864,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 32,
+          "pi_total_tokens": 3218
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "10f98677",
+        "pi_parent_id": "a069ae3b",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "qp0ba_jRH56KkdUPj9PGoAc",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-11T06:52:27.851Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_2891834817843130141",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "cd /testbed && pwd && ls -la"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_2891834817843130141",
+            "content": "/testbed\ntotal 392\ndrwxr-xr-x 8 root root   4096 Jan  1  1970 .\ndrwxr-xr-x 1 root root   4096 Dec 11 06:52 ..\ndrwxr-xr-x 8 root root   4096 Feb 13  2026 .git\ndrwxr-xr-x 3 root root   4096 Jan  1  1970 .github\n-rw-r--r-- 1 root root    531 Jan  1  1970 .gitignore\n-rw-r--r-- 1 root root    304 Jan  1  1970 .readthedocs.yaml\n-rw-r--r-- 1 root root    730 Jan  1  1970 AUTHORS.rst\n-rw-r--r-- 1 root root    613 Jan  1  1970 CONTRIBUTING.rst\n-rw-r--r-- 1 root root  12303 Jan  1  1970 HISTORY.rst\n-rw-r--r-- 1 root root   1471 Jan  1  1970 LICENSE\n-rw-r--r-- 1 root root    127 Jan  1  1970 MANIFEST.in\n-rw-r--r-- 1 root root   1083 Jan  1  1970 Makefile\n-rw-r--r-- 1 root root   5590 Jan  1  1970 README.rst\n-rw-r--r-- 1 root root 288824 Jan  1  1970 browse_screenshot.png\n-rw-r--r-- 1 root root    171 Jan  1  1970 cached-results-plan.txt\ndrwxr-xr-x 4 root root   4096 Jan  1  1970 docs\ndrwxr-xr-x 2 root root   4096 Jan  1  1970 mutmut\ndrwxr-xr-x 2 root root   4096 Feb 13  2026 mutmut.egg-info\n-rw-r--r-- 1 root root    140 Jan  1  1970 requirements.txt\n-rw-r--r-- 1 root root    363 Jan  1  1970 setup.cfg\n-rwxr-xr-x 1 root root   3250 Jan  1  1970 setup.py\n-rw-r--r-- 1 root root     48 Jan  1  1970 test_requirements.txt\ndrwxr-xr-x 2 root root   4096 Jan  1  1970 tests\n-rw-r--r-- 1 root root    763 Jan  1  1970 tox.ini",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 3947,
+        "completion_tokens": 64,
+        "cached_tokens": 0,
+        "cost_usd": 0.0013441,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 36,
+          "pi_total_tokens": 4011
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "03dd9b8f",
+        "pi_parent_id": "543f7ee4",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "q50ba_anKdHtkdUPqKvIoA4",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-11T06:52:29.018Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_1602825394607310752",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "git grep mutants"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_1602825394607310752",
+            "content": "fatal: not a git repository (or any of the parent directories): .git\n\n\nCommand exited with code 128",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 4690,
+        "completion_tokens": 108,
+        "cached_tokens": 0,
+        "cost_usd": 0.0016769999999999999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 86,
+          "pi_total_tokens": 4798
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "dd81b11e",
+        "pi_parent_id": "8cf05ce2",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "rJ0ba_bYK-m-vdIP6bDgQA",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-11T06:52:29.979Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_15046061958616742207",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "cd /testbed && git grep -i mutant"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_15046061958616742207",
+            "content": "HISTORY.rst:* Fixed new test detection. The old code incorrectly detected new tests when there were none, creating a much slower interaction loop for fixing mutants.\nHISTORY.rst:* Timeouts for mutants implemented.\nHISTORY.rst:* Changed name mangling to make mutants less likely to trigger name-based python magic, like in pytest where functions named `test_*` have special meaning.\nHISTORY.rst:* `mutmut run 7` will always rerun the mutant `7`\nHISTORY.rst:* `mutmut show <filename>` to show all mutants for that file\nHISTORY.rst:* New experimental plugin system: create a file `mutmut_config.py` in your base directory. In it you can have an `init()` function, and a `pre_mutation(context)` function. You can set `context.skip = True` to skip a mutant, and you can modify `context.config.runner`, this is useful to limit the tests. Check out the `Context` class for what information you get.\nHISTORY.rst:* Fixed a spurious mutant on assigning a local variable with type annotations\nHISTORY.rst:* mutmut now will rerun tests without mutation when tests have changed. This avoids a common pitfall of introducing a failing test and then having all mutants killed incorrectly\nHISTORY.rst:* Fixed bug where a mutant survived in the internal AST too long. This could cause mutmut to apply more than one mutant at a time.\nHISTORY.rst:* Add `mutmut show [path to file]` command that shows all mutants for a given file\nHISTORY.rst:* Display all diffs for surviving mutants for a specific file with `mutmut show all path/to/file.py`\nHISTORY.rst:* Display all diffs for surviving mutants with `mutmut show all`\nHISTORY.rst:* New mutant: mutate the first argument of function calls to None if it's not already None\nHISTORY.rst:* Caching the baseline test time. This makes restarting/rechecking existing mutants much faster, with a small risk of that time being out of date.\nHISTORY.rst:* Totally new cache handling. Mutmut will now know which mutants are already killed and not try them again, and it will know which mutants to retest if the tests change\nHISTORY.rst:* Fixed critical bug: mutmut reported killed mutants as surviving and vice versa.\nHISTORY.rst:* Fixed bug where initial mutation count was wrong, which caused mutmut to miss mutants at the end of the file\nHISTORY.rst:* Bug with dict param mutations: it mutated all parameters, this could vastly decrease the odds of finding a mutant\nHISTORY.rst:* Improved status while running. This should make it easier to handle when you hit mutants that cause infinite loops.\nREADME.rst:- Found mutants can be applied on disk with a simple command making it very\nREADME.rst:To work with the results, use `mutmut browse` where you can see the mutants,\nREADME.rst:You can also write a mutant to disk from the `browse` interface, or via\nREADME.rst:`mutmut apply <mutant>`. You should **REALLY** have the file you mutate under\nREADME.rst:source code control and committed before you apply a mutant!\nREADME.rst:Wildcards for testing mutants\nREADME.rst:Unix filename pattern matching style on mutants is supported. Example:\nREADME.rst:but will also lead to more surviving mutants that would otherwise have been\nREADME.rst:2. Show the mutants with `mutmut browse`\nREADME.rst:3. Find a mutant you want to work on and write a test to try to kill it.\nREADME.rst:4. Press `r` to rerun the mutant and see if you successfully managed to kill it.\nREADME.rst:Mutmut keeps the data of what it has done and the mutants in the `mutants/`\nmutmut/__init__.py:mutant_statuses = [\nmutmut/__init__.py:    simple_mutants = {\nmutmut/__init__.py:    if value in simple_mutants:\nmutmut/__init__.py:        yield dict(value=simple_mutants[value])\nmutmut/__main__.py:# Document: surviving mutants are retested when you ask mutmut to retest them, interactively in the UI or via command line\nmutmut/__main__.py:# TODO: hash of function. If hash changes, retest all mutants as mutant IDs are not stable\nmutmut/__main__.py:class InvalidMutantException(Exception):\nmutmut/__main__.py:def _mutmut_trampoline(orig, mutants, *args, **kwargs):\nmutmut/__main__.py:    mutant_under_test = os.environ['MUTANT_UNDER_TEST']\nmutmut/__main__.py:    if mutant_under_test == 'fail':\nmutmut/__main__.py:    elif mutant_under_test == 'stats':\nmutmut/__main__.py:    if not mutant_under_test.startswith(prefix):\nmutmut/__main__.py:    mutant_name = mutant_under_test.rpartition('.')[-1]\nmutmut/__main__.py:    result = mutants[mutant_name](*args, **kwargs)\nmutmut/__main__.py:def create_mutants():\nmutmut/__main__.py:        output_path = Path('mutants') / path\nmutmut/__main__.py:            create_mutants_for_file(path, output_path)\nmutmut/__main__.py:        destination = Path('mutants') / path\nmutmut/__main__.py:def create_mutants_for_file(filename, output_path):\nmutmut/__main__.py:        mutant_names, hash_by_function_name = write_all_mutants_to_file(out=out, source=source, filename=filename)\nmutmut/__main__.py:    # validate no syntax errors of mutants\nmutmut/__main__.py:        for x in mutant_names\nmutmut/__main__.py:def write_all_mutants_to_file(*, out, source, filename):\nmutmut/__main__.py:    mutant_names = []\nmutmut/__main__.py:    for type_, x, name_and_hash, mutant_name in yield_mutants_for_module(ast, no_mutate_lines):\nmutmut/__main__.py:        if mutant_name:\nmutmut/__main__.py:            mutant_names.append(mutant_name)\nmutmut/__main__.py:    return mutant_names, hash_by_function_name\nmutmut/__main__.py:def build_trampoline(*, orig_name, mutants, class_name, is_generator):\nmutmut/__main__.py:    mutants_dict = f'{mangled_name}__mutmut_mutants = {{\\n' + ', \\n    '.join(f'{repr(m)}: {m}' for m in mutants) + '\\n}'\nmutmut/__main__.py:{mutants_dict}\nmutmut/__main__.py:    result = {yield_statement}{trampoline_name}({access_prefix}{mangled_name}__mutmut_orig{access_suffix}, {access_prefix}{mangled_name}__mutmut_mutants{access_suffix}, *args, **kwargs)\nmutmut/__main__.py:def yield_mutants_for_node(*, func_node, class_name=None, context, node):\nmutmut/__main__.py:                yield from yield_mutants_for_node(func_node=func_node, class_name=class_name, context=context, node=child_node)\nmutmut/__main__.py:                context.mutants.append(func_node.name.value)\nmutmut/__main__.py:                yield 'mutant', code, None, func_node.name.value\nmutmut/__main__.py:        self.mutants = []\nmutmut/__main__.py:def yield_mutants_for_function(node, *, class_name=None, no_mutate_lines):\nmutmut/__main__.py:            yield from yield_mutants_for_node(func_node=node, class_name=class_name, node=child_node, context=context)\nmutmut/__main__.py:    trampoline = build_trampoline(orig_name=node.name.value, mutants=context.mutants, class_name=class_name, is_generator=is_generator(node))\nmutmut/__main__.py:def yield_mutants_for_class(node, no_mutate_lines):\nmutmut/__main__.py:            yield from yield_mutants_for_class_body(child_node, no_mutate_lines=no_mutate_lines)\nmutmut/__main__.py:def yield_mutants_for_class_body(node, no_mutate_lines):\nmutmut/__main__.py:            yield from yield_mutants_for_function(child_node, class_name=class_name, no_mutate_lines=no_mutate_lines)\nmutmut/__main__.py:def yield_mutants_for_module(node, no_mutate_lines):\nmutmut/__main__.py:            yield from yield_mutants_for_function(child_node, no_mutate_lines=no_mutate_lines)\nmutmut/__main__.py:            yield from yield_mutants_for_class(child_node, no_mutate_lines=no_mutate_lines)\nmutmut/__main__.py:        self.estimated_time_of_tests_by_mutant = {}\nmutmut/__main__.py:        self.meta_path = Path('mutants') / (str(path) + '.meta')\nmutmut/__main__.py:    def run_tests(self, *, mutant_name, tests):\nmutmut/__main__.py:                    mutmut.tests_by_mangled_function_name[function].add(strip_prefix(item._nodeid, prefix='mutants/'))\nmutmut/__main__.py:        with change_cwd('mutants'):\nmutmut/__main__.py:    def run_tests(self, *, mutant_name, tests):\nmutmut/__main__.py:        with change_cwd('mutants'):\nmutmut/__main__.py:        with change_cwd('mutants'):\nmutmut/__main__.py:        with change_cwd('mutants'):\nmutmut/__main__.py:    def run_tests(self, *, mutant_name, tests):\nmutmut/__main__.py:        hammett.Config.workerinput = dict(workerinput=f'_{mutant_name}')\nmutmut/__main__.py:def mangled_name_from_mutant_name(mutant_name):\nmutmut/__main__.py:    assert '__mutmut_' in mutant_name, mutant_name\nmutmut/__main__.py:    return mutant_name.partition('__mutmut_')[0]\nmutmut/__main__.py:def orig_function_and_class_names_from_key(mutant_name):\nmutmut/__main__.py:    r = mangled_name_from_mutant_name(mutant_name)\nmutmut/__main__.py:    os.environ['MUTANT_UNDER_TEST'] = 'fail'\nmutmut/__main__.py:    os.environ['MUTANT_UNDER_TEST'] = ''\nmutmut/__main__.py:    os.environ['MUTANT_UNDER_TEST'] = 'stats'\nmutmut/__main__.py:            os.environ['MUTANT_UNDER_TEST'] = 'list_all_tests'\nmutmut/__main__.py:        with open('mutants/mutmut-stats.json') as f:\nmutmut/__main__.py:    with open('mutants/mutmut-stats.json', 'w') as f:\nmutmut/__main__.py:def collect_source_file_mutation_data(*, mutant_names):\nmutmut/__main__.py:    mutants = [\nmutmut/__main__.py:        (m, mutant_name, result)\nmutmut/__main__.py:        for mutant_name, result in m.exit_code_by_key.items()\nmutmut/__main__.py:    if mutant_names:\nmutmut/__main__.py:        filtered_mutants = [\nmutmut/__main__.py:            for m, key, result in mutants\nmutmut/__main__.py:            if key in mutant_names or any(fnmatch.fnmatch(key, mutant_name) for mutant_name in mutant_names)\nmutmut/__main__.py:        assert filtered_mutants, f'Filtered for specific mutants, but nothing matches\\n\\nFilter: {mutant_names}'\nmutmut/__main__.py:        mutants = filtered_mutants\nmutmut/__main__.py:    return mutants, source_file_mutation_data_by_path\nmutmut/__main__.py:def estimated_worst_case_time(mutant_name):\nmutmut/__main__.py:    tests = mutmut.tests_by_mangled_function_name.get(mangled_name_from_mutant_name(mutant_name), set())\nmutmut/__main__.py:@click.argument('mutant_names', required=False, nargs=-1)\nmutmut/__main__.py:def print_time_estimates(mutant_names):\nmutmut/__main__.py:    assert isinstance(mutant_names, (tuple, list)), mutant_names\nmutmut/__main__.py:    mutants, source_file_mutation_data_by_path = collect_source_file_mutation_data(mutant_names=mutant_names)\nmutmut/__main__.py:        (estimated_worst_case_time(mutant_name), mutant_name)\nmutmut/__main__.py:        for m, mutant_name, result in mutants\nmutmut/__main__.py:@click.argument('mutant_name', required=True, nargs=1)\nmutmut/__main__.py:def tests_for_mutant(mutant_name):\nmutmut/__main__.py:    tests = tests_for_mutant_names([mutant_name])\nmutmut/__main__.py:def stop_all_children(mutants):\nmutmut/__main__.py:    for m, _, _ in mutants:\nmutmut/__main__.py:def timeout_checker(mutants):\nmutmut/__main__.py:            for m, mutant_name, result in mutants:\nmutmut/__main__.py:                    if run_time.total_seconds() > (m.estimated_time_of_tests_by_mutant[mutant_name] + 1) * 4:\nmutmut/__main__.py:@click.argument('mutant_names', required=False, nargs=-1)\nmutmut/__main__.py:def run(mutant_names, *, max_children):\nmutmut/__main__.py:    assert isinstance(mutant_names, (tuple, list)), mutant_names\nmutmut/__main__.py:    # TODO: we should be able to get information on which tests killed mutants, which means we can get a list of tests and how many mutants each test kills. Those that kill zero mutants are redundant!\nmutmut/__main__.py:    os.environ['MUTANT_UNDER_TEST'] = 'mutant_generation'\nmutmut/__main__.py:    makedirs(Path('mutants'), exist_ok=True)\nmutmut/__main__.py:    with CatchOutput(spinner_title='Generating mutants'):\nmutmut/__main__.py:        create_mutants()\nmutmut/__main__.py:    src_path = (Path('mutants') / 'src')\nmutmut/__main__.py:    source_path = (Path('mutants') / 'source')\nmutmut/__main__.py:        sys.path.insert(0, os.path.abspath('mutants'))\nmutmut/__main__.py:    # TODO: run these steps only if we have mutants to test\nmutmut/__main__.py:    mutants, source_file_mutation_data_by_path = collect_source_file_mutation_data(mutant_names=mutant_names)\nmutmut/__main__.py:    os.environ['MUTANT_UNDER_TEST'] = ''\nmutmut/__main__.py:        tests = tests_for_mutant_names(mutant_names)\nmutmut/__main__.py:        clean_test_exit_code = runner.run_tests(mutant_name=None, tests=tests)\nmutmut/__main__.py:    # Run estimated fast mutants first, calculated as the estimated time for a surviving mutant.\nmutmut/__main__.py:    mutants = sorted(mutants, key=lambda x: estimated_worst_case_time(x[1]))\nmutmut/__main__.py:        for m, mutant_name, result in mutants:\nmutmut/__main__.py:            mutant_name = mutant_name.replace('__init__.', '')\nmutmut/__main__.py:            tests = mutmut.tests_by_mangled_function_name.get(mangled_name_from_mutant_name(mutant_name), [])\nmutmut/__main__.py:            m.estimated_time_of_tests_by_mutant[mutant_name] = estimated_time_of_tests\nmutmut/__main__.py:        Thread(target=timeout_checker(mutants), daemon=True).start()\nmutmut/__main__.py:        for m, mutant_name, result in mutants:\nmutmut/__main__.py:            mutant_name = mutant_name.replace('__init__.', '')\nmutmut/__main__.py:            # Rerun mutant if it's explicitly mentioned, but otherwise let the result stand\nmutmut/__main__.py:            if not mutant_names and result is not None:\nmutmut/__main__.py:            tests = mutmut.tests_by_mangled_function_name.get(mangled_name_from_mutant_name(mutant_name), [])\nmutmut/__main__.py:                m.exit_code_by_key[mutant_name] = 33\nmutmut/__main__.py:                os.environ['MUTANT_UNDER_TEST'] = mutant_name\nmutmut/__main__.py:                setproctitle(f'mutmut: {mutant_name}')\nmutmut/__main__.py:                estimated_time_of_tests = m.estimated_time_of_tests_by_mutant[mutant_name]\nmutmut/__main__.py:                    result = runner.run_tests(mutant_name=mutant_name, tests=tests)\nmutmut/__main__.py:                m.register_pid(pid=pid, key=mutant_name, estimated_time_of_tests=estimated_time_of_tests)\nmutmut/__main__.py:        stop_all_children(mutants)\nmutmut/__main__.py:    if mutant_names:\nmutmut/__main__.py:        print('Mutant results')\nmutmut/__main__.py:        # If the user gave a specific list of mutants, print result for these specifically\nmutmut/__main__.py:        for m, mutant_name, result in mutants:\nmutmut/__main__.py:            exit_code_by_key[mutant_name] = m.exit_code_by_key[mutant_name]\nmutmut/__main__.py:        for mutant_name, exit_code in sorted(exit_code_by_key.items()):\nmutmut/__main__.py:            print(emoji_by_status.get(status_by_exit_code.get(exit_code), '?'), mutant_name)\nmutmut/__main__.py:def tests_for_mutant_names(mutant_names):\nmutmut/__main__.py:    for mutant_name in mutant_names:\nmutmut/__main__.py:        if '*' in mutant_name:\nmutmut/__main__.py:                if fnmatch.fnmatch(name, mutant_name):\nmutmut/__main__.py:            tests |= set(mutmut.tests_by_mangled_function_name[mangled_name_from_mutant_name(mutant_name)])\nmutmut/__main__.py:def read_mutants_ast(path):\nmutmut/__main__.py:    with open(Path('mutants') / path) as f:\nmutmut/__main__.py:def read_original_ast_node(ast, mutant_name):\nmutmut/__main__.py:    orig_function_name, class_name = orig_function_and_class_names_from_key(mutant_name)\nmutmut/__main__.py:    orig_name = mangled_name_from_mutant_name(mutant_name) + '__mutmut_orig'\nmutmut/__main__.py:def read_mutant_ast_node(ast, mutant_name):\nmutmut/__main__.py:    orig_function_name, class_name = orig_function_and_class_names_from_key(mutant_name)\nmutmut/__main__.py:    result = find_ast_node(ast, function_name=mutant_name, orig_function_name=orig_function_name)\nmutmut/__main__.py:        raise FileNotFoundError(f'Could not find mutant \"{mutant_name}\"')\nmutmut/__main__.py:def find_mutant(mutant_name):\nmutmut/__main__.py:        if mutant_name in m.exit_code_by_key:\nmutmut/__main__.py:    raise FileNotFoundError(f'Could not find mutant {mutant_name}')\nmutmut/__main__.py:def get_diff_for_mutant(mutant_name, source=None, path=None):\nmutmut/__main__.py:        m = find_mutant(mutant_name)\nmutmut/__main__.py:        status = status_by_exit_code[m.exit_code_by_key[mutant_name]]\nmutmut/__main__.py:    print(f'# {mutant_name}: {status}')\nmutmut/__main__.py:        ast = read_mutants_ast(path)\nmutmut/__main__.py:    orig_code = read_original_ast_node(ast, mutant_name).get_code().strip()\nmutmut/__main__.py:    mutant_code = read_mutant_ast_node(ast, mutant_name).get_code().strip()\nmutmut/__main__.py:        for line in unified_diff(orig_code.split('\\n'), mutant_code.split('\\n'), fromfile=path, tofile=path, lineterm='')\nmutmut/__main__.py:@click.argument('mutant_name')\nmutmut/__main__.py:def show(mutant_name):\nmutmut/__main__.py:    print(get_diff_for_mutant(mutant_name))\nmutmut/__main__.py:@click.argument('mutant_name')\nmutmut/__main__.py:def apply(mutant_name):\nmutmut/__main__.py:    apply_mutant(mutant_name)\nmutmut/__main__.py:def apply_mutant(mutant_name):\nmutmut/__main__.py:    m = find_mutant(mutant_name)\nmutmut/__main__.py:    orig_function_name, class_name = orig_function_and_class_names_from_key(mutant_name)\nmutmut/__main__.py:    mutants_ast = read_mutants_ast(path)\nmutmut/__main__.py:    mutant_ast_node = read_mutant_ast_node(mutants_ast, mutant_name=mutant_name)\nmutmut/__main__.py:    mutant_ast_node.name.value = orig_function_name\nmutmut/__main__.py:            node.children = mutant_ast_node.children\nmutmut/__main__.py:        raise FileNotFoundError(f'Could not apply mutant {mutant_name}')\nmutmut/__main__.py:            (\"r\", \"retest_mutant()\", \"Retest mutant\"),\nmutmut/__main__.py:            (\"a\", \"apply_mutant()\", \"Apply mutant to disk\"),\nmutmut/__main__.py:                yield DataTable(id='mutants')\nmutmut/__main__.py:            # mutants table\nmutmut/__main__.py:            mutants_table: DataTable = self.query_one('#mutants')\nmutmut/__main__.py:            mutants_table.cursor_type = 'row'\nmutmut/__main__.py:            mutants_table.add_columns('name', 'status')\nmutmut/__main__.py:                mutants_table: DataTable = self.query_one('#mutants')\nmutmut/__main__.py:                mutants_table.clear()\nmutmut/__main__.py:                    mutants_table.add_row(k, emoji_by_status[status], key=k)\nmutmut/__main__.py:                assert event.data_table.id == 'mutants'\nmutmut/__main__.py:                            d = get_diff_for_mutant(event.row_key.value)\nmutmut/__main__.py:        def get_mutant_name_from_selection(self):\nmutmut/__main__.py:            mutants_table: DataTable = self.query_one('#mutants')\nmutmut/__main__.py:            if mutants_table.cursor_row is None:\nmutmut/__main__.py:            return mutants_table.get_row_at(mutants_table.cursor_row)[0]\nmutmut/__main__.py:        def action_retest_mutant(self):\nmutmut/__main__.py:            self.retest(self.get_mutant_name_from_selection())\nmutmut/__main__.py:            self.retest(self.get_mutant_name_from_selection().rpartition('__mutmut_')[0] + '__mutmut_*')\nmutmut/__main__.py:            self.retest(self.get_mutant_name_from_selection().rpartition('.')[0] + '.*')\nmutmut/__main__.py:        def action_apply_mutant(self):\nmutmut/__main__.py:            mutants_table: DataTable = self.query_one('#mutants')\nmutmut/__main__.py:            if mutants_table.cursor_row is None:\nmutmut/__main__.py:            apply_mutant(mutants_table.get_row_at(mutants_table.cursor_row)[0])\nsetup.py:    keywords='mutmut mutant mutation test testing',\ntests/test_mutation.py:    get_diff_for_mutant,\ntests/test_mutation.py:    write_all_mutants_to_file,\ntests/test_mutation.py:    yield_mutants_for_module,\ntests/test_mutation.py:    yield_mutants_for_node,\ntests/test_mutation.py:            # TODO: this mutant should exist... I guess we need to handle method calls separately from function calls?\ntests/test_mutation.py:    mutants = list(yield_mutants_for_node(func_node=func_node, context=FuncContext(dict_synonyms={'DictSynonym'}), node=node))\ntests/test_mutation.py:        parse(mutant).children[0].children[-1].get_code().strip()\ntests/test_mutation.py:        for (type_, mutant, _, _) in mutants\ntests/test_mutation.py:        if type_ == 'mutant'\ntests/test_mutation.py:    mutants = [\ntests/test_mutation.py:        mutant\ntests/test_mutation.py:        for type_, mutant, _, _ in yield_mutants_for_module(parse(source), {})\ntests/test_mutation.py:        if type_ == 'mutant'\ntests/test_mutation.py:    for m in mutants:\ntests/test_mutation.py:    assert not mutants\ntests/test_mutation.py:    mutants = [\ntests/test_mutation.py:        mutant\ntests/test_mutation.py:        for type_, mutant, _, _ in yield_mutants_for_module(parse(source), {})\ntests/test_mutation.py:        if type_ == 'mutant'\ntests/test_mutation.py:    for m in mutants:\ntests/test_mutation.py:    assert len(mutants) == 1\ntests/test_mutation.py:    assert mutants[0] == f'    def x{CLASS_NAME_SEPARATOR}Foo{CLASS_NAME_SEPARATOR}member__mutmut_1(self):        \\n        return 2'\ntests/test_mutation.py:def mutants_for_source(source):\ntests/test_mutation.py:    for type_, x, name_and_hash, mutant_name in yield_mutants_for_module(parse(source, error_recovery=False), no_mutate_lines):\ntests/test_mutation.py:        if type_ == 'mutant':\ntests/test_mutation.py:    for type_, x, name_and_hash, mutant_name in yield_mutants_for_module(parse(source, error_recovery=False), no_mutate_lines):\ntests/test_mutation.py:    mutants = mutants_for_source(source)\ntests/test_mutation.py:    assert mutants == [\ntests/test_mutation.py:    mutants = mutants_for_source(source)\ntests/test_mutation.py:    assert not mutants\ntests/test_mutation.py:    mutants = mutants_for_source(source)\ntests/test_mutation.py:    assert not mutants\ntests/test_mutation.py:    mutants = mutants_for_source(source)\ntests/test_mutation.py:    assert mutants == [\ntests/test_mutation.py:        mutants_for_source(':!')\ntests/test_mutation.py:    mutants_for_source(source)\ntests/test_mutation.py:    mutants_for_source(source)\ntests/test_mutation.py:    assert mutants_for_source(source) == []\ntests/test_mutation.py:    assert mutants_for_source(source) == []\ntests/test_mutation.py:    assert mutants_for_source('') == []\ntests/test_mutation.py:    mutants = mutants_for_source(source)\ntests/test_mutation.py:    assert not mutants\ntests/test_mutation.py:    mutants = mutants_for_source(source)\ntests/test_mutation.py:    assert not mutants\ntests/test_mutation.py:    mutant_names, hash_by_function_name = write_all_mutants_to_file(out=out, source=source, filename='filename')\ntests/test_mutation.py:    assert len(mutant_names) == 2\ntests/test_mutation.py:    mutants_source = out.getvalue()\ntests/test_mutation.py:    diff1 = get_diff_for_mutant(mutant_name=mutant_names[0], source=mutants_source, path='test.py').strip()\ntests/test_mutation.py:    diff2 = get_diff_for_mutant(mutant_name=mutant_names[1], source=mutants_source, path='test.py').strip()\ntests/test_mutation.py:#     mutants = mutants_for_source(source)\ntests/test_mutation.py:#     assert len(mutants) == 1\ntests/test_mutmut3.py:    yield_mutants_for_module,\ntests/test_mutmut3.py:def test_yield_mutants_for_module():\ntests/test_mutmut3.py:x_foo__mutmut_mutants = {\ntests/test_mutmut3.py:    result = _mutmut_trampoline(x_foo__mutmut_orig, x_foo__mutmut_mutants, *args, **kwargs)\ntests/test_mutmut3.py:    result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])\ntests/test_mutmut3.py:x_foo__mutmut_mutants = {\ntests/test_mutmut3.py:    result = _mutmut_trampoline(x_foo__mutmut_orig, x_foo__mutmut_mutants, *args, **kwargs)\ntests/test_mutmut3.py:    result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 4833,
+        "completion_tokens": 66,
+        "cached_tokens": 2009,
+        "cost_usd": 0.00107247,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 38,
+          "pi_total_tokens": 4899
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b538dccb",
+        "pi_parent_id": "bc1037fe",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "rZ0ba4uVM7-Bxs0P272oqQU",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-11T06:52:31.269Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_14304660473554844890",
+          "function_name": "read",
+          "arguments": {
+            "limit": 150,
+            "path": "mutmut/__main__.py",
+            "offset": 1
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_14304660473554844890",
+            "content": "ENOENT: no such file or directory, access '/mutmut/__main__.py'",
+            "extra": {
+              "tool_name": "read",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 12452,
+        "completion_tokens": 69,
+        "cached_tokens": 4062,
+        "cost_usd": 0.0028113599999999997,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 40,
+          "pi_total_tokens": 12521
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "58cb0e41",
+        "pi_parent_id": "bdfa75e9",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "r50ba9Fm0ZmR1Q_Kx5vJCQ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-11T06:52:32.569Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_1008956866947599147",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/mutmut/__main__.py",
+            "limit": 150,
+            "offset": 1
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_1008956866947599147",
+            "content": "import ast\nimport fnmatch\nimport gc\nimport inspect\nimport itertools\nimport json\nimport os\nimport resource\nimport shutil\nimport signal\nimport sys\nfrom abc import ABC\nfrom collections import defaultdict\nfrom configparser import (\n    ConfigParser,\n    NoOptionError,\n    NoSectionError,\n)\nfrom contextlib import contextmanager\nfrom dataclasses import dataclass\nfrom datetime import (\n    datetime,\n    timedelta,\n)\nfrom difflib import unified_diff\nfrom functools import lru_cache\nfrom hashlib import md5\nfrom io import TextIOBase\nfrom json import JSONDecodeError\nfrom math import ceil\nfrom os import (\n    makedirs,\n    walk,\n)\nfrom os.path import (\n    isdir,\n    isfile,\n)\nfrom pathlib import Path\nfrom signal import SIGTERM\nfrom textwrap import (\n    dedent,\n    indent,\n)\nfrom threading import Thread\nfrom time import (\n    process_time,\n    sleep,\n)\nfrom typing import (\n    Dict,\n    List,\n)\n\nimport click\nfrom parso import (\n    parse,\n    ParserSyntaxError,\n)\nfrom rich.text import Text\nfrom setproctitle import setproctitle\n\nimport mutmut\n\n# Document: surviving mutants are retested when you ask mutmut to retest them, interactively in the UI or via command line\n\n# TODO: pragma no mutate should end up in `skipped` category\n# TODO: hash of function. If hash changes, retest all mutants as mutant IDs are not stable\n\n\nNEVER_MUTATE_FUNCTION_NAMES = {'__getattribute__', '__setattr__'}\nNEVER_MUTATE_FUNCTION_CALLS = {'isinstance', 'len'}\nCLASS_NAME_SEPARATOR = '\u01c1'\n\n\nstatus_by_exit_code = {\n    1: 'killed',\n    3: 'killed',  # internal error in pytest means a kill\n    -24: 'killed',\n    0: 'survived',\n    5: 'no tests',\n    2: 'check was interrupted by user',\n    None: 'not checked',\n    33: 'no tests',\n    34: 'skipped',\n    35: 'suspicious',\n    36: 'timeout',\n    24: 'timeout',  # SIGXCPU\n    152: 'timeout',  # SIGXCPU\n    255: 'timeout',\n}\n\nemoji_by_status = {\n    'survived': '\ud83d\ude41',\n    'no tests': '\ud83e\udee5',\n    'timeout': '\u23f0',\n    'suspicious': '\ud83e\udd14',\n    'skipped': '\ud83d\udd07',\n    'check was interrupted by user': '\ud83d\uded1',\n    'not checked': '?',\n    'killed': '\ud83c\udf89',\n}\n\nexit_code_to_emoji = {\n    exit_code: emoji_by_status[status]\n    for exit_code, status in status_by_exit_code.items()\n}\n\n\ndef guess_paths_to_mutate():\n    \"\"\"Guess the path to source code to mutate\n\n    :rtype: str\n    \"\"\"\n    this_dir = os.getcwd().split(os.sep)[-1]\n    if isdir('lib'):\n        return ['lib']\n    elif isdir('src'):\n        return ['src']\n    elif isdir(this_dir):\n        return [this_dir]\n    elif isdir(this_dir.replace('-', '_')):\n        return [this_dir.replace('-', '_')]\n    elif isdir(this_dir.replace(' ', '_')):\n        return [this_dir.replace(' ', '_')]\n    elif isdir(this_dir.replace('-', '')):\n        return [this_dir.replace('-', '')]\n    elif isdir(this_dir.replace(' ', '')):\n        return [this_dir.replace(' ', '')]\n    if isfile(this_dir + '.py'):\n        return [this_dir + '.py']\n    raise FileNotFoundError(\n        'Could not figure out where the code to mutate is. '\n        'Please specify it by adding \"paths_to_mutate=code_dir\" in setup.cfg to the [mutmut] section.')\n\n\ndef record_trampoline_hit(name):\n    assert not name.startswith('src.'), f'Failed trampoline hit. Module name starts with `src.`, which is invalid'\n    if mutmut.config.max_stack_depth != -1:\n        f = inspect.currentframe()\n        c = mutmut.config.max_stack_depth\n        while c and f:\n            if 'pytest' in f.f_code.co_filename or 'hammett' in f.f_code.co_filename:\n                break\n            f = f.f_back\n            c -= 1\n\n        if not c:\n            return\n\n\n[1546 more lines in file. Use offset=151 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 12550,
+        "completion_tokens": 72,
+        "cached_tokens": 10149,
+        "cost_usd": 0.00120477,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 39,
+          "pi_total_tokens": 12622
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "be4eac5b",
+        "pi_parent_id": "ad315354",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "sJ0ba9DkC-qdkdUP9ujAgQs",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 10,
+      "timestamp": "2026-12-11T06:52:33.814Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_17657083295594732256",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && git grep -n \"def build_trampoline\"",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_17657083295594732256",
+            "content": "mutmut/__main__.py:316:def build_trampoline(*, orig_name, mutants, class_name, is_generator):",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 13752,
+        "completion_tokens": 83,
+        "cached_tokens": 10149,
+        "cost_usd": 0.00159287,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 49,
+          "pi_total_tokens": 13835
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "13919d94",
+        "pi_parent_id": "6431b6e8",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "sZ0ba-LWJ8iYkdUP8v_V2Aw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 11,
+      "timestamp": "2026-12-11T06:52:34.880Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_11083130256927126822",
+          "function_name": "read",
+          "arguments": {
+            "limit": 150,
+            "path": "/testbed/mutmut/__main__.py",
+            "offset": 300
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_11083130256927126822",
+            "content": "print(f'Warning: unsupported syntax in {filename}, skipping')\n        out.write(source)\n        return [], {}\n\n    for type_, x, name_and_hash, mutant_name in yield_mutants_for_module(ast, no_mutate_lines):\n        out.write(x)\n        if mutant_name:\n            mutant_names.append(mutant_name)\n        if name_and_hash:\n            assert type_ == 'orig'\n            name, hash = name_and_hash\n            hash_by_function_name[name] = hash\n\n    return mutant_names, hash_by_function_name\n\n\ndef build_trampoline(*, orig_name, mutants, class_name, is_generator):\n    assert orig_name not in NEVER_MUTATE_FUNCTION_NAMES\n\n    mangled_name = mangle_function_name(name=orig_name, class_name=class_name)\n\n    mutants_dict = f'{mangled_name}__mutmut_mutants = {{\\n' + ', \\n    '.join(f'{repr(m)}: {m}' for m in mutants) + '\\n}'\n    access_prefix = ''\n    access_suffix = ''\n    if class_name is not None:\n        access_prefix = f'object.__getattribute__(self, \"'\n        access_suffix = '\")'\n\n    if is_generator:\n        yield_statement = 'yield from '  # note the space at the end!\n        trampoline_name = '_mutmut_yield_from_trampoline'\n    else:\n        yield_statement = ''\n        trampoline_name = '_mutmut_trampoline'\n\n    return f\"\"\"\n{mutants_dict}\n\ndef {orig_name}({'self, ' if class_name is not None else ''}*args, **kwargs):\n    result = {yield_statement}{trampoline_name}({access_prefix}{mangled_name}__mutmut_orig{access_suffix}, {access_prefix}{mangled_name}__mutmut_mutants{access_suffix}, *args, **kwargs)\n    return result \n\n{orig_name}.__signature__ = _mutmut_signature({mangled_name}__mutmut_orig)\n{mangled_name}__mutmut_orig.__name__ = '{mangled_name}'\n\"\"\"\n\n\n@contextmanager\ndef rename_function_node(node, *, suffix, class_name):\n    orig_name = node.name.value\n\n    mangled_name = mangle_function_name(name=orig_name, class_name=class_name)\n\n    node.name.value = mangled_name + f'__mutmut_{suffix}'\n    yield\n    node.name.value = orig_name\n\n\nsentinel = object()\n\n\ndef filter_funcdef_children(children):\n    # Throw away type annotation for return type\n    r = []\n    in_annotation = False\n    for c in children:\n        if c.type == 'operator':\n            if c.value == '->':\n                in_annotation = True\n            if c.value == ':':\n                in_annotation = False\n\n        if not in_annotation:\n            r.append(c)\n    return r\n\n\ndef yield_mutants_for_node(*, func_node, class_name=None, context, node):\n    # do not mutate static typing annotations\n    if node.type == 'tfpdef':\n        return\n\n    # Some functions should not be mutated\n    if node.type == 'atom_expr' and node.children[0].type == 'name' and node.children[0].value in NEVER_MUTATE_FUNCTION_CALLS:\n        return\n\n    # The rest\n    if hasattr(node, 'children'):\n        children = node.children\n        if node.type == 'funcdef':\n            children = filter_funcdef_children(children)\n        for child_node in children:\n            context.stack.append(child_node)\n            try:\n                yield from yield_mutants_for_node(func_node=func_node, class_name=class_name, context=context, node=child_node)\n            finally:\n                context.stack.pop()\n\n    mutation = mutmut.mutation_by_ast_type.get(node.type)\n    if not mutation:\n        return\n\n    if context.exclude_node(node):\n        return\n\n    old_value = getattr(node, 'value', sentinel)\n    old_children = getattr(node, 'children', sentinel)\n\n    for m in mutation(\n        context=context,\n        node=node,\n        value=getattr(node, 'value', None),\n        children=getattr(node, 'children', None),\n    ):\n        new_value = m.get('value', sentinel)\n        new_children = m.get('children', sentinel)\n        assert new_value is not sentinel or new_children is not sentinel\n        if new_value is not sentinel:\n            assert old_value != new_value\n            setattr(node, 'value', new_value)\n        if new_children is not sentinel:\n            assert isinstance(new_children, list)\n            assert old_children != new_children\n            setattr(node, 'children', new_children)\n\n        # noinspection PyArgumentList\n        with rename_function_node(func_node, suffix=f'{context.count}', class_name=class_name):\n            code = func_node.get_code()\n            if valid_syntax(code):\n                context.count += 1\n\n                context.mutants.append(func_node.name.value)\n                yield 'mutant', code, None, func_node.name.value\n\n            if old_value is not sentinel:\n                setattr(node, 'value', old_value)\n            if old_children is not sentinel:\n                setattr(node, 'children', old_children)\n\n\ndef valid_syntax(code):\n    try:\n        ast.parse(dedent(code))\n        return True\n    except (SyntaxError, IndentationError):\n        return False\n\n\nclass FuncContext:\n    def __init__(self, no_mutate_lines=None, dict_synonyms=None):\n\n[1247 more lines in file. Use offset=450 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 13879,
+        "completion_tokens": 61,
+        "cached_tokens": 10143,
+        "cost_usd": 0.00157759,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 26,
+          "pi_total_tokens": 13940
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f79ce0c3",
+        "pi_parent_id": "3a6ae713",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "sp0ba8bgL8-qkdUPh5z6qAo",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 12,
+      "timestamp": "2026-12-11T06:52:38.522Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Analyzing class body mutant generation**\n\nI am examining the code generated by `build_trampoline` when `class_name` is present. Specifically, I see how `mutants_dict` is constructed directly within the class body using the mangled name, mapping the literal mutant representations to their actual definitions for runtime evaluation.\n\n**Resolving Pydantic class attribute conflicts**\n\nI realize Pydantic flags my unannotated `mutants_dict` class attribute as an invalid model field. To prevent this error, I must annotate the dictionary as a `ClassVar` or handle it via `model_config`, ensuring mutant mapping remains functional without breaking Pydantic validation rules.\n\n**Integrating ClassVar for Pydantic**\n\nI am investigating how `mutants_dict` is accessed via `object.__getattribute__(self, \"...\")`. To bypass Pydantic's strict model field validation on unannotated attributes, I am considering annotating `mutants_dict` with `ClassVar` inside the class body, ensuring compatibility whether or not Pydantic is present.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_8211740696792928009",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && pytest",
+            "timeout": 60
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_8211740696792928009",
+            "content": "/bin/bash: line 1: pytest: command not found\n\n\nCommand exited with code 127",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 15403,
+        "completion_tokens": 1055,
+        "cached_tokens": 12175,
+        "cost_usd": 0.00397115,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 1031,
+          "pi_total_tokens": 16458
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "99bbfb95",
+        "pi_parent_id": "6f227237",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "s50ba4v3M_zd7M8P66W32Ak",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 13,
+      "timestamp": "2026-12-11T06:52:40.362Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_10607012084350518321",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "which pytest || find / -name pytest 2>/dev/null"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_10607012084350518321",
+            "content": "/opt/conda/envs/testbed/bin/pytest\n/opt/conda/envs/testbed/lib/python3.9/site-packages/pytest",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 16718,
+        "completion_tokens": 63,
+        "cached_tokens": 14399,
+        "cost_usd": 0.00128517,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 31,
+          "pi_total_tokens": 16781
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "92c23396",
+        "pi_parent_id": "270ec781",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "t50ba-alJLTrvdIP5OnnwAI",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 14,
+      "timestamp": "2026-12-11T06:52:42.015Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_16993272484643298957",
+          "function_name": "bash",
+          "arguments": {
+            "command": "/opt/conda/envs/testbed/bin/pytest",
+            "timeout": 60
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_16993272484643298957",
+            "content": "Command timed out after 60 seconds",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 16829,
+        "completion_tokens": 81,
+        "cached_tokens": 14390,
+        "cost_usd": 0.0013659,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 50,
+          "pi_total_tokens": 16910
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "9e135b3e",
+        "pi_parent_id": "183c598b",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "uZ0ba_fONrf9vdIPhIbemQU",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 15,
+      "timestamp": "2026-12-11T06:53:46.343Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_8994829481240711064",
+          "function_name": "bash",
+          "arguments": {
+            "command": "/opt/conda/envs/testbed/bin/pytest tests/test_mutmut3.py",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_8994829481240711064",
+            "content": "ERROR: file or directory not found: tests/test_mutmut3.py\n\n============================= test session starts ==============================\nplatform linux -- Python 3.9.21, pytest-8.3.5, pluggy-1.5.0\nrootdir: /\ncollected 0 items\n\n============================ no tests ran in 0.01s =============================\n\n\nCommand exited with code 4",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 16929,
+        "completion_tokens": 89,
+        "cached_tokens": 14381,
+        "cost_usd": 0.00141833,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 49,
+          "pi_total_tokens": 17018
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "d422b115",
+        "pi_parent_id": "791a64c6",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "-p0ba-eeCdfOvdIPw66wsAU",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 16,
+      "timestamp": "2026-12-11T06:53:49.026Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6004133557867578513",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 60,
+            "command": "cd /testbed && /opt/conda/envs/testbed/bin/pytest"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6004133557867578513",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.9.21, pytest-8.3.5, pluggy-1.5.0\nrootdir: /testbed\nconfigfile: setup.cfg\ntestpaths: tests\ncollected 102 items\n\ntests/test_mutation.py ................................................. [ 48%]\n...................................................                      [ 98%]\ntests/test_mutmut3.py ..                                                 [100%]\n\n----------------- generated xml file: /testbed/testreport.xml ------------------\n============================= 102 passed in 0.69s ==============================",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 17117,
+        "completion_tokens": 75,
+        "cached_tokens": 14372,
+        "cost_usd": 0.00144216,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 39,
+          "pi_total_tokens": 17192
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b1afb0bc",
+        "pi_parent_id": "3ecb8eb2",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "_J0ba6G2NoSsvdIPpuuB2Q4",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 17,
+      "timestamp": "2026-12-11T06:53:53.913Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Analyzing Trampoline Construction Logic**\n\nMy test suite just executed instantly, so now I am shifting my focus to class method mutations. I am currently inspecting the `build_trampoline` implementation within the main module to understand how these dynamic method wrappers are constructed and structured during the mutation process.\n\n**Formatting Generator Trampoline Code**\n\nI am now examining how generator functions shape the trampoline structure. By conditionally setting the yield statement and trampoline name, I see how standard calls and generator delegations are dynamically routed through the mutation wrapper.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_17853755657423068068",
+          "function_name": "read",
+          "arguments": {
+            "limit": 100,
+            "offset": 1,
+            "path": "/testbed/setup.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_17853755657423068068",
+            "content": "\ufeff#!/usr/bin/env python3\nimport os\nimport re\nimport io\nimport inspect\n\nfrom setuptools import setup, find_packages, Command\n\n\ndef read_file(name):\n    with io.open(os.path.join(os.path.dirname(__file__), name), encoding='utf8') as f:\n        return f.read()\n\n\ndef read_reqs(name):\n    return [line for line in read_file(name).split('\\n') if line and not line.strip().startswith('#')]\n\n\ndef read_version():\n    m = re.search(r'''__version__\\s*=\\s*['\"]([^'\"]*)['\"]''', read_file('mutmut/__init__.py'))\n    if m:\n        return m.group(1)\n    raise ValueError(\"couldn't find version\")\n\n\nclass Tag(Command):\n    user_options = []\n\n    def initialize_options(self):\n        pass\n\n    def finalize_options(self):\n        pass\n\n    def run(self):\n        from subprocess import call\n        version = read_version()\n        errno = call(['git', 'tag', '--annotate', version, '--message', 'Version {}'.format(version)])\n        if errno == 0:\n            print(\"Added tag for version {}\".format(version))\n        raise SystemExit(errno)\n\n\nclass ReleaseCheck(Command):\n    user_options = []\n\n    def initialize_options(self):\n        pass\n\n    def finalize_options(self):\n        pass\n\n    def run(self):\n        from subprocess import check_output\n        tag = check_output(['git', 'describe', '--all', '--exact-match', 'HEAD']).strip().decode().split('/')[-1]\n        version = read_version()\n        if tag != version:\n            print('Missing {} tag on release'.format(version))\n            raise SystemExit(1)\n\n        current_branch = check_output(['git', 'rev-parse', '--abbrev-ref', 'HEAD']).decode().strip()\n        if current_branch != 'main':\n            print('Only release from main')\n            raise SystemExit(1)\n\n        print(\"Ok to distribute files\")\n\nrunning_inside_tests = any('pytest' in x[1] or 'hammett' in x[1] for x in inspect.stack())\n\n# NB: _don't_ add namespace_packages to setup(), it'll break\n#     everything using imp.find_module\nsetup(\n    name='mutmut',\n    version=read_version(),\n    description='mutation testing for Python 3',\n    long_description='' if running_inside_tests else read_file('README.rst'),\n    author='Anders Hovm\u00f6ller',\n    author_email='boxed@killingar.net',\n    url='https://github.com/boxed/mutmut',\n    packages=find_packages('.'),\n    package_dir={'': '.'},\n    package_data={\n        'mutmut': ['*.tcss'],\n    },\n    include_package_data=True,\n    license=\"BSD\",\n    zip_safe=False,\n    keywords='mutmut mutant mutation test testing',\n    install_requires=read_reqs('requirements.txt'),\n    classifiers=[\n        'Development Status :: 4 - Beta',\n        'Intended Audience :: Developers',\n        'License :: OSI Approved :: BSD License',\n        'Natural Language :: English',\n        'Programming Language :: Python :: 3',\n        'Programming Language :: Python :: 3.7',\n    ],\n    test_suite='tests',\n    cmdclass={\n        'tag': Tag,\n\n[13 more lines in file. Use offset=101 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 17349,
+        "completion_tokens": 892,
+        "cached_tokens": 14364,
+        "cost_usd": 0.0035564200000000002,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 862,
+          "pi_total_tokens": 18241
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3d298da3",
+        "pi_parent_id": "4faa0702",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "_50ba5zwKKnNkdUP4Ouj-Qo",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 18,
+      "timestamp": "2026-12-11T06:53:57.062Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Verifying class variables and scopes**\n\nI am confirming that `ClassVar` has been available since Python 3.5.3 while analyzing how scope differences alter `mutants_dict` placement depending on whether `class_name` evaluates to None at the module level.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_8126882620635546335",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "cd /testbed && git grep -n \"_mutmut_trampoline\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_8126882620635546335",
+            "content": "mutmut/__main__.py:192:def _mutmut_trampoline(orig, mutants, *args, **kwargs):\nmutmut/__main__.py:212:yield_from_trampoline_impl = trampoline_impl.replace('result = ', 'result = yield from ').replace('_mutmut_trampoline', '_mutmut_yield_from_trampoline')\nmutmut/__main__.py:333:        trampoline_name = '_mutmut_trampoline'\ntests/test_mutmut3.py:37:    result = _mutmut_trampoline(x_foo__mutmut_orig, x_foo__mutmut_mutants, *args, **kwargs)\ntests/test_mutmut3.py:71:    result = _mutmut_trampoline(x_foo__mutmut_orig, x_foo__mutmut_mutants, *args, **kwargs)",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 19196,
+        "completion_tokens": 526,
+        "cached_tokens": 16497,
+        "cost_usd": 0.00261961,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 492,
+          "pi_total_tokens": 19722
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "dd49bfa2",
+        "pi_parent_id": "ee55a161",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "A54ba9O6GfTpkdUP1PKesQg",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 19,
+      "timestamp": "2026-12-11T06:53:58.862Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_10878786331972702460",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && git grep -n \"def create_mutants_for_file\"",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_10878786331972702460",
+            "content": "mutmut/__main__.py:249:def create_mutants_for_file(filename, output_path):",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 19999,
+        "completion_tokens": 107,
+        "cached_tokens": 16532,
+        "cost_usd": 0.0018035599999999998,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 69,
+          "pi_total_tokens": 20106
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f4485d8b",
+        "pi_parent_id": "e32ba09f",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Bp4ba4zcEL_9nsEPtpWp8Qw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 20,
+      "timestamp": "2026-12-11T06:54:00.332Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_8591999940605387171",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/mutmut/__main__.py",
+            "offset": 150,
+            "limit": 170
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_8591999940605387171",
+            "content": "mutmut._stats.add(name)\n\n\ndef walk_all_files():\n    for path in mutmut.config.paths_to_mutate:\n        if not isdir(path):\n            if isfile(path):\n                yield '', str(path)\n                continue\n        for root, dirs, files in walk(path):\n            for filename in files:\n                yield root, filename\n\n\ndef walk_source_files():\n    for root, filename in walk_all_files():\n        if filename.endswith('.py'):\n            yield Path(root) / filename\n\n\nclass InvalidMutantException(Exception):\n    pass\n\n\nclass MutmutProgrammaticFailException(Exception):\n    pass\n\n\nclass CollectTestsFailedException(Exception):\n    pass\n\n\nclass BadTestExecutionCommandsException(Exception):\n    pass\n\n\n# noinspection PyUnresolvedReferences\n# language=python\ntrampoline_impl = \"\"\"\nfrom inspect import signature as _mutmut_signature\n\ndef _mutmut_trampoline(orig, mutants, *args, **kwargs):\n    import os\n    mutant_under_test = os.environ['MUTANT_UNDER_TEST']\n    if mutant_under_test == 'fail':\n        from mutmut.__main__ import MutmutProgrammaticFailException\n        raise MutmutProgrammaticFailException('Failed programmatically')      \n    elif mutant_under_test == 'stats':\n        from mutmut.__main__ import record_trampoline_hit\n        record_trampoline_hit(orig.__module__ + '.' + orig.__name__)\n        result = orig(*args, **kwargs)\n        return result  # for the yield case\n    prefix = orig.__module__ + '.' + orig.__name__ + '__mutmut_'\n    if not mutant_under_test.startswith(prefix):\n        result = orig(*args, **kwargs)\n        return result  # for the yield case\n    mutant_name = mutant_under_test.rpartition('.')[-1]\n    result = mutants[mutant_name](*args, **kwargs)\n    return result\n\n\"\"\"\nyield_from_trampoline_impl = trampoline_impl.replace('result = ', 'result = yield from ').replace('_mutmut_trampoline', '_mutmut_yield_from_trampoline')\n\n\ndef create_mutants():\n    for path in walk_source_files():\n        print(path)\n        output_path = Path('mutants') / path\n        makedirs(output_path.parent, exist_ok=True)\n\n        if mutmut.config.should_ignore_for_mutation(path):\n            shutil.copy(path, output_path)\n        else:\n            create_mutants_for_file(path, output_path)\n\n\ndef copy_also_copy_files():\n    assert isinstance(mutmut.config.also_copy, list)\n    for path in mutmut.config.also_copy:\n        print('     also copying', path)\n        path = Path(path)\n        destination = Path('mutants') / path\n        if not path.exists():\n            continue\n        if path.is_file():\n            shutil.copy(path, destination)\n        else:\n            shutil.copytree(path, destination, dirs_exist_ok=True)\n\n\ndef pragma_no_mutate_lines(source):\n    return {\n        i + 1\n        for i, line in enumerate(source.split('\\n'))\n        if '# pragma:' in line and 'no mutate' in line.partition('# pragma:')[-1]\n    }\n\n\ndef create_mutants_for_file(filename, output_path):\n    input_stat = os.stat(filename)\n\n    if output_path.exists() and output_path.stat().st_mtime == input_stat.st_mtime:\n        # print('    skipped', output_path, 'already up to date')\n        return\n\n    with open(filename) as f:\n        source = f.read()\n\n    with open(output_path, 'w') as out:\n        mutant_names, hash_by_function_name = write_all_mutants_to_file(out=out, source=source, filename=filename)\n\n    # validate no syntax errors of mutants\n    with open(output_path) as f:\n        try:\n            ast.parse(f.read())\n        except (IndentationError, SyntaxError) as e:\n            print(output_path, 'has invalid syntax: ', e)\n            exit(1)\n\n    source_file_mutation_data = SourceFileMutationData(path=filename)\n    module_name = strip_prefix(str(filename)[:-len(filename.suffix)].replace(os.sep, '.'), prefix='src.')\n\n    source_file_mutation_data.exit_code_by_key = {\n         '.'.join([module_name, x]).replace('.__init__.', '.'): None\n        for x in mutant_names\n    }\n    source_file_mutation_data.hash_by_function_name = hash_by_function_name\n    assert None not in hash_by_function_name\n    source_file_mutation_data.save()\n\n    os.utime(output_path, (input_stat.st_atime, input_stat.st_mtime))\n\n\ndef ensure_ends_with_newline(source):\n    if not source.endswith('\\n'):\n        return source + '\\n'\n    else:\n        return source\n\n\ndef write_all_mutants_to_file(*, out, source, filename):\n    no_mutate_lines = pragma_no_mutate_lines(source)\n\n    hash_by_function_name = {}\n    mutant_names = []\n\n    try:\n        ast = parse(ensure_ends_with_newline(source), error_recovery=False)\n    except ParserSyntaxError:\n        print(f'Warning: unsupported syntax in {filename}, skipping')\n        out.write(source)\n        return [], {}\n\n    for type_, x, name_and_hash, mutant_name in yield_mutants_for_module(ast, no_mutate_lines):\n        out.write(x)\n        if mutant_name:\n            mutant_names.append(mutant_name)\n        if name_and_hash:\n            assert type_ == 'orig'\n            name, hash = name_and_hash\n            hash_by_function_name[name] = hash\n\n    return mutant_names, hash_by_function_name\n\n\ndef build_trampoline(*, orig_name, mutants, class_name, is_generator):\n    assert orig_name not in NEVER_MUTATE_FUNCTION_NAMES\n\n    mangled_name = mangle_function_name(name=orig_name, class_name=class_name)\n\n[1377 more lines in file. Use offset=320 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 20145,
+        "completion_tokens": 61,
+        "cached_tokens": 16523,
+        "cost_usd": 0.00173479,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 26,
+          "pi_total_tokens": 20206
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "657f6846",
+        "pi_parent_id": "b40ba75f",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "B54ba-ChOsbrkdUPtbiZ0QQ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 21,
+      "timestamp": "2026-12-11T06:54:04.180Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Analyzing trampoline function construction**\n\nI am re-examining the `build_trampoline` implementation, verifying the exclusion of functions listed in `NEVER_MUTATE_FUNCTION_NAMES` and tracing how the original name, mutants, class context, and generator status are utilized to generate the correct mangled function name.\n\n**Evaluating ClassVar annotation strategies**\n\nI am considering whether to prepend `from typing import ClassVar` directly within the class body for `mutants_dict`, or if referencing `typing.ClassVar` outright provides a cleaner, safer approach without polluting local class-level imports.\n\n**Resolving Pydantic field annotations**\n\nI realize I need to ensure `typing` is imported so I can properly annotate the mutants dictionary as a `ClassVar` within Pydantic models, thereby preventing runtime errors from treating it as an unannotated model field.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_2751793958609993101",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "cd /testbed && git grep -n \"write_all_mutants_to_file\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_2751793958609993101",
+            "content": "mutmut/__main__.py:260:        mutant_names, hash_by_function_name = write_all_mutants_to_file(out=out, source=source, filename=filename)\nmutmut/__main__.py:291:def write_all_mutants_to_file(*, out, source, filename):\ntests/test_mutation.py:14:    write_all_mutants_to_file,\ntests/test_mutation.py:325:    mutant_names, hash_by_function_name = write_all_mutants_to_file(out=out, source=source, filename='filename')",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 21784,
+        "completion_tokens": 1149,
+        "cached_tokens": 18568,
+        "cost_usd": 0.00439434,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 1110,
+          "pi_total_tokens": 22933
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "516eb1ea",
+        "pi_parent_id": "f3bf3ec0",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "CZ4ba9eXGu-skdUPtc2K4Ak",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 22,
+      "timestamp": "2026-12-11T06:54:05.570Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_10164366461416164560",
+          "function_name": "read",
+          "arguments": {
+            "offset": 290,
+            "path": "/testbed/mutmut/__main__.py",
+            "limit": 70
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_10164366461416164560",
+            "content": "def write_all_mutants_to_file(*, out, source, filename):\n    no_mutate_lines = pragma_no_mutate_lines(source)\n\n    hash_by_function_name = {}\n    mutant_names = []\n\n    try:\n        ast = parse(ensure_ends_with_newline(source), error_recovery=False)\n    except ParserSyntaxError:\n        print(f'Warning: unsupported syntax in {filename}, skipping')\n        out.write(source)\n        return [], {}\n\n    for type_, x, name_and_hash, mutant_name in yield_mutants_for_module(ast, no_mutate_lines):\n        out.write(x)\n        if mutant_name:\n            mutant_names.append(mutant_name)\n        if name_and_hash:\n            assert type_ == 'orig'\n            name, hash = name_and_hash\n            hash_by_function_name[name] = hash\n\n    return mutant_names, hash_by_function_name\n\n\ndef build_trampoline(*, orig_name, mutants, class_name, is_generator):\n    assert orig_name not in NEVER_MUTATE_FUNCTION_NAMES\n\n    mangled_name = mangle_function_name(name=orig_name, class_name=class_name)\n\n    mutants_dict = f'{mangled_name}__mutmut_mutants = {{\\n' + ', \\n    '.join(f'{repr(m)}: {m}' for m in mutants) + '\\n}'\n    access_prefix = ''\n    access_suffix = ''\n    if class_name is not None:\n        access_prefix = f'object.__getattribute__(self, \"'\n        access_suffix = '\")'\n\n    if is_generator:\n        yield_statement = 'yield from '  # note the space at the end!\n        trampoline_name = '_mutmut_yield_from_trampoline'\n    else:\n        yield_statement = ''\n        trampoline_name = '_mutmut_trampoline'\n\n    return f\"\"\"\n{mutants_dict}\n\ndef {orig_name}({'self, ' if class_name is not None else ''}*args, **kwargs):\n    result = {yield_statement}{trampoline_name}({access_prefix}{mangled_name}__mutmut_orig{access_suffix}, {access_prefix}{mangled_name}__mutmut_mutants{access_suffix}, *args, **kwargs)\n    return result \n\n{orig_name}.__signature__ = _mutmut_signature({mangled_name}__mutmut_orig)\n{mangled_name}__mutmut_orig.__name__ = '{mangled_name}'\n\"\"\"\n\n\n@contextmanager\ndef rename_function_node(node, *, suffix, class_name):\n    orig_name = node.name.value\n\n    mangled_name = mangle_function_name(name=orig_name, class_name=class_name)\n\n    node.name.value = mangled_name + f'__mutmut_{suffix}'\n    yield\n    node.name.value = orig_name\n\n\nsentinel = object()\n\n\n[1337 more lines in file. Use offset=360 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 23280,
+        "completion_tokens": 96,
+        "cached_tokens": 20776,
+        "cost_usd": 0.00161448,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 62,
+          "pi_total_tokens": 23376
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b16a1b78",
+        "pi_parent_id": "d08dfab2",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "DZ4ba7GWFrD6vdIP04b9sAU",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 23,
+      "timestamp": "2026-12-11T06:54:07.061Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_15861067740064877676",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "cd /testbed && git grep -n \"trampoline_impl\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_15861067740064877676",
+            "content": "mutmut/__main__.py:189:trampoline_impl = \"\"\"\nmutmut/__main__.py:212:yield_from_trampoline_impl = trampoline_impl.replace('result = ', 'result = yield from ').replace('_mutmut_trampoline', '_mutmut_yield_from_trampoline')\nmutmut/__main__.py:573:    yield 'trampoline_impl', trampoline_impl, None, None\nmutmut/__main__.py:574:    yield 'trampoline_impl', yield_from_trampoline_impl, None, None\ntests/test_mutmut3.py:4:    trampoline_impl,\ntests/test_mutmut3.py:5:    yield_from_trampoline_impl,\ntests/test_mutmut3.py:18:    expected = trampoline_impl + yield_from_trampoline_impl + \"\"\"\ntests/test_mutmut3.py:58:    expected = trampoline_impl + yield_from_trampoline_impl + \"\"\"",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 24137,
+        "completion_tokens": 129,
+        "cached_tokens": 20756,
+        "cost_usd": 0.00195948,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 96,
+          "pi_total_tokens": 24266
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "4632849e",
+        "pi_parent_id": "cdd0d179",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Dp4ba-DeKc-qkdUPh5z6qAo",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 24,
+      "timestamp": "2026-12-11T06:54:08.398Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_18391489671853506878",
+          "function_name": "read",
+          "arguments": {
+            "offset": 550,
+            "path": "/testbed/mutmut/__main__.py",
+            "limit": 60
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_18391489671853506878",
+            "content": "def is_from_future_import_node(c):\n    if c.type == 'simple_stmt':\n        if c.children:\n            c2 = c.children[0]\n            if c2.type == 'import_from' and c2.children[1].type == 'name' and c2.children[1].value == '__future__':\n                return True\n    return False\n\n\ndef yield_future_imports(node):\n    for c in node.children:\n        if is_from_future_import_node(c):\n            yield 'filler', c.get_code(), None, None\n\n\ndef yield_mutants_for_module(node, no_mutate_lines):\n    assert node.type == 'file_input'\n\n    # First yield `from __future__`, then the rest\n    yield from yield_future_imports(node)\n\n    yield 'trampoline_impl', trampoline_impl, None, None\n    yield 'trampoline_impl', yield_from_trampoline_impl, None, None\n    yield 'filler', '\\n', None, None\n    for child_node in node.children:\n        if child_node.type == 'funcdef':\n            yield from yield_mutants_for_function(child_node, no_mutate_lines=no_mutate_lines)\n        elif child_node.type == 'classdef':\n            yield from yield_mutants_for_class(child_node, no_mutate_lines=no_mutate_lines)\n        elif is_from_future_import_node(child_node):\n            # Don't yield `from __future__` after trampoline\n            pass\n        else:\n            yield 'filler', child_node.get_code(), None, None\n\n\nclass SourceFileMutationData:\n    def __init__(self, *, path):\n        self.estimated_time_of_tests_by_mutant = {}\n        self.path = path\n        self.meta_path = Path('mutants') / (str(path) + '.meta')\n        self.meta = None\n        self.key_by_pid = {}\n        self.exit_code_by_key = {}\n        self.hash_by_function_name = {}\n        self.start_time_by_pid = {}\n        self.estimated_time_of_tests_by_pid = {}\n\n    def load(self):\n        try:\n            with open(self.meta_path) as f:\n                self.meta = json.load(f)\n        except FileNotFoundError:\n            return\n\n        self.exit_code_by_key = self.meta.pop('exit_code_by_key')\n        self.hash_by_function_name = self.meta.pop('hash_by_function_name')\n        assert not self.meta, self.meta  # We should read all the data!\n\n[1087 more lines in file. Use offset=610 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 24513,
+        "completion_tokens": 106,
+        "cached_tokens": 20744,
+        "cost_usd": 0.0020180199999999997,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 72,
+          "pi_total_tokens": 24619
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "99931430",
+        "pi_parent_id": "ccb90c2c",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "EJ4ba_CjC5nYxs0Pn5fB-Qo",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 25,
+      "timestamp": "2026-12-11T06:54:11.994Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Analyzing trampoline construction logic**\n\nI am now focusing on the `build_trampoline` function, specifically investigating how the presence of a `class_name` alters the behavior. I am reviewing the assertion regarding `orig_name` to ensure proper handling of mutants and generator states in this specific context.\n\n**Evaluating ClassVar typing requirements**\n\nI am now assessing whether to use `typing.ClassVar` for class-level mutant dictionaries to ensure compatibility with type checkers like Pydantic, while also considering how to properly manage the necessary `typing` imports within the generated trampoline implementation.\n\n**Refining mutant dictionary annotations**\n\nI am conditionally applying `typing.ClassVar` to class-level mutant dictionaries based on whether a `class_name` is present, avoiding it for module-level variables. I am now verifying this implementation against Pydantic compatibility and existing test suites to ensure seamless integration.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_16639914257427688189",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "cd /testbed && git grep \"__mutmut_mutants\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_16639914257427688189",
+            "content": "mutmut/__main__.py:    mutants_dict = f'{mangled_name}__mutmut_mutants = {{\\n' + ', \\n    '.join(f'{repr(m)}: {m}' for m in mutants) + '\\n}'\nmutmut/__main__.py:    result = {yield_statement}{trampoline_name}({access_prefix}{mangled_name}__mutmut_orig{access_suffix}, {access_prefix}{mangled_name}__mutmut_mutants{access_suffix}, *args, **kwargs)\ntests/test_mutmut3.py:x_foo__mutmut_mutants = {\ntests/test_mutmut3.py:    result = _mutmut_trampoline(x_foo__mutmut_orig, x_foo__mutmut_mutants, *args, **kwargs)\ntests/test_mutmut3.py:x_foo__mutmut_mutants = {\ntests/test_mutmut3.py:    result = _mutmut_trampoline(x_foo__mutmut_orig, x_foo__mutmut_mutants, *args, **kwargs)",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 25305,
+        "completion_tokens": 1017,
+        "cached_tokens": 22800,
+        "cost_usd": 0.003978,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 985,
+          "pi_total_tokens": 26322
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "2e81a06e",
+        "pi_parent_id": "205bfeab",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "EZ4ba4ffHq-yvdIP76S94Ag",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 26,
+      "timestamp": "2026-12-11T06:54:13.369Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "969133cc",
+        "pi_parent_id": "3ab11ed4",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 27,
+      "timestamp": "2026-12-11T06:55:01.677Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_5520286639226007548",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/tests/test_mutmut3.py",
+            "limit": 150,
+            "offset": 1
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_5520286639226007548",
+            "content": "from parso import parse\n\nfrom mutmut.__main__ import (\n    trampoline_impl,\n    yield_from_trampoline_impl,\n    yield_mutants_for_module,\n)\n\n\ndef test_yield_mutants_for_module():\n    source = \"\"\"\na + 1\n\ndef foo(a, b, c):\n    return a + b * c\n\"\"\"\n\n    expected = trampoline_impl + yield_from_trampoline_impl + \"\"\"\n\na + 1\n\ndef x_foo__mutmut_orig(a, b, c):\n    return a + b * c\n\ndef x_foo__mutmut_1(a, b, c):\n    return a - b * c\n\ndef x_foo__mutmut_2(a, b, c):\n    return a + b / c\n\nx_foo__mutmut_mutants = {\n'x_foo__mutmut_1': x_foo__mutmut_1, \n    'x_foo__mutmut_2': x_foo__mutmut_2\n}\n\ndef foo(*args, **kwargs):\n    result = _mutmut_trampoline(x_foo__mutmut_orig, x_foo__mutmut_mutants, *args, **kwargs)\n    return result \n\nfoo.__signature__ = _mutmut_signature(x_foo__mutmut_orig)\nx_foo__mutmut_orig.__name__ = 'x_foo'\n\n\n\"\"\"\n\n    node = parse(source)\n    result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])\n\n    assert result == expected\n\n\ndef test_avoid_annotations():\n    source = \"\"\"\ndef foo(a: List[int]) -> int:\n    return 1\n\"\"\"\n\n    expected = trampoline_impl + yield_from_trampoline_impl + \"\"\"\n\ndef x_foo__mutmut_orig(a: List[int]) -> int:\n    return 1\n\ndef x_foo__mutmut_1(a: List[int]) -> int:\n    return 2\n\nx_foo__mutmut_mutants = {\n'x_foo__mutmut_1': x_foo__mutmut_1\n}\n\ndef foo(*args, **kwargs):\n    result = _mutmut_trampoline(x_foo__mutmut_orig, x_foo__mutmut_mutants, *args, **kwargs)\n    return result \n\nfoo.__signature__ = _mutmut_signature(x_foo__mutmut_orig)\nx_foo__mutmut_orig.__name__ = 'x_foo'\n\n\n\"\"\"\n\n    node = parse(source)\n    result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])\n\n    assert result == expected",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 26781,
+        "completion_tokens": 73,
+        "cached_tokens": 22937,
+        "cost_usd": 0.0020238099999999996,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 37,
+          "pi_total_tokens": 26854
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "9d23bc51",
+        "pi_parent_id": "ae2c5089",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "RZ4ba4ucJKiskdUP_LqpgA4",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 28,
+      "timestamp": "2026-12-11T06:55:02.476Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_12887322710478640031",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && git grep -i \"class\" tests/",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_12887322710478640031",
+            "content": "tests/test_mutation.py:    CLASS_NAME_SEPARATOR,\ntests/test_mutation.py:    orig_function_and_class_names_from_key,\ntests/test_mutation.py:def test_basic_class():\ntests/test_mutation.py:class Foo:\ntests/test_mutation.py:    assert mutants[0] == f'    def x{CLASS_NAME_SEPARATOR}Foo{CLASS_NAME_SEPARATOR}member__mutmut_1(self):        \\n        return 2'\ntests/test_mutation.py:    tpl = '<span class=\"glyphicon glyphicon-{}\"></span>'\ntests/test_mutation.py:    class ConfigurationOptions(Protocol):\ntests/test_mutation.py:    assert orig_function_and_class_names_from_key(f'_{CLASS_NAME_SEPARATOR}Foo{CLASS_NAME_SEPARATOR}bar__mutmut_1') == ('bar', 'Foo')\ntests/test_mutation.py:    assert orig_function_and_class_names_from_key('x_bar__mutmut_1') == ('bar', None)\ntests/test_mutation.py:    assert mangle_function_name(name='bar', class_name=None) == 'x_bar'\ntests/test_mutation.py:    assert mangle_function_name(name='bar', class_name='Foo') == f'x{CLASS_NAME_SEPARATOR}Foo{CLASS_NAME_SEPARATOR}bar'\ntests/test_mutation.py:class Foo:",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 27517,
+        "completion_tokens": 63,
+        "cached_tokens": 25001,
+        "cost_usd": 0.0016623299999999998,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 31,
+          "pi_total_tokens": 27580
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "70422b04",
+        "pi_parent_id": "e16b2f7e",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Rp4ba_DeGYnikdUP25626Qw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 29,
+      "timestamp": "2026-12-11T06:55:03.455Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_15844536772111562424",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "cd /testbed && git grep -n \"test_basic_class\" tests/"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_15844536772111562424",
+            "content": "tests/test_mutation.py:158:def test_basic_class():",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 27939,
+        "completion_tokens": 78,
+        "cached_tokens": 24985,
+        "cost_usd": 0.00183075,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 42,
+          "pi_total_tokens": 28017
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "068b8957",
+        "pi_parent_id": "f8be1ed5",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "R54ba9u_DviqkdUP_sK8QQ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 30,
+      "timestamp": "2026-12-11T06:55:04.490Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_17807395234414461620",
+          "function_name": "read",
+          "arguments": {
+            "limit": 50,
+            "offset": 150,
+            "path": "/testbed/tests/test_mutation.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_17807395234414461620",
+            "content": "if type_ == 'mutant'\n    ]\n    for m in mutants:\n        print(m)  # pragma: no cover\n\n    assert not mutants\n\n\ndef test_basic_class():\n    source = \"\"\"\nclass Foo:\n    def member(self):        \n        return 1\n    \"\"\".strip()\n\n    mutants = [\n        mutant\n        for type_, mutant, _, _ in yield_mutants_for_module(parse(source), {})\n        if type_ == 'mutant'\n    ]\n    for m in mutants:\n        print(m)\n\n    assert len(mutants) == 1\n    assert mutants[0] == f'    def x{CLASS_NAME_SEPARATOR}Foo{CLASS_NAME_SEPARATOR}member__mutmut_1(self):        \\n        return 2'\n\n\ndef mutants_for_source(source):\n    no_mutate_lines = pragma_no_mutate_lines(source)\n    r = []\n    for type_, x, name_and_hash, mutant_name in yield_mutants_for_module(parse(source, error_recovery=False), no_mutate_lines):\n        if type_ == 'mutant':\n            r.append(x)\n    return r\n\n\ndef full_mutated_source(source):\n    no_mutate_lines = pragma_no_mutate_lines(source)\n    r = []\n    for type_, x, name_and_hash, mutant_name in yield_mutants_for_module(parse(source, error_recovery=False), no_mutate_lines):\n        r.append(x)\n    return '\\n'.join(r).strip()\n\n\ndef test_function_with_annotation():\n    source = \"def capitalize(s : str):\\n    return s[0].upper() + s[1:] if s else s\\n\".strip()\n    mutants = mutants_for_source(source)\n    assert mutants == [\n        'def x_capitalize__mutmut_1(s : str):\\n    return s[1].upper() + s[1:] if s else s',\n        'def x_capitalize__mutmut_2(s : str):\\n    return s[None].upper() + s[1:] if s else s',\n\n[211 more lines in file. Use offset=200 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 28048,
+        "completion_tokens": 62,
+        "cached_tokens": 24974,
+        "cost_usd": 0.00182642,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 27,
+          "pi_total_tokens": 28110
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "0e8f9b17",
+        "pi_parent_id": "5a9ef538",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "SJ4ba--dEaT7xs0PpOOXuAU",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 31,
+      "timestamp": "2026-12-11T06:55:05.462Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "551f3a47",
+        "pi_parent_id": "de790500",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 32,
+      "timestamp": "2026-12-11T06:55:08.527Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_15974839545883555839",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "cd /testbed && git grep -n \"build_trampoline\" mutmut/"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_15974839545883555839",
+            "content": "mutmut/__main__.py:316:def build_trampoline(*, orig_name, mutants, class_name, is_generator):\nmutmut/__main__.py:525:    trampoline = build_trampoline(orig_name=node.name.value, mutants=context.mutants, class_name=class_name, is_generator=is_generator(node))",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 28659,
+        "completion_tokens": 102,
+        "cached_tokens": 24957,
+        "cost_usd": 0.00211431,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 66,
+          "pi_total_tokens": 28761
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "ad04a260",
+        "pi_parent_id": "785c497b",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "TJ4ba_muEanMkdUP3cXUgQc",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 33,
+      "timestamp": "2026-12-11T06:55:09.337Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_11662720430024358760",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/mutmut/__main__.py",
+            "limit": 70,
+            "offset": 480
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_11662720430024358760",
+            "content": "if n.type == 'keyword' and n.value == 'yield':\n            return True\n\n        for c in getattr(n, 'children', []):\n            if _is_generator(c):\n                return True\n        return False\n    return _is_generator(node)\n\n\ndef yield_mutants_for_function(node, *, class_name=None, no_mutate_lines):\n    assert node.type == 'funcdef'\n\n    if node.name.value in NEVER_MUTATE_FUNCTION_NAMES:\n        yield 'filler', node.get_code(), None, None\n        return\n\n    hash_of_orig = md5(node.get_code().encode()).hexdigest()\n\n    orig_name = node.name.value\n    # noinspection PyArgumentList\n    with rename_function_node(node, suffix='orig', class_name=class_name):\n        yield 'orig', node.get_code(), (orig_name, hash_of_orig), None\n\n    context = FuncContext(no_mutate_lines=no_mutate_lines)\n\n    return_annotation_started = False\n\n    for child_node in node.children:\n        if child_node.type == 'operator' and child_node.value == '->':\n            return_annotation_started = True\n\n        if return_annotation_started and child_node.type == 'operator' and child_node.value == ':':\n            return_annotation_started = False\n\n        if return_annotation_started:\n            continue\n\n        context.stack.append(child_node)\n        try:\n            yield from yield_mutants_for_node(func_node=node, class_name=class_name, node=child_node, context=context)\n        finally:\n            context.stack.pop()\n\n    trampoline = build_trampoline(orig_name=node.name.value, mutants=context.mutants, class_name=class_name, is_generator=is_generator(node))\n    if class_name is not None:\n        trampoline = indent(trampoline, '    ')\n    yield 'trampoline', trampoline, None, None\n    yield 'filler', '\\n\\n', None, None\n\n\ndef yield_mutants_for_class(node, no_mutate_lines):\n    assert node.type == 'classdef'\n    for child_node in node.children:\n        if child_node.type == 'suite':\n            yield from yield_mutants_for_class_body(child_node, no_mutate_lines=no_mutate_lines)\n        else:\n            yield 'filler', child_node.get_code(), None, None\n\n\ndef yield_mutants_for_class_body(node, no_mutate_lines):\n    assert node.type == 'suite'\n    class_name = node.parent.name.value\n\n    for child_node in node.children:\n        if child_node.type == 'funcdef':\n            yield from yield_mutants_for_function(child_node, class_name=class_name, no_mutate_lines=no_mutate_lines)\n        else:\n            yield 'filler', child_node.get_code(), None, None\n\n[1147 more lines in file. Use offset=550 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 28861,
+        "completion_tokens": 60,
+        "cached_tokens": 24945,
+        "cost_usd": 0.0020731499999999997,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 26,
+          "pi_total_tokens": 28921
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "fee8020f",
+        "pi_parent_id": "d7bc70f1",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "TZ4ba9vFEI77xs0PqpaP0AU",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 34,
+      "timestamp": "2026-12-11T06:55:13.660Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Formatting the trampoline indentation**\n\nI notice that when `class_name` is present, the trampoline generation logic requires a specific four-space indentation to align properly within the surrounding code structure. I am incorporating this adjustment to ensure the AST output maintains correct syntax and readability.\n\n**Annotating mutant dictionaries with ClassVar**\n\nI am now addressing how `mutants_dict` is defined inside class bodies, realizing that typing it explicitly as a `ClassVar[dict]` will prevent frameworks like Pydantic or dataclasses from misinterpreting these internal mutation trackers as regular class fields during runtime inspection.\n\n**Ensuring typing module availability**\n\nI am verifying whether `typing` needs an explicit import for `ClassVar`. To guarantee absolute safety across generated modules, I am adding `import typing` directly to the trampoline implementation so that `typing.ClassVar[dict]` resolves correctly without relying on external preamble imports.\n\n**Refining class attribute scope**\n\nI am analyzing whether to apply the `ClassVar` type annotation universally or restrict it solely to named classes, confirming that standard classes and dataclasses safely ignore these annotations while module-level dictionaries remain unannotated for correct runtime behavior.\n\n**Validating with Pydantic test cases**\n\nI am now designing a dedicated test case involving Pydantic models to verify that our `ClassVar` implementation correctly prevents field registration issues. I am reviewing `tests/test_mutation.py` to integrate this scenario and execute the test suite, ensuring robust mutation collection and execution.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_10498070519721009106",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/mutmut/__main__.py",
+            "limit": 40,
+            "offset": 180
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_10498070519721009106",
+            "content": "pass\n\n\nclass BadTestExecutionCommandsException(Exception):\n    pass\n\n\n# noinspection PyUnresolvedReferences\n# language=python\ntrampoline_impl = \"\"\"\nfrom inspect import signature as _mutmut_signature\n\ndef _mutmut_trampoline(orig, mutants, *args, **kwargs):\n    import os\n    mutant_under_test = os.environ['MUTANT_UNDER_TEST']\n    if mutant_under_test == 'fail':\n        from mutmut.__main__ import MutmutProgrammaticFailException\n        raise MutmutProgrammaticFailException('Failed programmatically')      \n    elif mutant_under_test == 'stats':\n        from mutmut.__main__ import record_trampoline_hit\n        record_trampoline_hit(orig.__module__ + '.' + orig.__name__)\n        result = orig(*args, **kwargs)\n        return result  # for the yield case\n    prefix = orig.__module__ + '.' + orig.__name__ + '__mutmut_'\n    if not mutant_under_test.startswith(prefix):\n        result = orig(*args, **kwargs)\n        return result  # for the yield case\n    mutant_name = mutant_under_test.rpartition('.')[-1]\n    result = mutants[mutant_name](*args, **kwargs)\n    return result\n\n\"\"\"\nyield_from_trampoline_impl = trampoline_impl.replace('result = ', 'result = yield from ').replace('_mutmut_trampoline', '_mutmut_yield_from_trampoline')\n\n\ndef create_mutants():\n    for path in walk_source_files():\n        print(path)\n        output_path = Path('mutants') / path\n        makedirs(output_path.parent, exist_ok=True)\n\n[1477 more lines in file. Use offset=220 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 29686,
+        "completion_tokens": 1694,
+        "cached_tokens": 27004,
+        "cost_usd": 0.00584972,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 1660,
+          "pi_total_tokens": 31380
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "a6a95607",
+        "pi_parent_id": "e9f6f2c1",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Tp4ba-rFBarQvdIP55qNsQo",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 35,
+      "timestamp": "2026-12-11T06:55:14.772Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6035444471513351854",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/mutmut/__main__.py",
+            "limit": 50,
+            "offset": 310
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6035444471513351854",
+            "content": "name, hash = name_and_hash\n            hash_by_function_name[name] = hash\n\n    return mutant_names, hash_by_function_name\n\n\ndef build_trampoline(*, orig_name, mutants, class_name, is_generator):\n    assert orig_name not in NEVER_MUTATE_FUNCTION_NAMES\n\n    mangled_name = mangle_function_name(name=orig_name, class_name=class_name)\n\n    mutants_dict = f'{mangled_name}__mutmut_mutants = {{\\n' + ', \\n    '.join(f'{repr(m)}: {m}' for m in mutants) + '\\n}'\n    access_prefix = ''\n    access_suffix = ''\n    if class_name is not None:\n        access_prefix = f'object.__getattribute__(self, \"'\n        access_suffix = '\")'\n\n    if is_generator:\n        yield_statement = 'yield from '  # note the space at the end!\n        trampoline_name = '_mutmut_yield_from_trampoline'\n    else:\n        yield_statement = ''\n        trampoline_name = '_mutmut_trampoline'\n\n    return f\"\"\"\n{mutants_dict}\n\ndef {orig_name}({'self, ' if class_name is not None else ''}*args, **kwargs):\n    result = {yield_statement}{trampoline_name}({access_prefix}{mangled_name}__mutmut_orig{access_suffix}, {access_prefix}{mangled_name}__mutmut_mutants{access_suffix}, *args, **kwargs)\n    return result \n\n{orig_name}.__signature__ = _mutmut_signature({mangled_name}__mutmut_orig)\n{mangled_name}__mutmut_orig.__name__ = '{mangled_name}'\n\"\"\"\n\n\n@contextmanager\ndef rename_function_node(node, *, suffix, class_name):\n    orig_name = node.name.value\n\n    mangled_name = mangle_function_name(name=orig_name, class_name=class_name)\n\n    node.name.value = mangled_name + f'__mutmut_{suffix}'\n    yield\n    node.name.value = orig_name\n\n\nsentinel = object()\n\n\n[1337 more lines in file. Use offset=360 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 32116,
+        "completion_tokens": 61,
+        "cached_tokens": 29329,
+        "cost_usd": 0.0018684700000000001,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 27,
+          "pi_total_tokens": 32177
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "a48291ed",
+        "pi_parent_id": "311b78d6",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Up4ba9D1GOPtxs0PrYS8mQU",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 36,
+      "timestamp": "2026-12-11T06:56:03.425Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Examining existing unit tests**\n\nI am inspecting `tests/test_mutmut3.py` to see if current test cases explicitly verify the exact output string generated by `yield_mutants_for_module`, ensuring I account for any rigid assertions during my evaluation.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_10850694961885264467",
+          "function_name": "edit",
+          "arguments": {
+            "path": "/testbed/mutmut/__main__.py",
+            "edits": [
+              {
+                "newText": "trampoline_impl = \"\"\"\nimport typing\nfrom inspect import signature as _mutmut_signature",
+                "oldText": "trampoline_impl = \"\"\"\nfrom inspect import signature as _mutmut_signature"
+              },
+              {
+                "newText": "    if class_name is not None:\n        mutants_dict = f'{mangled_name}__mutmut_mutants: typing.ClassVar[dict] = {{\\n' + ', \\n    '.join(f'{repr(m)}: {m}' for m in mutants) + '\\n}'\n    else:\n        mutants_dict = f'{mangled_name}__mutmut_mutants = {{\\n' + ', \\n    '.join(f'{repr(m)}: {m}' for m in mutants) + '\\n}'",
+                "oldText": "    mutants_dict = f'{mangled_name}__mutmut_mutants = {{\\n' + ', \\n    '.join(f'{repr(m)}: {m}' for m in mutants) + '\\n}'"
+              }
+            ]
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_10850694961885264467",
+            "content": "Successfully replaced 2 block(s) in /testbed/mutmut/__main__.py.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 32736,
+        "completion_tokens": 614,
+        "cached_tokens": 29307,
+        "cost_usd": 0.00344291,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 353,
+          "pi_total_tokens": 33350
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "a3110ae9",
+        "pi_parent_id": "e378a272",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "gp4ba_67DJ-YvdIP2pqOqQw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 37,
+      "timestamp": "2026-12-11T06:56:04.709Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_13187255867128298758",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 60,
+            "command": "cd /testbed && /opt/conda/envs/testbed/bin/pytest"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_13187255867128298758",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.9.21, pytest-8.3.5, pluggy-1.5.0\nrootdir: /testbed\nconfigfile: setup.cfg\ntestpaths: tests\ncollected 102 items\n\ntests/test_mutation.py ................................................. [ 48%]\n...................................................                      [ 98%]\ntests/test_mutmut3.py ..                                                 [100%]\n\n----------------- generated xml file: /testbed/testreport.xml ------------------\n============================= 102 passed in 0.29s ==============================",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 33439,
+        "completion_tokens": 52,
+        "cached_tokens": 29337,
+        "cost_usd": 0.00224071,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 16,
+          "pi_total_tokens": 33491
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "c0b8e746",
+        "pi_parent_id": "4237a52f",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "hJ4ba8-5JeW_vdIPp-TUqAw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 38,
+      "timestamp": "2026-12-11T06:56:06.909Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_8060057276820373522",
+          "function_name": "read",
+          "arguments": {
+            "limit": 50,
+            "path": "/testbed/tests/test_mutmut3.py",
+            "offset": 50
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_8060057276820373522",
+            "content": "def test_avoid_annotations():\n    source = \"\"\"\ndef foo(a: List[int]) -> int:\n    return 1\n\"\"\"\n\n    expected = trampoline_impl + yield_from_trampoline_impl + \"\"\"\n\ndef x_foo__mutmut_orig(a: List[int]) -> int:\n    return 1\n\ndef x_foo__mutmut_1(a: List[int]) -> int:\n    return 2\n\nx_foo__mutmut_mutants = {\n'x_foo__mutmut_1': x_foo__mutmut_1\n}\n\ndef foo(*args, **kwargs):\n    result = _mutmut_trampoline(x_foo__mutmut_orig, x_foo__mutmut_mutants, *args, **kwargs)\n    return result \n\nfoo.__signature__ = _mutmut_signature(x_foo__mutmut_orig)\nx_foo__mutmut_orig.__name__ = 'x_foo'\n\n\n\"\"\"\n\n    node = parse(source)\n    result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])\n\n    assert result == expected",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 33648,
+        "completion_tokens": 181,
+        "cached_tokens": 31418,
+        "cost_usd": 0.00206404,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 145,
+          "pi_total_tokens": 33829
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "2d1f351a",
+        "pi_parent_id": "8351c6a2",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "hp4ba-2rG8btkdUPjJKa2QQ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 39,
+      "timestamp": "2026-12-11T06:56:08.387Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_4160893543835145540",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "/opt/conda/envs/testbed/bin/python -c \"import pydantic\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_4160893543835145540",
+            "content": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'pydantic'\n\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 34113,
+        "completion_tokens": 143,
+        "cached_tokens": 31399,
+        "cost_usd": 0.00211367,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 104,
+          "pi_total_tokens": 34256
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "92e46c2a",
+        "pi_parent_id": "8e75b5ec",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "iJ4ba7XhA_LY7M8PpbXdwAg",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 40,
+      "timestamp": "2026-12-11T06:56:10.954Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Verify AST generation output**\n\nI am bypassing the missing Pydantic dependency in the test environment by focusing on validating the AST generation and mutation. Specifically, I am confirming that class methods correctly produce `typing.ClassVar[dict]` without requiring a full runtime installation.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_4312547082286226345",
+          "function_name": "edit",
+          "arguments": {
+            "path": "/testbed/tests/test_mutmut3.py",
+            "edits": [
+              {
+                "newText": "def test_class_method_classvar():\n    source = \"\"\"\nclass Model:\n    max_retries: int = 2\n\n    def get_max_tries(self) -> int:\n        return self.max_retries + 1\n\"\"\"\n    node = parse(source)\n    result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])\n    assert 'get_max_tries__mutmut_mutants: typing.ClassVar[dict] = {' in result\n",
+                "oldText": "    node = parse(source)\n    result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])\n\n    assert result == expected"
+              }
+            ]
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_4312547082286226345",
+            "content": "Found 2 occurrences of the text in /testbed/tests/test_mutmut3.py. The text must be unique. Please provide more context to make it unique.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 34308,
+        "completion_tokens": 440,
+        "cached_tokens": 31385,
+        "cost_usd": 0.00291845,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 225,
+          "pi_total_tokens": 34748
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "7976e61b",
+        "pi_parent_id": "b2b6adc6",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "iZ4ba-vkI_WIxN8P-tSVmQw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 41,
+      "timestamp": "2026-12-11T06:56:12.550Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_2356314590521454562",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/tests/test_mutmut3.py",
+            "offset": 40,
+            "limit": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_2356314590521454562",
+            "content": "foo.__signature__ = _mutmut_signature(x_foo__mutmut_orig)\nx_foo__mutmut_orig.__name__ = 'x_foo'\n\n\n\"\"\"\n\n    node = parse(source)\n    result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])\n\n    assert result == expected\n\n\ndef test_avoid_annotations():\n    source = \"\"\"\ndef foo(a: List[int]) -> int:\n    return 1\n\"\"\"\n\n    expected = trampoline_impl + yield_from_trampoline_impl + \"\"\"\n\ndef x_foo__mutmut_orig(a: List[int]) -> int:\n    return 1\n\ndef x_foo__mutmut_1(a: List[int]) -> int:\n    return 2\n\nx_foo__mutmut_mutants = {\n'x_foo__mutmut_1': x_foo__mutmut_1\n}\n\n\n[15 more lines in file. Use offset=70 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 34852,
+        "completion_tokens": 116,
+        "cached_tokens": 31417,
+        "cost_usd": 0.00226301,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 80,
+          "pi_total_tokens": 34968
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "c3767b83",
+        "pi_parent_id": "822ecd94",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "jJ4ba5SECIKFkdUPvsK26Ak",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 42,
+      "timestamp": "2026-12-11T06:56:14.070Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6569565331067493742",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/tests/test_mutmut3.py",
+            "limit": 30,
+            "offset": 70
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6569565331067493742",
+            "content": "def foo(*args, **kwargs):\n    result = _mutmut_trampoline(x_foo__mutmut_orig, x_foo__mutmut_mutants, *args, **kwargs)\n    return result \n\nfoo.__signature__ = _mutmut_signature(x_foo__mutmut_orig)\nx_foo__mutmut_orig.__name__ = 'x_foo'\n\n\n\"\"\"\n\n    node = parse(source)\n    result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])\n\n    assert result == expected",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 35217,
+        "completion_tokens": 60,
+        "cached_tokens": 31401,
+        "cost_usd": 0.0022368299999999995,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 24,
+          "pi_total_tokens": 35277
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "7c7d6528",
+        "pi_parent_id": "81349f61",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "jZ4ba7f7LOn4vdIP8vnnwQg",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 43,
+      "timestamp": "2026-12-11T06:57:02.042Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_16769740848595603305",
+          "function_name": "edit",
+          "arguments": {
+            "path": "/testbed/tests/test_mutmut3.py",
+            "edits": [
+              {
+                "newText": "    node = parse(source)\n    result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])\n\n    assert result == expected\n\n\ndef test_class_method_classvar():\n    source = \"\"\"\nclass Model:\n    max_retries: int = 2\n\n    def get_max_tries(self) -> int:\n        return self.max_retries + 1\n\"\"\"\n    node = parse(source)\n    result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])\n    assert 'get_max_tries__mutmut_mutants: typing.ClassVar[dict] = {' in result\n",
+                "oldText": "    node = parse(source)\n    result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])\n\n    assert result == expected"
+              }
+            ]
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_16769740848595603305",
+            "content": "Found 2 occurrences of the text in /testbed/tests/test_mutmut3.py. The text must be unique. Please provide more context to make it unique.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 35426,
+        "completion_tokens": 295,
+        "cached_tokens": 31388,
+        "cost_usd": 0.0028905399999999996,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 33,
+          "pi_total_tokens": 35721
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "280127af",
+        "pi_parent_id": "d13f0c5f",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "vZ4ba6nWI_mykdUP_9uI-Q8",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 44,
+      "timestamp": "2026-12-11T06:57:03.185Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_7389717638670516614",
+          "function_name": "read",
+          "arguments": {
+            "offset": 50,
+            "path": "/testbed/tests/test_mutmut3.py",
+            "limit": 40
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_7389717638670516614",
+            "content": "def test_avoid_annotations():\n    source = \"\"\"\ndef foo(a: List[int]) -> int:\n    return 1\n\"\"\"\n\n    expected = trampoline_impl + yield_from_trampoline_impl + \"\"\"\n\ndef x_foo__mutmut_orig(a: List[int]) -> int:\n    return 1\n\ndef x_foo__mutmut_1(a: List[int]) -> int:\n    return 2\n\nx_foo__mutmut_mutants = {\n'x_foo__mutmut_1': x_foo__mutmut_1\n}\n\ndef foo(*args, **kwargs):\n    result = _mutmut_trampoline(x_foo__mutmut_orig, x_foo__mutmut_mutants, *args, **kwargs)\n    return result \n\nfoo.__signature__ = _mutmut_signature(x_foo__mutmut_orig)\nx_foo__mutmut_orig.__name__ = 'x_foo'\n\n\n\"\"\"\n\n    node = parse(source)\n    result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])\n\n    assert result == expected",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 35769,
+        "completion_tokens": 97,
+        "cached_tokens": 33464,
+        "cost_usd": 0.0019379199999999999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 61,
+          "pi_total_tokens": 35866
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "2aba92a4",
+        "pi_parent_id": "0e4647c2",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "vp4ba_7GMvzd7M8P66W32Ak",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 45,
+      "timestamp": "2026-12-11T06:57:04.503Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_198221823037834901",
+          "function_name": "edit",
+          "arguments": {
+            "edits": [
+              {
+                "oldText": "    node = parse(source)\n    result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])\n\n    assert result == expected",
+                "newText": "    node = parse(source)\n    result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])\n\n    assert result == expected\n\n\ndef test_class_method_classvar():\n    source = \"\"\"\nclass Model:\n    max_retries: int = 2\n\n    def get_max_tries(self) -> int:\n        return self.max_retries + 1\n\"\"\"\n    node = parse(source)\n    result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])\n    assert 'get_max_tries__mutmut_mutants: typing.ClassVar[dict] = {' in result"
+              }
+            ],
+            "path": "/testbed/tests/test_mutmut3.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_198221823037834901",
+            "content": "Found 2 occurrences of the text in /testbed/tests/test_mutmut3.py. The text must be unique. Please provide more context to make it unique.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 36150,
+        "completion_tokens": 280,
+        "cached_tokens": 33447,
+        "cost_usd": 0.0025143099999999996,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 19,
+          "pi_total_tokens": 36430
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "8f26e0b4",
+        "pi_parent_id": "8b8d418c",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "wJ4ba5CkBtHYxs0Pl_KI4A4",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 46,
+      "timestamp": "2026-12-11T06:57:06.923Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_7391394120433246837",
+          "function_name": "edit",
+          "arguments": {
+            "edits": [
+              {
+                "oldText": "def test_avoid_annotations():\n    source = \"\"\"\ndef foo(a: List[int]) -> int:\n    return 1\n\"\"\"\n\n    expected = trampoline_impl + yield_from_trampoline_impl + \"\"\"\n\ndef x_foo__mutmut_orig(a: List[int]) -> int:\n    return 1\n\ndef x_foo__mutmut_1(a: List[int]) -> int:\n    return 2\n\nx_foo__mutmut_mutants = {\n'x_foo__mutmut_1': x_foo__mutmut_1\n}\n\ndef foo(*args, **kwargs):\n    result = _mutmut_trampoline(x_foo__mutmut_orig, x_foo__mutmut_mutants, *args, **kwargs)\n    return result \n\nfoo.__signature__ = _mutmut_signature(x_foo__mutmut_orig)\nx_foo__mutmut_orig.__name__ = 'x_foo'\n\n\n\"\"\"\n\n    node = parse(source)\n    result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])\n\n    assert result == expected",
+                "newText": "def test_avoid_annotations():\n    source = \"\"\"\ndef foo(a: List[int]) -> int:\n    return 1\n\"\"\"\n\n    expected = trampoline_impl + yield_from_trampoline_impl + \"\"\"\n\ndef x_foo__mutmut_orig(a: List[int]) -> int:\n    return 1\n\ndef x_foo__mutmut_1(a: List[int]) -> int:\n    return 2\n\nx_foo__mutmut_mutants = {\n'x_foo__mutmut_1': x_foo__mutmut_1\n}\n\ndef foo(*args, **kwargs):\n    result = _mutmut_trampoline(x_foo__mutmut_orig, x_foo__mutmut_mutants, *args, **kwargs)\n    return result \n\nfoo.__signature__ = _mutmut_signature(x_foo__mutmut_orig)\nx_foo__mutmut_orig.__name__ = 'x_foo'\n\n\n\"\"\"\n\n    node = parse(source)\n    result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])\n\n    assert result == expected\n\n\ndef test_class_method_classvar():\n    source = \"\"\"\nclass Model:\n    max_retries: int = 2\n\n    def get_max_tries(self) -> int:\n        return self.max_retries + 1\n\"\"\"\n    node = parse(source)\n    result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])\n    assert 'get_max_tries__mutmut_mutants: typing.ClassVar[dict] = {' in result"
+              }
+            ],
+            "path": "/testbed/tests/test_mutmut3.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_7391394120433246837",
+            "content": "Successfully replaced 1 block(s) in /testbed/tests/test_mutmut3.py.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 36478,
+        "completion_tokens": 729,
+        "cached_tokens": 33431,
+        "cost_usd": 0.0037395299999999996,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 18,
+          "pi_total_tokens": 37207
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e5ff4020",
+        "pi_parent_id": "419cfee8",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "wZ4ba4iXIrSakdUP9NDH8Qk",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 47,
+      "timestamp": "2026-12-11T06:57:07.694Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_682297294654518422",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && /opt/conda/envs/testbed/bin/pytest",
+            "timeout": 60
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_682297294654518422",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.9.21, pytest-8.3.5, pluggy-1.5.0\nrootdir: /testbed\nconfigfile: setup.cfg\ntestpaths: tests\ncollected 103 items\n\ntests/test_mutation.py ................................................. [ 47%]\n...................................................                      [ 97%]\ntests/test_mutmut3.py ...                                                [100%]\n\n----------------- generated xml file: /testbed/testreport.xml ------------------\n============================= 103 passed in 0.36s ==============================",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 37241,
+        "completion_tokens": 46,
+        "cached_tokens": 33408,
+        "cost_usd": 0.00226714,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 10,
+          "pi_total_tokens": 37287
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "4d4b10e0",
+        "pi_parent_id": "cfdd77b6",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "w54ba9TMKOWS3boPypagwQg",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 48,
+      "timestamp": "2026-12-11T06:57:08.998Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_17728230055539000301",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && git diff",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_17728230055539000301",
+            "content": "diff --git a/mutmut/__main__.py b/mutmut/__main__.py\nindex a3e37eb..00086dd 100644\n--- a/mutmut/__main__.py\n+++ b/mutmut/__main__.py\n@@ -187,6 +187,7 @@ class BadTestExecutionCommandsException(Exception):\n # noinspection PyUnresolvedReferences\n # language=python\n trampoline_impl = \"\"\"\n+import typing\n from inspect import signature as _mutmut_signature\n \n def _mutmut_trampoline(orig, mutants, *args, **kwargs):\n@@ -318,7 +319,10 @@ def build_trampoline(*, orig_name, mutants, class_name, is_generator):\n \n     mangled_name = mangle_function_name(name=orig_name, class_name=class_name)\n \n-    mutants_dict = f'{mangled_name}__mutmut_mutants = {{\\n' + ', \\n    '.join(f'{repr(m)}: {m}' for m in mutants) + '\\n}'\n+    if class_name is not None:\n+        mutants_dict = f'{mangled_name}__mutmut_mutants: typing.ClassVar[dict] = {{\\n' + ', \\n    '.join(f'{repr(m)}: {m}' for m in mutants) + '\\n}'\n+    else:\n+        mutants_dict = f'{mangled_name}__mutmut_mutants = {{\\n' + ', \\n    '.join(f'{repr(m)}: {m}' for m in mutants) + '\\n}'\n     access_prefix = ''\n     access_suffix = ''\n     if class_name is not None:\ndiff --git a/tests/test_mutmut3.py b/tests/test_mutmut3.py\nindex 3c8ee4b..e557fe1 100644\n--- a/tests/test_mutmut3.py\n+++ b/tests/test_mutmut3.py\n@@ -81,3 +81,16 @@ x_foo__mutmut_orig.__name__ = 'x_foo'\n     result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])\n \n     assert result == expected\n+\n+\n+def test_class_method_classvar():\n+    source = \"\"\"\n+class Model:\n+    max_retries: int = 2\n+\n+    def get_max_tries(self) -> int:\n+        return self.max_retries + 1\n+\"\"\"\n+    node = parse(source)\n+    result = ''.join([x[1] for x in yield_mutants_for_module(node, no_mutate_lines=[])])\n+    assert 'get_max_tries__mutmut_mutants: typing.ClassVar[dict] = {' in result",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 37444,
+        "completion_tokens": 54,
+        "cached_tokens": 33395,
+        "cost_usd": 0.00235155,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 29,
+          "pi_total_tokens": 37498
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "16ddacf2",
+        "pi_parent_id": "9c6e0afd",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "xJ4ba863O9KikdUPwqWUiAs",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 49,
+      "timestamp": "2026-12-11T06:57:10.757Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Explaining the clean fix**\n\nI am now structuring my response to clearly detail the root cause of the Pydantic class mutation issue. Having verified the precision of our clean, fully tested diff, I will break down how mutmut handles internal method mutations to provide the user with an insightful and comprehensive explanation.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_5512835035554896539",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && /opt/conda/envs/testbed/bin/pytest",
+            "timeout": 60
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_5512835035554896539",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.9.21, pytest-8.3.5, pluggy-1.5.0\nrootdir: /testbed\nconfigfile: setup.cfg\ntestpaths: tests\ncollected 103 items\n\ntests/test_mutation.py ................................................. [ 47%]\n...................................................                      [ 97%]\ntests/test_mutmut3.py ...                                                [100%]\n\n----------------- generated xml file: /testbed/testreport.xml ------------------\n============================= 103 passed in 0.26s ==============================",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 38212,
+        "completion_tokens": 272,
+        "cached_tokens": 35460,
+        "cost_usd": 0.0025694000000000003,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 236,
+          "pi_total_tokens": 38484
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "8468fc84",
+        "pi_parent_id": "ef74ae10",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "xZ4ba5C9N6mH28oP2uLvoAw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 50,
+      "timestamp": "2026-12-11T06:58:03.994Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "Yes, this issue has been fixed!\n\n### Cause of the Issue\nWhen mutmut mutates methods inside a class (such as a Pydantic `BaseModel`), it injects a dictionary mapping mutant names to mutant functions directly into the class namespace (e.g., `x\u01c1Model\u01c1get_max_tries__mutmut_mutants = { ... }`). Pydantic inspects all unannotated attributes defined inside a model class during model construction and treats them as model fields requiring type annotations, resulting in a `PydanticUserError`.\n\n### Solution\nMutmut has been updated so that when generating trampolines for class methods (`class_name is not None`), the mutants dictionary is annotated as a `typing.ClassVar[dict]`:\n```python\nx\u01c1Model\u01c1get_max_tries__mutmut_mutants: typing.ClassVar[dict] = { ... }\n```\nPydantic (as well as Python dataclasses and other class systems) correctly ignores `ClassVar` attributes, preventing model field errors while keeping the dictionary fully accessible at runtime.",
+      "metrics": {
+        "prompt_tokens": 38705,
+        "completion_tokens": 243,
+        "cached_tokens": 35502,
+        "cost_usd": 0.00263346,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 16,
+          "pi_total_tokens": 38948
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "8e3b5319",
+        "pi_parent_id": "71f38aea",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "-54ba6HHB7ztkdUP28atyAY",
+        "response_model": null,
+        "stop_reason": "stop",
+        "raw_stop_reason": "STOP"
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 1114391,
+    "total_completion_tokens": 11890,
+    "total_cached_tokens": 963080,
+    "total_cost_usd": 0.10401069999999998,
+    "total_steps": 50,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 8636,
+      "pi_total_tokens": 1126281
+    }
+  }
+}

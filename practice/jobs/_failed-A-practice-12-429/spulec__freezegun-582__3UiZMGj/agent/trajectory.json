@@ -1,0 +1,1196 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a263ce-9681-7119-a66e-e836d0f45e9c",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "google/gemini-3.5-flash-lite"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-11T06:33:33.209Z",
+      "source": "user",
+      "message": "freezegun 1.5.4 crashes if parametrized argument is called \"func\"\nLikely introduced by this commit: https://github.com/spulec/freezegun/commit/10c93f2d6c98f82e54470b05144cd0f17d3e1b46\n\nReproducer:\n\n```python\nimport datetime\nimport freezegun\nimport pytest\n\n@pytest.mark.parametrize(\"func\", (\"a\", \"b\"))\n@freezegun.freeze_time(datetime.datetime.now())\ndef test_freezegun_crashes(func):\n    print(func)\n\n@pytest.mark.parametrize(\"arg\", (\"a\", \"b\"))\n@freezegun.freeze_time(datetime.datetime.now())\ndef test_freezegun_does_not_crash(arg):\n    print(arg)\n```\n\nIf a test has an argument called `func`, pytest will crash:\n\n```\nitem = <Function test_freezegun_crashes[a]>\n\n    @pytest.hookimpl(wrapper=True, tryfirst=True)\n    def pytest_runtest_call(item):\n>       result = yield\n\n/path/to/venv/lib/python3.11/site-packages/pytestqt/plugin.py:189: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nargs = (), kwargs = {'func': 'a'}, time_factory = <freezegun.api.FrozenDateTimeFactory object at 0x727db48800d0>\n\n    @functools.wraps(func)\n    def wrapper(*args: \"P.args\", **kwargs: \"P.kwargs\") -> T:\n        with self as time_factory:\n>           return self._call_with_time_factory(time_factory, func, *args, **kwargs)\nE           TypeError: _freeze_time._call_with_time_factory() got multiple values for argument 'func'\n```",
+      "extra": {
+        "pi_event_id": "522d85a1",
+        "pi_parent_id": "6b61bd0e"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-11T06:33:34.561Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_14265573780013443678",
+          "function_name": "bash",
+          "arguments": {
+            "command": "pwd && git status",
+            "timeout": null
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_14265573780013443678",
+            "content": "/\nfatal: not a git repository (or any of the parent directories): .git\n\n\nCommand exited with code 128",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 1857,
+        "completion_tokens": 100,
+        "cached_tokens": 0,
+        "cost_usd": 0.0008070999999999999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 79,
+          "pi_total_tokens": 1957
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "0511d06e",
+        "pi_parent_id": "522d85a1",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Ppkba92aGPqpkdUPoarl4A8",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-11T06:33:35.374Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_8399013825918394545",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": null,
+            "command": "python3 -c \"import freezegun; print(freezegun.__file__)\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_8399013825918394545",
+            "content": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'freezegun'\n\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 1991,
+        "completion_tokens": 80,
+        "cached_tokens": 0,
+        "cost_usd": 0.0007972999999999999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 44,
+          "pi_total_tokens": 2071
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "d39b031a",
+        "pi_parent_id": "7fa43964",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "P5kba6meEOLp7M8P88bJoQM",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-11T06:33:36.001Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_12275908012406489201",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": null,
+            "command": "pip list"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_12275908012406489201",
+            "content": "Package                 Version\n----------------------- --------\nanaconda-anon-usage     0.4.4\narchspec                0.2.3\nargcomplete             3.5.3\nboltons                 23.0.0\nBrotli                  1.0.9\ncertifi                 2024.7.4\ncffi                    1.16.0\ncharset-normalizer      3.3.2\nconda                   24.7.1\nconda-content-trust     0.2.0\nconda-libmamba-solver   24.7.0\nconda-package-handling  2.3.0\nconda_package_streaming 0.10.0\ncryptography            42.0.5\ndecorator               4.4.2\ndistro                  1.9.0\nflake8                  5.0.4\nfrozendict              2.4.2\ngitdb                   4.0.12\nGitPython               3.1.44\nidna                    3.7\njsonpatch               1.33\njsonpointer             2.1\nlibmambapy              1.5.8\nmccabe                  0.7.0\nmenuinst                2.1.2\npackaging               24.1\npip                     24.2\nplatformdirs            3.10.0\npluggy                  1.0.0\npycodestyle             2.9.1\npycosat                 0.6.6\npycparser               2.21\npyflakes                2.5.0\nPySocks                 1.7.1\nrequests                2.32.3\nruamel.yaml             0.17.21\nsetuptools              72.1.0\nsimplejson              3.20.1\nsix                     1.17.0\nsmmap                   5.0.2\ntqdm                    4.66.4\ntruststore              0.8.0\ntyping_extensions       4.12.2\nurllib3                 2.2.2\nwheel                   0.43.0\nytsaurus-client         0.13.24\nytsaurus-yson           0.4.5\nzstandard               0.22.0",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2119,
+        "completion_tokens": 40,
+        "cached_tokens": 0,
+        "cost_usd": 0.0007357,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 21,
+          "pi_total_tokens": 2159
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "506914e4",
+        "pi_parent_id": "74960d1e",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "QJkba-tCruiR1Q-ojbbJCQ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-11T06:33:37.698Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_631595716703722890",
+          "function_name": "bash",
+          "arguments": {
+            "command": "git clone https://github.com/spulec/freezegun.git /tmp/freezegun",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_631595716703722890",
+            "content": "Cloning into '/tmp/freezegun'...\n\n\nCommand timed out after 30 seconds",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2663,
+        "completion_tokens": 247,
+        "cached_tokens": 0,
+        "cost_usd": 0.0014164,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 206,
+          "pi_total_tokens": 2910
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "15a8c290",
+        "pi_parent_id": "824253a4",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "QZkba9LKC9fOvdIP7q6wsAU",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-11T06:34:09.094Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_17123779535686639710",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "pip install freezegun==1.5.4"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_17123779535686639710",
+            "content": "Collecting freezegun==1.5.4\n  Downloading freezegun-1.5.4-py3-none-any.whl.metadata (13 kB)\nCollecting python-dateutil>=2.7 (from freezegun==1.5.4)\n  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)\nCollecting tzdata (from python-dateutil>=2.7->freezegun==1.5.4)\n  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)\nDownloading freezegun-1.5.4-py3-none-any.whl (19 kB)\nDownloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)\nDownloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)\n\n\nCommand timed out after 30 seconds",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2940,
+        "completion_tokens": 126,
+        "cached_tokens": 0,
+        "cost_usd": 0.001197,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 97,
+          "pi_total_tokens": 3066
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "2b74f00f",
+        "pi_parent_id": "554f15a6",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "YJkba_7RJp6DkdUPiZKG0AY",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-11T06:34:40.804Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Evaluating network access limitations**\n\nI note the pip install failure due to the network sandbox restrictions. I am now considering whether I can inspect the specific GitHub commit URL provided in the prompt, though I need to determine if curl or general web access is actually available in this environment.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_16041993979195661770",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "python3 -c \"\nimport urllib.request\nurl = 'https://github.com/spulec/freezegun/commit/10c93f2d6c98f82e54470b05144cd0f17d3e1b46.patch'\ntry:\n    req = urllib.request.urlopen(url, timeout=5)\n    print(req.read().decode('utf-8'))\nexcept Exception as e:\n    print('Error:', e)\n\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_16041993979195661770",
+            "content": "Error: <urlopen error _ssl.c:983: The handshake operation timed out>",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 3319,
+        "completion_tokens": 290,
+        "cached_tokens": 0,
+        "cost_usd": 0.0017207,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 151,
+          "pi_total_tokens": 3609
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "26f389d9",
+        "pi_parent_id": "9f375276",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "gJkba7_KB--dkdUPkpf-sAc",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-11T06:34:51.195Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Investigating SSL and Freezegun Alternatives**\n\nI am troubleshooting an SSL timeout by considering HTTP alternatives, inspecting the freezegun API, and checking if version 1.5.4 can be mocked or downloaded. Since standard installation might be blocked by missing dependencies like python-dateutil or the freezegun wheel, I am weighing how best to bypass these network and environment hurdles.\n\n**Analyzing Freezegun Stack Trace**\n\nI am examining the stack trace to resolve a `TypeError` where `_call_with_time_factory()` receives multiple values for the `func` argument. By inspecting the wrapper function's signature and how positional and keyword arguments are passed to the time factory, I can pinpoint the exact parameter mismatch causing this test failure.\n\n**Debugging Freezegun Parameter Conflict**\n\nI see why the `TypeError` occurs. Freezegun's internal `_call_with_time_factory` receives a positional argument named `func`, but my test also uses a `func` fixture or parameter, causing Python to inject it into `kwargs`. This duplication assigns multiple values to `func`, triggering the failure.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6088427107423019544",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "find / -name \"*freezegun*\" 2>/dev/null"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6088427107423019544",
+            "content": "/opt/conda/envs/testbed/lib/python3.12/site-packages/__pycache__/__editable___freezegun_1_5_4_finder.cpython-312.pyc\n/opt/conda/envs/testbed/lib/python3.12/site-packages/__editable___freezegun_1_5_4_finder.py\n/opt/conda/envs/testbed/lib/python3.12/site-packages/__editable__.freezegun-1.5.4.pth\n/opt/conda/envs/testbed/lib/python3.12/site-packages/freezegun-1.5.4.dist-info\n/tmp/pip-unpack-9u_x3bv4/freezegun-1.5.4-py3-none-any.whl\n/tmp/freezegun\n/tmp/pip-unpack-ghn5yikp/freezegun-1.5.4-py3-none-any.whl.metadata\n/testbed/freezegun.egg-info\n/testbed/freezegun",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 3698,
+        "completion_tokens": 893,
+        "cached_tokens": 0,
+        "cost_usd": 0.0033419,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 860,
+          "pi_total_tokens": 4591
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "486ce153",
+        "pi_parent_id": "6fcdd162",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "iJkba8ifFeHCvdIPtfT7iAw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-11T06:34:52.731Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6492988187159370673",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && git status && git log -n 5",
+            "timeout": 10
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6492988187159370673",
+            "content": "Not currently on any branch.\nnothing to commit, working tree clean\ncommit 2bb47113a5f9f290d26630c92732e58f49557179\nAuthor: FreezeGun Admin <6058517+bblommers@users.noreply.github.com>\nDate:   Wed Jul 30 18:23:51 2025 +0000\n\n    Increase version number\n\ncommit 7599eeea16b8f206e881892dc104128a5b36de82\nAuthor: Bert Blommers <info@bertblommers.nl>\nDate:   Wed Jul 30 18:23:14 2025 +0000\n\n    Add 1.5.4 release notes\n\ncommit 0d00e7ddd9ad33fc63fbed29af17853b18bc3c61\nMerge: d2e0a00 10c93f2\nAuthor: Bert Blommers <info@bertblommers.nl>\nDate:   Wed Jul 30 18:19:41 2025 +0000\n\n    Merge pull request #579 from zsh8/decorate_generator\n    \n    fix: preserve functionality in pytest yield fixtures\n\ncommit 10c93f2d6c98f82e54470b05144cd0f17d3e1b46\nAuthor: Zahra Shamsi <zahra.shamsi@gmail.com>\nDate:   Mon Jul 28 15:18:07 2025 +0200\n\n    fix: preserve functionality in pytest yield fixtures\n    \n    Addresses issue #578.\n    \n    Previously, pytest yield fixtures lost their behavior when\n    decorated, causing test failures. This fix ensures they maintain\n    generator capabilities, yielding as intended.\n\ncommit d2e0a00addb0653b0cf3be65f8fa7137c7e3bda1\nAuthor: FreezeGun Admin <6058517+bblommers@users.noreply.github.com>\nDate:   Sat Jul 12 18:39:24 2025 +0000\n\n    Increase version number",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 5094,
+        "completion_tokens": 88,
+        "cached_tokens": 2118,
+        "cost_usd": 0.00117634,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 56,
+          "pi_total_tokens": 5182
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "7fa21221",
+        "pi_parent_id": "092f56f6",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "jJkba6KDKPP7xs0P467LkQs",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 10,
+      "timestamp": "2026-12-11T06:34:54.493Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_8324170281965146163",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && git show 10c93f2d6c98f82e54470b05144cd0f17d3e1b46",
+            "timeout": 10
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_8324170281965146163",
+            "content": "commit 10c93f2d6c98f82e54470b05144cd0f17d3e1b46\nAuthor: Zahra Shamsi <zahra.shamsi@gmail.com>\nDate:   Mon Jul 28 15:18:07 2025 +0200\n\n    fix: preserve functionality in pytest yield fixtures\n    \n    Addresses issue #578.\n    \n    Previously, pytest yield fixtures lost their behavior when\n    decorated, causing test failures. This fix ensures they maintain\n    generator capabilities, yielding as intended.\n\ndiff --git a/freezegun/api.py b/freezegun/api.py\nindex dec73ee..1b11881 100644\n--- a/freezegun/api.py\n+++ b/freezegun/api.py\n@@ -652,6 +652,8 @@ class _freeze_time:\n             return self.decorate_class(func)\n         elif inspect.iscoroutinefunction(func):\n             return self.decorate_coroutine(func)\n+        elif inspect.isgeneratorfunction(func):\n+            return self.decorate_generator_function(func) # type: ignore\n         return self.decorate_callable(func)  # type: ignore\n \n     def decorate_class(self, klass: Type[T2]) -> Type[T2]:\n@@ -914,20 +916,33 @@ class _freeze_time:\n     def decorate_coroutine(self, coroutine: \"Callable[P, Awaitable[T]]\") -> \"Callable[P, Awaitable[T]]\":\n         return wrap_coroutine(self, coroutine)\n \n+    def _call_with_time_factory(self, time_factory: Union[StepTickTimeFactory, TickingDateTimeFactory, FrozenDateTimeFactory], func: \"Callable[P, T]\", *args: \"P.args\", **kwargs: \"P.kwargs\") -> T:\n+        if self.as_arg and self.as_kwarg:\n+            assert False, \"You can't specify both as_arg and as_kwarg at the same time. Pick one.\"\n+        if self.as_arg:\n+            result = func(time_factory, *args, **kwargs)  # type: ignore\n+        if self.as_kwarg:\n+            kwargs[self.as_kwarg] = time_factory\n+            result = func(*args, **kwargs)\n+        else:\n+            result = func(*args, **kwargs)\n+        return result\n+\n+    def decorate_generator_function(self, func: \"Callable[P, Iterator[T]]\") -> \"Callable[P, Iterator[T]]\":\n+\n+        @functools.wraps(func)\n+        def wrapper(*args: \"P.args\", **kwargs: \"P.kwargs\") -> Iterator[T]:\n+            with self as time_factory:\n+                yield from self._call_with_time_factory(time_factory, func, *args, **kwargs)\n+\n+        return wrapper\n+\n     def decorate_callable(self, func: \"Callable[P, T]\") -> \"Callable[P, T]\":\n+\n         @functools.wraps(func)\n         def wrapper(*args: \"P.args\", **kwargs: \"P.kwargs\") -> T:\n             with self as time_factory:\n-                if self.as_arg and self.as_kwarg:\n-                    assert False, \"You can't specify both as_arg and as_kwarg at the same time. Pick one.\"\n-                elif self.as_arg:\n-                    result = func(time_factory, *args, **kwargs)  # type: ignore\n-                elif self.as_kwarg:\n-                    kwargs[self.as_kwarg] = time_factory\n-                    result = func(*args, **kwargs)\n-                else:\n-                    result = func(*args, **kwargs)\n-            return result\n+                return self._call_with_time_factory(time_factory, func, *args, **kwargs)\n \n         return wrapper\n \ndiff --git a/tests/test_class_decorator.py b/tests/test_class_decorator.py\nindex 4370ea4..4077ce6 100644\n--- a/tests/test_class_decorator.py\n+++ b/tests/test_class_decorator.py\n@@ -1,5 +1,5 @@\n from datetime import datetime\n-from unittest import TestCase\n+from typing import Iterator\n \n import pytest\n from freezegun import freeze_time\n@@ -11,9 +11,17 @@ class TestClassDecoratorWithFixture:\n     def ff(self) -> datetime:\n         return datetime.now()\n \n+    @pytest.fixture\n+    def yield_ff(self) -> Iterator[datetime]:\n+        yield datetime.now()\n+\n     def test_with_fixture(self, ff: datetime) -> None:\n         assert ff == FakeDatetime(2022, 10, 1, 0, 0)\n         assert datetime.now() == FakeDatetime(2022, 10, 1, 0, 0)\n \n     def test_without_fixture(self) -> None:\n         assert datetime.now() == FakeDatetime(2022, 10, 1, 0, 0)\n+\n+    def test_with_yield_fixture(self, yield_ff: datetime) -> None:\n+        assert yield_ff == FakeDatetime(2022, 10, 1, 0, 0)\n+        assert datetime.now() == FakeDatetime(2022, 10, 1, 0, 0)",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 5771,
+        "completion_tokens": 237,
+        "cached_tokens": 2106,
+        "cost_usd": 0.0017551799999999998,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 172,
+          "pi_total_tokens": 6008
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e7f12da8",
+        "pi_parent_id": "2dad5792",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "jZkba_XBHvOYkdUP7r2BiA4",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 11,
+      "timestamp": "2026-12-11T06:34:58.262Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Investigating freezegun time factory implementation**\n\nExamining `_call_with_time_factory` within `freezegun/api.py`, I am analyzing its specific type annotations and operational mechanics. This function utilizes `StepTickTimeFactory` and `TickingDateTimeFactory`, which reveals how time progression is structurally handled under the hood during test execution.\n\n**Resolving parameter name conflict**\n\nI noticed that the `func` parameter in `_call_with_time_factory` directly conflicts with any keyword argument named `func` passed through `**kwargs`. Renaming this parameter to `_func` or making it positional-only will successfully prevent collision issues and ensure robust function execution.\n\n**Anticipating potential naming collisions**\n\nI am now evaluating whether passing `time_factory` positionally might trigger a conflict if a test function explicitly defines an argument named `time_factory`. This mirrors my earlier concern with `func`, prompting me to check if I need more robust parameter isolation strategies.\n\n**Analyzing pytest fixture and argument mapping**\n\nI am now verifying how pytest binds parameters. Since fixtures and parametrized arguments arrive via `**kwargs`, passing `func` positionally caused it to capture conflicting keyword entries. I must ensure positional parameters in my wrapper don't unintentionally swallow incoming test arguments.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_9668817065973748598",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && cat setup.py pyproject.toml 2>/dev/null",
+            "timeout": 10
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_9668817065973748598",
+            "content": "#!/usr/bin/env python\nfrom setuptools import setup\n\nsetup()\n[tool.mypy]\nfiles = \"freezegun,tests\"\nstrict = true\npretty = true\nshow_column_numbers = true\nshow_error_codes = true\nshow_error_context = true\nwarn_unused_ignores = false\n\n[build-system]\nrequires = [\"setuptools\", \"wheel\"]\nbuild-backend = \"setuptools.build_meta\"",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7392,
+        "completion_tokens": 1279,
+        "cached_tokens": 4180,
+        "cost_usd": 0.0042865,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 1242,
+          "pi_total_tokens": 8671
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "50a77a6c",
+        "pi_parent_id": "485c4433",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "j5kba-GiEeCH28oP7sa5sAU",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 12,
+      "timestamp": "2026-12-11T06:35:01.016Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Analyzing parameter collision prevention strategies**\n\nI am examining how Freezegun handles Python 3.8+ compatibility while contemplating a bulletproof signature for `_call_with_time_factory`. My current focus is ensuring internal variables never conflict with user-supplied arguments like `func` or `kwargs`, exploring positional-only parameters or unique naming conventions to guarantee absolute execution safety.\n\n**Refining argument name collision defenses**\n\nI am evaluating the effectiveness of double-underscore prefixes for `_call_with_time_factory` parameters. While standard naming conventions significantly reduce collision risks with user-supplied arguments, I want to confirm if this double-underscore approach offers maximum safety when handling arbitrary positional and keyword inputs.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6049794602872214067",
+          "function_name": "bash",
+          "arguments": {
+            "command": "python3 -c \"\ndef foo(a, b, /, *args, **kwargs):\n    print(a, b, args, kwargs)\n\nfoo(1, 2, 3, 4, a=10, b=20, func='hello')\n\"",
+            "timeout": 5
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6049794602872214067",
+            "content": "1 2 (3, 4) {'a': 10, 'b': 20, 'func': 'hello'}",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 9055,
+        "completion_tokens": 854,
+        "cached_tokens": 6434,
+        "cost_usd": 0.00311432,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 775,
+          "pi_total_tokens": 9909
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "386e6e2f",
+        "pi_parent_id": "47f4c780",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "kpkba93TO-S7kdUPsrHcsQg",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 13,
+      "timestamp": "2026-12-11T06:35:02.032Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_11429833622361516500",
+          "function_name": "bash",
+          "arguments": {
+            "command": "python3 -c \"\ndef foo(a, b, /, *args, **kwargs):\n    print(a, b, args, kwargs)\n\ntry:\n    foo(1, 2, a=10)\nexcept TypeError as e:\n    print('Caught expected TypeError:', e)\n\"",
+            "timeout": 5
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_11429833622361516500",
+            "content": "1 2 () {'a': 10}",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 10096,
+        "completion_tokens": 148,
+        "cached_tokens": 6494,
+        "cost_usd": 0.0016454199999999999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 64,
+          "pi_total_tokens": 10244
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "83830827",
+        "pi_parent_id": "5952de5c",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "lZkba8fBMsGM28oP3OPNmAw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 14,
+      "timestamp": "2026-12-11T06:35:03.766Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Evaluating Keyword Argument Handling**\n\nI am analyzing how positional arguments bind while explicit keywords route cleanly into `kwargs`, avoiding unexpected value collisions. This confirms my approach handles potential parameter name conflicts correctly when wrapping target functions with shared identifiers.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_14088596308652114777",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/freezegun/api.py",
+            "limit": 200,
+            "offset": 600
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_14088596308652114777",
+            "content": "real_asyncio (Optional[bool]): Whether to allow asyncio event loops to see real monotonic time.\n\n    Methods:\n        __call__(func): Decorates a function or class to freeze time during its execution.\n        decorate_class(klass): Decorates a class to freeze time during its execution.\n        __enter__(): Starts freezing time and returns the time factory.\n        __exit__(*args): Stops freezing time.\n        start(): Starts freezing time and returns the time factory.\n        stop(): Stops freezing time and restores the original time functions.\n        decorate_coroutine(coroutine): Decorates a coroutine to freeze time during its execution.\n        decorate_callable(func): Decorates a callable to freeze time during its execution.\n    \"\"\"\n\n    def __init__(\n        self,\n        time_to_freeze_str: Optional[_Freezable],\n        tz_offset: Union[int, datetime.timedelta],\n        ignore: List[str],\n        tick: bool,\n        as_arg: bool,\n        as_kwarg: str,\n        auto_tick_seconds: float,\n        real_asyncio: Optional[bool],\n    ):\n        self.time_to_freeze = _parse_time_to_freeze(time_to_freeze_str)\n        self.tz_offset = _parse_tz_offset(tz_offset)\n        self.ignore = tuple(ignore)\n        self.tick = tick\n        self.auto_tick_seconds = auto_tick_seconds\n        self.undo_changes: List[Tuple[types.ModuleType, str, Any]] = []\n        self.modules_at_start: Set[str] = set()\n        self.as_arg = as_arg\n        self.as_kwarg = as_kwarg\n        self.real_asyncio = real_asyncio\n\n    # mypy objects to this because Type is Callable, but Pytype needs it because\n    # (unlike mypy's) its inference does not assume class decorators always leave\n    # the type unchanged.\n    @overload\n    def __call__(self, func: Type[T2]) -> Type[T2]:  # type: ignore[overload-overlap]\n        ...\n\n    @overload\n    def __call__(self, func: \"Callable[P, Awaitable[Any]]\") -> \"Callable[P, Awaitable[Any]]\":\n        ...\n\n    @overload\n    def __call__(self, func: \"Callable[P, T]\") -> \"Callable[P, T]\":\n        ...\n\n    def __call__(self, func: Union[Type[T2], \"Callable[P, Awaitable[Any]]\", \"Callable[P, T]\"]) -> Union[Type[T2], \"Callable[P, Awaitable[Any]]\", \"Callable[P, T]\"]:  # type: ignore\n        if inspect.isclass(func):\n            return self.decorate_class(func)\n        elif inspect.iscoroutinefunction(func):\n            return self.decorate_coroutine(func)\n        elif inspect.isgeneratorfunction(func):\n            return self.decorate_generator_function(func) # type: ignore\n        return self.decorate_callable(func)  # type: ignore\n\n    def decorate_class(self, klass: Type[T2]) -> Type[T2]:\n        if issubclass(klass, unittest.TestCase):\n            # If it's a TestCase, we freeze time around setup and teardown, as well\n            # as for every test case. This requires some care to avoid freezing\n            # the time pytest sees, as otherwise this would distort the reported\n            # timings.\n\n            orig_setUpClass = klass.setUpClass\n            orig_tearDownClass = klass.tearDownClass\n\n            # noinspection PyDecorator\n            @classmethod  # type: ignore\n            def setUpClass(cls: type) -> None:\n                self.start()\n                if orig_setUpClass is not None:\n                    orig_setUpClass()\n                self.stop()\n\n            # noinspection PyDecorator\n            @classmethod  # type: ignore\n            def tearDownClass(cls: type) -> None:\n                self.start()\n                if orig_tearDownClass is not None:\n                    orig_tearDownClass()\n                self.stop()\n\n            klass.setUpClass = setUpClass  # type: ignore\n            klass.tearDownClass = tearDownClass  # type: ignore\n\n            orig_setUp = klass.setUp\n            orig_tearDown = klass.tearDown\n\n            def setUp(*args: Any, **kwargs: Any) -> None:\n                self.start()\n                if orig_setUp is not None:\n                    orig_setUp(*args, **kwargs)\n\n            def tearDown(*args: Any, **kwargs: Any) -> None:\n                if orig_tearDown is not None:\n                    orig_tearDown(*args, **kwargs)\n                self.stop()\n\n            klass.setUp = setUp  # type: ignore[method-assign]\n            klass.tearDown = tearDown  # type: ignore[method-assign]\n\n        else:\n            seen = set()\n\n            klasses = klass.mro()\n            for base_klass in klasses:\n                for (attr, attr_value) in base_klass.__dict__.items():\n                    if attr.startswith('_') or attr in seen:\n                        continue\n                    seen.add(attr)\n\n                    if not callable(attr_value) or inspect.isclass(attr_value) or isinstance(attr_value, staticmethod):\n                        continue\n\n                    try:\n                        if attr_value.__dict__.get(\"_pytestfixturefunction\") and hasattr(attr_value, \"__pytest_wrapped__\"):\n                            # PYTEST==8.2.x (and maybe others)\n                            # attr_value is a pytest fixture\n                            # In other words: attr_value == fixture(original_method)\n                            # We need to keep the fixture itself intact to ensure pytest still treats it as a fixture\n                            # We still want to freeze time inside the original_method though\n                            attr_value.__pytest_wrapped__.obj = self(attr_value.__pytest_wrapped__.obj)\n                        elif attr_value.__dict__.get(\"_fixture_function\"):\n                            # PYTEST==8.4.x\n                            # Same\n                            attr_value._fixture_function = self(attr_value._fixture_function)\n                        else:\n                            # Wrap the entire method inside 'freeze_time'\n                            setattr(klass, attr, self(attr_value))\n                    except (AttributeError, TypeError):\n                        # Sometimes we can't set this for built-in types and custom callables\n                        continue\n        return klass\n\n    def __enter__(self) -> Union[StepTickTimeFactory, TickingDateTimeFactory, FrozenDateTimeFactory]:\n        return self.start()\n\n    def __exit__(self, *args: Any) -> None:\n        self.stop()\n\n    def start(self) -> Union[StepTickTimeFactory, TickingDateTimeFactory, FrozenDateTimeFactory]:\n\n        if self.auto_tick_seconds:\n            freeze_factory: Union[StepTickTimeFactory, TickingDateTimeFactory, FrozenDateTimeFactory] = StepTickTimeFactory(self.time_to_freeze, self.auto_tick_seconds)\n        elif self.tick:\n            freeze_factory = TickingDateTimeFactory(self.time_to_freeze, real_datetime.now())\n        else:\n            freeze_factory = FrozenDateTimeFactory(self.time_to_freeze)\n\n        is_already_started = len(freeze_factories) > 0\n        freeze_factories.append(freeze_factory)\n        tz_offsets.append(self.tz_offset)\n        ignore_lists.append(self.ignore)\n        tick_flags.append(self.tick)\n\n        if is_already_started:\n            return freeze_factory\n\n        # Change the modules\n        datetime.datetime = FakeDatetime  # type: ignore[misc]\n        datetime.date = FakeDate  # type: ignore[misc]\n\n        time.time = fake_time\n        time.monotonic = fake_monotonic\n        time.perf_counter = fake_perf_counter\n        time.localtime = fake_localtime  # type: ignore\n        time.gmtime = fake_gmtime  # type: ignore\n        time.strftime = fake_strftime  # type: ignore\n        if uuid_generate_time_attr:\n            setattr(uuid, uuid_generate_time_attr, None)\n        uuid._UuidCreate = None  # type: ignore[attr-defined]\n        uuid._last_timestamp = None  # type: ignore[attr-defined]\n\n        copyreg.dispatch_table[real_datetime] = pickle_fake_datetime\n        copyreg.dispatch_table[real_date] = pickle_fake_date\n\n        # Change any place where the module had already been imported\n        to_patch = [\n            ('real_date', real_date, FakeDate),\n            ('real_datetime', real_datetime, FakeDatetime),\n            ('real_gmtime', real_gmtime, fake_gmtime),\n            ('real_localtime', real_localtime, fake_localtime),\n            ('real_monotonic', real_monotonic, fake_monotonic),\n            ('real_perf_counter', real_perf_counter, fake_perf_counter),\n            ('real_strftime', real_strftime, fake_strftime),\n            ('real_time', real_time, fake_time),\n        ]\n\n        if _TIME_NS_PRESENT:\n            time.time_ns = fake_time_ns\n            to_patch.append(('real_time_ns', real_time_ns, fake_time_ns))\n\n        if _MONOTONIC_NS_PRESENT:\n            time.monotonic_ns = fake_monotonic_ns\n            to_patch.append(('real_monotonic_ns', real_monotonic_ns, fake_monotonic_ns))\n\n        if _PERF_COUNTER_NS_PRESENT:\n\n[243 more lines in file. Use offset=800 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 10267,
+        "completion_tokens": 316,
+        "cached_tokens": 6481,
+        "cost_usd": 0.00212023,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 280,
+          "pi_total_tokens": 10583
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "c0280427",
+        "pi_parent_id": "4f0b90ed",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "l5kba7DsA6b9vdIPmrGIkQs",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 15,
+      "timestamp": "2026-12-11T06:35:05.204Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_11203072636235993321",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/freezegun/api.py",
+            "offset": 800,
+            "limit": 200
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_11203072636235993321",
+            "content": "time.perf_counter_ns = fake_perf_counter_ns\n            to_patch.append(('real_perf_counter_ns', real_perf_counter_ns, fake_perf_counter_ns))\n\n        if real_clock is not None:\n            # time.clock is deprecated and was removed in Python 3.8\n            time.clock = fake_clock  # type: ignore[attr-defined]\n            to_patch.append(('real_clock', real_clock, fake_clock))\n\n        self.fake_names = tuple(fake.__name__ for real_name, real, fake in to_patch)  # type: ignore\n        self.reals = {id(fake): real for real_name, real, fake in to_patch}\n        fakes = {id(real): fake for real_name, real, fake in to_patch}\n        add_change = self.undo_changes.append\n\n        # Save the current loaded modules\n        self.modules_at_start = set(sys.modules.keys())\n\n        with warnings.catch_warnings():\n            warnings.filterwarnings('ignore')\n\n            for mod_name, module in list(sys.modules.items()):\n                if mod_name is None or module is None or mod_name == __name__:\n                    continue\n                elif mod_name.startswith(self.ignore) or mod_name.endswith('.six.moves'):\n                    continue\n                elif (not hasattr(module, \"__name__\") or module.__name__ in ('datetime', 'time')):\n                    continue\n\n                module_attrs = _get_cached_module_attributes(module)\n                for attribute_name, attribute_value in module_attrs:\n                    fake = fakes.get(id(attribute_value))\n                    if fake:\n                        setattr(module, attribute_name, fake)\n                        add_change((module, attribute_name, attribute_value))\n\n        if self.real_asyncio:\n            # To avoid breaking `asyncio.sleep()`, let asyncio event loops see real\n            # monotonic time even though we've just frozen `time.monotonic()` which\n            # is normally used there. If we didn't do this, `await asyncio.sleep()`\n            # would be hanging forever breaking many tests that use `freeze_time`.\n            #\n            # Note that we cannot statically tell the class of asyncio event loops\n            # because it is not officially documented and can actually be changed\n            # at run time using `asyncio.set_event_loop_policy`. That's why we check\n            # the type by creating a loop here and destroying it immediately.\n            event_loop = asyncio.new_event_loop()\n            event_loop.close()\n            EventLoopClass = type(event_loop)\n            add_change((EventLoopClass, \"time\", EventLoopClass.time))  # type: ignore\n            EventLoopClass.time = lambda self: real_monotonic()  # type: ignore[method-assign]\n\n        return freeze_factory\n\n    def stop(self) -> None:\n        freeze_factories.pop()\n        ignore_lists.pop()\n        tick_flags.pop()\n        tz_offsets.pop()\n\n        if not freeze_factories:\n            datetime.datetime = real_datetime  # type: ignore[misc]\n            datetime.date = real_date  # type: ignore[misc]\n            copyreg.dispatch_table.pop(real_datetime)\n            copyreg.dispatch_table.pop(real_date)\n            for module_or_object, attribute, original_value in self.undo_changes:\n                setattr(module_or_object, attribute, original_value)\n            self.undo_changes = []\n\n            # Restore modules loaded after start()\n            modules_to_restore = set(sys.modules.keys()) - self.modules_at_start\n            self.modules_at_start = set()\n            with warnings.catch_warnings():\n                warnings.simplefilter('ignore')\n                for mod_name in modules_to_restore:\n                    module = sys.modules.get(mod_name, None)\n                    if mod_name is None or module is None:\n                        continue\n                    elif mod_name.startswith(self.ignore) or mod_name.endswith('.six.moves'):\n                        continue\n                    elif not hasattr(module, \"__name__\") or module.__name__ in ('datetime', 'time'):\n                        continue\n                    for module_attribute in dir(module):\n\n                        if module_attribute in self.fake_names:\n                            continue\n                        try:\n                            attribute_value = getattr(module, module_attribute)\n                        except (ImportError, AttributeError, TypeError):\n                            # For certain libraries, this can result in ImportError(_winreg) or AttributeError (celery)\n                            continue\n\n                        real = self.reals.get(id(attribute_value))\n                        if real:\n                            setattr(module, module_attribute, real)\n\n            time.time = real_time\n            time.monotonic = real_monotonic\n            time.perf_counter = real_perf_counter\n            time.gmtime = real_gmtime\n            time.localtime = real_localtime\n            time.strftime = real_strftime\n            time.clock = real_clock  # type: ignore[attr-defined]\n\n            if _TIME_NS_PRESENT:\n                time.time_ns = real_time_ns\n\n            if _MONOTONIC_NS_PRESENT:\n                time.monotonic_ns = real_monotonic_ns\n\n            if _PERF_COUNTER_NS_PRESENT:\n                time.perf_counter_ns = real_perf_counter_ns\n\n            if uuid_generate_time_attr:\n                setattr(uuid, uuid_generate_time_attr, real_uuid_generate_time)\n            uuid._UuidCreate = real_uuid_create  # type: ignore[attr-defined]\n            uuid._last_timestamp = None  # type: ignore[attr-defined]\n\n    def decorate_coroutine(self, coroutine: \"Callable[P, Awaitable[T]]\") -> \"Callable[P, Awaitable[T]]\":\n        return wrap_coroutine(self, coroutine)\n\n    def _call_with_time_factory(self, time_factory: Union[StepTickTimeFactory, TickingDateTimeFactory, FrozenDateTimeFactory], func: \"Callable[P, T]\", *args: \"P.args\", **kwargs: \"P.kwargs\") -> T:\n        if self.as_arg and self.as_kwarg:\n            assert False, \"You can't specify both as_arg and as_kwarg at the same time. Pick one.\"\n        if self.as_arg:\n            result = func(time_factory, *args, **kwargs)  # type: ignore\n        if self.as_kwarg:\n            kwargs[self.as_kwarg] = time_factory\n            result = func(*args, **kwargs)\n        else:\n            result = func(*args, **kwargs)\n        return result\n\n    def decorate_generator_function(self, func: \"Callable[P, Iterator[T]]\") -> \"Callable[P, Iterator[T]]\":\n\n        @functools.wraps(func)\n        def wrapper(*args: \"P.args\", **kwargs: \"P.kwargs\") -> Iterator[T]:\n            with self as time_factory:\n                yield from self._call_with_time_factory(time_factory, func, *args, **kwargs)\n\n        return wrapper\n\n    def decorate_callable(self, func: \"Callable[P, T]\") -> \"Callable[P, T]\":\n\n        @functools.wraps(func)\n        def wrapper(*args: \"P.args\", **kwargs: \"P.kwargs\") -> T:\n            with self as time_factory:\n                return self._call_with_time_factory(time_factory, func, *args, **kwargs)\n\n        return wrapper\n\n\ndef freeze_time(time_to_freeze: Optional[_Freezable]=None, tz_offset: Union[int, datetime.timedelta]=0, ignore: Optional[List[str]]=None, tick: bool=False, as_arg: bool=False, as_kwarg: str='',\n                auto_tick_seconds: float=0, real_asyncio: bool=False) -> _freeze_time:\n    \"\"\"\n    Freezes time for testing purposes.\n\n    This function can be used as a decorator or a context manager to freeze time\n    during the execution of a block of code or a function. It provides various\n    options to customize the behavior of the frozen time.\n\n    Args:\n        time_to_freeze (Optional[_Freezable]): The datetime to freeze time at.\n        tz_offset (Union[int, datetime.timedelta]): The timezone offset to apply to the frozen time.\n        ignore (Optional[List[str]]): A list of module names to ignore when freezing time.\n        tick (bool): Whether to allow time to tick forward.\n        as_arg (bool): Whether to pass the frozen time as an argument to the decorated function.\n        as_kwarg (str): The name of the keyword argument to pass the frozen time to the decorated function.\n        auto_tick_seconds (float): The number of seconds to auto-tick the frozen time.\n        real_asyncio (bool): Whether to allow asyncio event loops to see real monotonic time.\n\n    Returns:\n        _freeze_time: An instance of the _freeze_time class.\n    \"\"\"\n    acceptable_times: Any = (type(None), str, datetime.date, datetime.timedelta,\n             types.FunctionType, types.GeneratorType)\n\n    if MayaDT is not None:\n        acceptable_times += MayaDT,\n\n    if not isinstance(time_to_freeze, acceptable_times):\n        raise TypeError(('freeze_time() expected None, a string, date instance, datetime '\n                         'instance, MayaDT, timedelta instance, function or a generator, but got '\n                         'type {}.').format(type(time_to_freeze)))\n    if tick and not _is_cpython:\n        raise SystemError('Calling freeze_time with tick=True is only compatible with CPython')\n\n    if isinstance(time_to_freeze, types.FunctionType):\n        return freeze_time(time_to_freeze(), tz_offset, ignore, tick, as_arg, as_kwarg, auto_tick_seconds, real_asyncio=real_asyncio)\n\n    if isinstance(time_to_freeze, types.GeneratorType):\n        return freeze_time(next(time_to_freeze), tz_offset, ignore, tick, as_arg, as_kwarg, auto_tick_seconds, real_asyncio=real_asyncio)\n\n    if MayaDT is not None and isinstance(time_to_freeze, MayaDT):\n        return freeze_time(time_to_freeze.datetime(), tz_offset, ignore,\n                           tick, as_arg, as_kwarg, auto_tick_seconds, real_asyncio=real_asyncio)\n\n    if ignore is None:\n        ignore = []\n    ignore = ignore[:]\n    if config.settings.default_ignore_list:\n        ignore.extend(config.settings.default_ignore_list)\n\n[43 more lines in file. Use offset=1000 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 12916,
+        "completion_tokens": 63,
+        "cached_tokens": 8571,
+        "cost_usd": 0.00171813,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 27,
+          "pi_total_tokens": 12979
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e09e8406",
+        "pi_parent_id": "d712d012",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "mJkba-6OHrarkdUPg9Od0As",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 16,
+      "timestamp": "2026-12-11T06:35:08.027Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Analyzing time factory function signatures**\n\nI am currently dissecting the `_call_with_time_factory` method, closely examining its union type parameters\u2014specifically `StepTickTimeFactory`, `TickingDateTimeFactory`, and `FrozenDateTimeFactory`\u2014to understand how time-dependent callables, along with their generic arguments and keyword arguments, are systematically invoked and managed within the execution flow.\n\n**Evaluating conditional argument injection logic**\n\nI am scrutinizing the execution paths governing `as_arg` and `as_kwarg` configurations. I noticed potential control flow overlap where independent `if` statements might execute sequentially rather than mutually exclusively, prompting a careful review of historical commit structures to verify correct argument forwarding behavior.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_4639877248639044025",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "cd /testbed && pytest"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_4639877248639044025",
+            "content": "/bin/bash: line 1: pytest: command not found\n\n\nCommand exited with code 127",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 15559,
+        "completion_tokens": 869,
+        "cached_tokens": 12748,
+        "cost_usd": 0.00339824,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 845,
+          "pi_total_tokens": 16428
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "35c452d2",
+        "pi_parent_id": "2683b09c",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "mZkba5ivOPqCkdUP5t_dyQI",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 17,
+      "timestamp": "2026-12-11T06:35:09.175Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_10101672934621429705",
+          "function_name": "bash",
+          "arguments": {
+            "command": "/opt/conda/envs/testbed/bin/pytest --version || pytest --version",
+            "timeout": 10
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_10101672934621429705",
+            "content": "pytest 8.4.1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 16610,
+        "completion_tokens": 104,
+        "cached_tokens": 12828,
+        "cost_usd": 0.00177944,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 67,
+          "pi_total_tokens": 16714
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "8187c92a",
+        "pi_parent_id": "8772d58a",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "nJkba46-Ne_7kdUPwIbK4QQ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 18,
+      "timestamp": "2026-12-11T06:35:10.818Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_18266527173375416894",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && /opt/conda/envs/testbed/bin/pytest",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_18266527173375416894",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.12.11, pytest-8.4.1, pluggy-1.6.0\nrootdir: /testbed\nconfigfile: pyproject.toml\nplugins: cov-6.2.1\ncollected 140 items\n\ntests/test_asyncio.py .....                                              [  3%]\ntests/test_class_decorator.py ...                                        [  5%]\ntests/test_class_import.py ..............                                [ 15%]\ntests/test_configure.py .....                                            [ 19%]\ntests/test_datetimes.py .................s.....s.....s.s................ [ 53%]\n.......................s                                                 [ 70%]\ntests/test_errors.py ..                                                  [ 72%]\ntests/test_import_alias.py ...                                           [ 74%]\ntests/test_operations.py .............                                   [ 83%]\ntests/test_pickle.py ...                                                 [ 85%]\ntests/test_sqlite3.py ..                                                 [ 87%]\ntests/test_ticking.py .s..........                                       [ 95%]\ntests/test_utils.py ..                                                   [ 97%]\ntests/test_uuid.py ..                                                    [ 98%]\ntests/test_warnings.py ..                                                [100%]\n\n=============================== warnings summary ===============================\ntests/test_datetimes.py::test_simple_api\n  /testbed/tests/test_datetimes.py:75: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    assert datetime.datetime.utcnow() != datetime.datetime(2012, 1, 14)\n\ntests/test_datetimes.py::test_compare_datetime_and_time_with_timezone\n  /testbed/tests/test_datetimes.py:795: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).\n    assert now == datetime.datetime.utcfromtimestamp(time.time())\n\ntests/test_datetimes.py::test_timestamp_with_tzoffset\n  /testbed/tests/test_datetimes.py:812: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).\n    assert utcnow == datetime.datetime.utcfromtimestamp(time.time())\n\ntests/test_pickle.py::test_pickle\n  /testbed/tests/test_pickle.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    utc_now = datetime.datetime.utcnow()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================== 134 passed, 6 skipped, 4 warnings in 1.61s ==================",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 16733,
+        "completion_tokens": 87,
+        "cached_tokens": 12816,
+        "cost_usd": 0.00177708,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 51,
+          "pi_total_tokens": 16820
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "dd5e5ce2",
+        "pi_parent_id": "d0bdd20c",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "npkba8a0H-L6xs0Pr8-JmA0",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 19,
+      "timestamp": "2026-12-11T06:35:14.423Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Investigating the bug reproducer**\n\nWith all existing tests passing, I am turning my attention to the user's specific bug report. I am examining their reproducer to understand the failure mode so I can incorporate it into the test suite and confirm my upcoming fix.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_18086960003585801545",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "cd /testbed && ls tests/"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_18086960003585801545",
+            "content": "__init__.py\n__pycache__\nanother_module.py\nfake_module.py\ntest_asyncio.py\ntest_class_decorator.py\ntest_class_import.py\ntest_configure.py\ntest_datetimes.py\ntest_errors.py\ntest_import_alias.py\ntest_operations.py\ntest_pickle.py\ntest_sqlite3.py\ntest_ticking.py\ntest_utils.py\ntest_uuid.py\ntest_warnings.py\nutils.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 17609,
+        "completion_tokens": 293,
+        "cached_tokens": 14911,
+        "cost_usd": 0.00198923,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 267,
+          "pi_total_tokens": 17902
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e267336f",
+        "pi_parent_id": "3b99dd7a",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "oZkba6eOIeCkkdUPqrad0QQ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 20,
+      "timestamp": "2026-12-11T06:35:15.930Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Analyzing parametrization test coverage**\n\nI am currently investigating `_call_with_time_factory` to figure out the best way to structure new tests for callables, generators, and coroutines specifically parametrized using an argument named `\"func\"`.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_2359500083244957010",
+          "function_name": "read",
+          "arguments": {
+            "limit": 30,
+            "path": "/testbed/freezegun/api.py",
+            "offset": 915
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_2359500083244957010",
+            "content": "def decorate_coroutine(self, coroutine: \"Callable[P, Awaitable[T]]\") -> \"Callable[P, Awaitable[T]]\":\n        return wrap_coroutine(self, coroutine)\n\n    def _call_with_time_factory(self, time_factory: Union[StepTickTimeFactory, TickingDateTimeFactory, FrozenDateTimeFactory], func: \"Callable[P, T]\", *args: \"P.args\", **kwargs: \"P.kwargs\") -> T:\n        if self.as_arg and self.as_kwarg:\n            assert False, \"You can't specify both as_arg and as_kwarg at the same time. Pick one.\"\n        if self.as_arg:\n            result = func(time_factory, *args, **kwargs)  # type: ignore\n        if self.as_kwarg:\n            kwargs[self.as_kwarg] = time_factory\n            result = func(*args, **kwargs)\n        else:\n            result = func(*args, **kwargs)\n        return result\n\n    def decorate_generator_function(self, func: \"Callable[P, Iterator[T]]\") -> \"Callable[P, Iterator[T]]\":\n\n        @functools.wraps(func)\n        def wrapper(*args: \"P.args\", **kwargs: \"P.kwargs\") -> Iterator[T]:\n            with self as time_factory:\n                yield from self._call_with_time_factory(time_factory, func, *args, **kwargs)\n\n        return wrapper\n\n    def decorate_callable(self, func: \"Callable[P, T]\") -> \"Callable[P, T]\":\n\n        @functools.wraps(func)\n        def wrapper(*args: \"P.args\", **kwargs: \"P.kwargs\") -> T:\n            with self as time_factory:\n\n[98 more lines in file. Use offset=945 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 18089,
+        "completion_tokens": 431,
+        "cached_tokens": 14935,
+        "cost_usd": 0.00247175,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 396,
+          "pi_total_tokens": 18520
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "cf2eeb9f",
+        "pi_parent_id": "5979d807",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "o5kba4vaCqmH28oP2uLvoAw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 21,
+      "timestamp": "2026-12-11T06:35:18.259Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Spotting key argument passing logic**\n\nI am examining how the function handles the time factory depending on whether it is passed as a positional argument or a keyword argument, confirming the conditional logic correctly routes the values based on my configuration flags.\n\n**Reverting flawed conditional branch logic**\n\nI just realized that changing the keyword argument check from an `elif` to an `if` introduced a duplicate execution bug traced back to PR #579. Restoring the proper `elif` structure fixes this flaw, ensuring the function correctly executes only once per call.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_13541400800323881865",
+          "function_name": "write",
+          "arguments": {
+            "content": "import datetime\nimport freezegun\nimport pytest\n\n@pytest.mark.parametrize(\"func\", (\"a\", \"b\"))\n@freezegun.freeze_time(datetime.datetime.now())\ndef test_freezegun_crashes(func):\n    print(func)\n\n@pytest.mark.parametrize(\"arg\", (\"a\", \"b\"))\n@freezegun.freeze_time(datetime.datetime.now())\ndef test_freezegun_does_not_crash(arg):\n    print(arg)\n",
+            "path": "/testbed/tests/test_parametrize_func.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_13541400800323881865",
+            "content": "Successfully wrote to /testbed/tests/test_parametrize_func.py",
+            "extra": {
+              "tool_name": "write",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 19021,
+        "completion_tokens": 821,
+        "cached_tokens": 14938,
+        "cost_usd": 0.00372554,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 673,
+          "pi_total_tokens": 19842
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3ce6779d",
+        "pi_parent_id": "86743396",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "pJkba7q6L8j728oP8MGagAQ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 22,
+      "timestamp": "2026-12-11T06:35:18.991Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_7368881778718521621",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && /opt/conda/envs/testbed/bin/pytest tests/test_parametrize_func.py",
+            "timeout": 10
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_7368881778718521621",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.12.11, pytest-8.4.1, pluggy-1.6.0\nrootdir: /testbed\nconfigfile: pyproject.toml\nplugins: cov-6.2.1\ncollected 4 items\n\ntests/test_parametrize_func.py FF..                                      [100%]\n\n=================================== FAILURES ===================================\n__________________________ test_freezegun_crashes[a] ___________________________\n\nargs = (), kwargs = {'func': 'a'}\ntime_factory = <freezegun.api.FrozenDateTimeFactory object at 0x79fb845c26c0>\n\n    @functools.wraps(func)\n    def wrapper(*args: \"P.args\", **kwargs: \"P.kwargs\") -> T:\n        with self as time_factory:\n>           return self._call_with_time_factory(time_factory, func, *args, **kwargs)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           TypeError: _freeze_time._call_with_time_factory() got multiple values for argument 'func'\n\nfreezegun/api.py:945: TypeError\n__________________________ test_freezegun_crashes[b] ___________________________\n\nargs = (), kwargs = {'func': 'b'}\ntime_factory = <freezegun.api.FrozenDateTimeFactory object at 0x79fb840617f0>\n\n    @functools.wraps(func)\n    def wrapper(*args: \"P.args\", **kwargs: \"P.kwargs\") -> T:\n        with self as time_factory:\n>           return self._call_with_time_factory(time_factory, func, *args, **kwargs)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           TypeError: _freeze_time._call_with_time_factory() got multiple values for argument 'func'\n\nfreezegun/api.py:945: TypeError\n=========================== short test summary info ============================\nFAILED tests/test_parametrize_func.py::test_freezegun_crashes[a] - TypeError:...\nFAILED tests/test_parametrize_func.py::test_freezegun_crashes[b] - TypeError:...\n========================= 2 failed, 2 passed in 0.12s ==========================\n\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 19983,
+        "completion_tokens": 63,
+        "cached_tokens": 17130,
+        "cost_usd": 0.0015273,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 18,
+          "pi_total_tokens": 20046
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "ff05b344",
+        "pi_parent_id": "31f5372f",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "p5kba9YMsOKR1Q_NlO6xCg",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 23,
+      "timestamp": "2026-12-11T06:35:20.428Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_8235792748549964114",
+          "function_name": "read",
+          "arguments": {
+            "offset": 918,
+            "limit": 25,
+            "path": "/testbed/freezegun/api.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_8235792748549964114",
+            "content": "def _call_with_time_factory(self, time_factory: Union[StepTickTimeFactory, TickingDateTimeFactory, FrozenDateTimeFactory], func: \"Callable[P, T]\", *args: \"P.args\", **kwargs: \"P.kwargs\") -> T:\n        if self.as_arg and self.as_kwarg:\n            assert False, \"You can't specify both as_arg and as_kwarg at the same time. Pick one.\"\n        if self.as_arg:\n            result = func(time_factory, *args, **kwargs)  # type: ignore\n        if self.as_kwarg:\n            kwargs[self.as_kwarg] = time_factory\n            result = func(*args, **kwargs)\n        else:\n            result = func(*args, **kwargs)\n        return result\n\n    def decorate_generator_function(self, func: \"Callable[P, Iterator[T]]\") -> \"Callable[P, Iterator[T]]\":\n\n        @functools.wraps(func)\n        def wrapper(*args: \"P.args\", **kwargs: \"P.kwargs\") -> Iterator[T]:\n            with self as time_factory:\n                yield from self._call_with_time_factory(time_factory, func, *args, **kwargs)\n\n        return wrapper\n\n    def decorate_callable(self, func: \"Callable[P, T]\") -> \"Callable[P, T]\":\n\n        @functools.wraps(func)\n\n[100 more lines in file. Use offset=943 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 20625,
+        "completion_tokens": 188,
+        "cached_tokens": 17097,
+        "cost_usd": 0.0020413099999999997,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 153,
+          "pi_total_tokens": 20813
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3fae8ad3",
+        "pi_parent_id": "2e93b599",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "qJkba5f_CbfBkdUPkYzosQc",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 24,
+      "timestamp": "2026-12-11T06:35:20.671Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "0436b37a",
+        "pi_parent_id": "b5bd891a",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 223407,
+    "total_completion_tokens": 7617,
+    "total_cached_tokens": 153787,
+    "total_cost_usd": 0.044542109999999996,
+    "total_steps": 24,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 6544,
+      "pi_total_tokens": 231024
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+    "schema_version": 1,
+    "id": "87b39ee4-06a3-4ff6-80e6-d071f8568f9d",
+    "task_name": "swe-rebench/spulec__freezegun-582",
+    "trial_name": "spulec__freezegun-582__hzpjS8G",
+    "trial_uri": "file:///C:/Users/PC/Desktop/trp1%20challenge/routed-harness/practice/jobs/B-practice-1/spulec__freezegun-582__hzpjS8G",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "spulec__freezegun-582",
+        "ref": "sha256:ee622fb7b1cf723b43a00ac525512ae9ab194d8181a8b8b60678786b0df96c93"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "c759d743f5792d4e640441ac37c1080b987f9c2d85df945fed03d502b267c03f",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/spulec__freezegun-582",
+            "ref": "sha256:ee622fb7b1cf723b43a00ac525512ae9ab194d8181a8b8b60678786b0df96c93",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "spulec__freezegun-582__hzpjS8G",
+        "trials_dir": "practice\\jobs\\B-practice-1",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "pi_route_agent:PiKeys",
+            "model_name": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "28727a96-bffa-422e-9727-f1800f020291",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "provider": null
+        }
+    },
+    "agent_result": null,
+    "verifier_result": null,
+    "verifier_environment_mode": "shared",
+    "exception_info": {
+        "exception_type": "EnvironmentStartTimeoutError",
+        "exception_message": "Environment start timed out after 1800.0 seconds",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\PC\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"C:\\Users\\PC\\Desktop\\trp1 challenge\\routed-harness\\.venv\\Lib\\site-packages\\harbor\\environments\\docker\\docker.py\", line 1108, in start\n    await self._run_docker_compose_command([\"build\"])\n  File \"C:\\Users\\PC\\Desktop\\trp1 challenge\\routed-harness\\.venv\\Lib\\site-packages\\harbor\\environments\\docker\\docker.py\", line 801, in _run_docker_compose_command\n    result = await self._collect_buffered_output(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\PC\\Desktop\\trp1 challenge\\routed-harness\\.venv\\Lib\\site-packages\\harbor\\environments\\docker\\docker.py\", line 831, in _collect_buffered_output\n    stdout_bytes, stderr_bytes = await process.communicate(input=stdin_data)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\PC\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\subprocess.py\", line 201, in communicate\n    stdin, stdout, stderr = await tasks.gather(stdin, stdout, stderr)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\PC\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\subprocess.py\", line 181, in _read_stream\n    output = await stream.read()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\PC\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\streams.py\", line 706, in read\n    block = await self.read(self._limit)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\PC\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\streams.py\", line 713, in read\n    await self._wait_for_data('read')\n  File \"C:\\Users\\PC\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\streams.py\", line 545, in _wait_for_data\n    await self._waiter\nasyncio.exceptions.CancelledError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\PC\\Desktop\\trp1 challenge\\routed-harness\\.venv\\Lib\\site-packages\\harbor\\trial\\trial.py\", line 1901, in _start_agent_environment\n    await asyncio.wait_for(\n  File \"C:\\Users\\PC\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\tasks.py\", line 519, in wait_for\n    async with timeouts.timeout(timeout):\n               ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\PC\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\timeouts.py\", line 115, in __aexit__\n    raise TimeoutError from exc_val\nTimeoutError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\PC\\Desktop\\trp1 challenge\\routed-harness\\.venv\\Lib\\site-packages\\harbor\\trial\\trial.py\", line 614, in run\n    await self._prepare()\n  File \"C:\\Users\\PC\\Desktop\\trp1 challenge\\routed-harness\\.venv\\Lib\\site-packages\\harbor\\trial\\trial.py\", line 657, in _prepare\n    await self._setup_agent_environment()\n  File \"C:\\Users\\PC\\Desktop\\trp1 challenge\\routed-harness\\.venv\\Lib\\site-packages\\harbor\\trial\\trial.py\", line 1895, in _setup_agent_environment\n    await self._start_agent_environment()\n  File \"C:\\Users\\PC\\Desktop\\trp1 challenge\\routed-harness\\.venv\\Lib\\site-packages\\harbor\\trial\\trial.py\", line 1908, in _start_agent_environment\n    raise EnvironmentStartTimeoutError(\nharbor.trial.errors.EnvironmentStartTimeoutError: Environment start timed out after 1800.0 seconds\n",
+        "occurred_at": "2026-12-10T17:57:47.963014Z",
+        "policy": {
+            "should_retry": true,
+            "should_grade": false,
+            "has_valid_reward": false
+        }
+    },
+    "started_at": "2026-12-10T17:25:38.200354Z",
+    "finished_at": "2026-12-10T17:57:48.924521Z",
+    "environment_setup": {
+        "started_at": "2026-12-10T17:25:38.901487Z",
+        "finished_at": "2026-12-10T17:57:47.953427Z"
+    },
+    "agent_setup": null,
+    "agent_execution": null,
+    "verifier": null,
+    "step_results": null,
+    "reward_valid": false
+}

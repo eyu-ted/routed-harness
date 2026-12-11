@@ -1,0 +1,79 @@
+{
+ "configs": {
+  "B": {
+   "tasks": 1,
+   "passed": 1,
+   "paid_usd": 0.0,
+   "list_cost_usd_total": {
+    "uncached_input": 0.002027,
+    "cached_input": 0.002556,
+    "output": 0.000999,
+    "total": 0.005582
+   },
+   "list_cost_usd_per_passed_task": {
+    "uncached_input": 0.002027,
+    "cached_input": 0.002556,
+    "output": 0.000999,
+    "total": 0.005582
+   },
+   "cache_hit_rate": 0.8631,
+   "median_latency_ms_per_call": 1477,
+   "wall_clock_s_per_task_median": 171.447109,
+   "wall_clock_s_total": 171.4,
+   "switches_model": 0,
+   "switches_effort_only": 0,
+   "delegations": 0,
+   "calls": 33,
+   "calls_per_task_mean": 33.0,
+   "error_calls": 0,
+   "calls_by_model": {
+    "nvidia/nemotron-3.5-lightning-30b-a3b": 33
+   },
+   "trials_ended_in_error": 0,
+   "trials_with_harbor_exception": 0,
+   "unpriced_models": []
+  }
+ },
+ "trials": [
+  {
+   "config": "B",
+   "task": "spulec__freezegun-582",
+   "trial": "spulec__freezegun-582__Qf4a7uV",
+   "passed": true,
+   "reward": 1.0,
+   "exception": null,
+   "ended_in_error": false,
+   "agent_seconds": 171.447109,
+   "calls": 33,
+   "calls_level1": 33,
+   "calls_level2": 0,
+   "error_calls": 0,
+   "calls_by_model": {
+    "nvidia/nemotron-3.5-lightning-30b-a3b": 33
+   },
+   "tokens": {
+    "uncached_input": 40547,
+    "cached_input": 255552,
+    "output": 6244
+   },
+   "cache_hit_rate": 0.8631,
+   "list_cost_usd": {
+    "uncached_input": 0.00202735,
+    "cached_input": 0.00255552,
+    "output": 0.00099904,
+    "total": 0.00558191
+   },
+   "unpriced_models": [],
+   "median_latency_ms": 1477,
+   "switches": {
+    "model": 0,
+    "effort_only": 0
+   },
+   "delegations": 0,
+   "sessions": 1,
+   "plugin_loaded": null,
+   "trace_delegations": null,
+   "receipt_check": null
+  }
+ ]
+}

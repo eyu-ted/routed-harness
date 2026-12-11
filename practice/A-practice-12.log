@@ -1,0 +1,23 @@
+LiteLLM could not resolve model 'google/gemini-3.5-flash-lite'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+LiteLLM could not resolve model 'google/gemini-3.5-flash-lite'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+  2/2 Mean: 0.000 ---------------------------------------- 0:03:18 0:00:00
+swe-rebench/swe-rebench-leaderboard • pi • google/gemini-3.5-flash-lite
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      2 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 0.0    │     2 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 3m 18s
+Results written to practice\jobs\A-practice-12\result.json
+Inspect results by running `harbor view practice\jobs`
+Share results by running `harbor upload practice\jobs\A-practice-12`
+
+job dir: practice/jobs/A-practice-12

@@ -1,0 +1,23 @@
+LiteLLM could not resolve model 'pi-route/auto'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+LiteLLM could not resolve model 'pi-route/auto'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+  1/1 Mean: 1.000 ---------------------------------------- 0:05:58 0:00:00
+swe-rebench/swe-rebench-leaderboard • pi • pi-route/auto
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 5m 58s
+Results written to practice\jobs\best-practice-1\result.json
+Inspect results by running `harbor view practice\jobs`
+Share results by running `harbor upload practice\jobs\best-practice-1`
+
+job dir: practice/jobs/best-practice-1

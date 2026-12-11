@@ -1,0 +1,1187 @@
+Updated 1 path from db72804
+============================= test session starts ==============================
+collecting ... collected 165 items
+
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[str] PASSED [  0%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[None] PASSED [  1%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[ModuleType] PASSED [  1%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[FunctionType] PASSED [  2%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[CodeType] PASSED [  3%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[CoroutineType] PASSED [  3%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Any] PASSED [  4%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[AnyStr] PASSED [  4%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Dict] PASSED [  5%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Dict_parametrized] PASSED [  6%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Dict_typevar] PASSED [  6%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Tuple] PASSED [  7%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Tuple_parametrized] PASSED [  7%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Union] PASSED [  8%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Callable] PASSED [  9%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Callable_returntype] PASSED [  9%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Callable_all_types] PASSED [ 10%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[collections.abc.Callable_all_types] PASSED [ 10%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Pattern] PASSED [ 11%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Pattern_parametrized] PASSED [ 12%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Match] PASSED [ 12%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Match_parametrized] PASSED [ 13%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[IO] PASSED [ 13%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[W] PASSED  [ 14%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[P] PASSED  [ 15%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[P_args] PASSED [ 15%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[P_kwargs] PASSED [ 16%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Metaclass] PASSED [ 16%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Slotted] PASSED [ 17%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[A] PASSED  [ 18%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[B] PASSED  [ 18%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[C] PASSED  [ 19%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[D] PASSED  [ 20%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[E] PASSED  [ 20%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[E_parametrized] PASSED [ 21%]
+tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Inner] PASSED [ 21%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[str] ERROR [ 22%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[int] ERROR [ 23%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[StringIO] ERROR [ 23%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[EllipsisType] ERROR [ 24%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[FunctionType] ERROR [ 24%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[FrameType] ERROR [ 25%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[ModuleType] ERROR [ 26%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[NotImplementedType] ERROR [ 26%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[TracebackType] ERROR [ 27%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[type None] ERROR [ 27%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[type] ERROR [ 28%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[abc-Callable] ERROR [ 29%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[typing-Type] ERROR [ 29%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[typing-A] ERROR [ 30%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Any] ERROR [ 30%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[AnyStr] ERROR [ 31%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Generic] ERROR [ 32%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Mapping] ERROR [ 32%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Mapping-T-int] ERROR [ 33%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Mapping-T-int-contra] ERROR [ 33%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Mapping-T-int-co] ERROR [ 34%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Mapping-str-bool] ERROR [ 35%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Dict] ERROR [ 35%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Dict-T-int] ERROR [ 36%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Dict-T-int-contra] ERROR [ 36%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Dict-T-int-co] ERROR [ 37%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Dict-str-bool] ERROR [ 38%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Tuple] ERROR [ 38%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Tuple-str-bool] ERROR [ 39%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Tuple-int-int-int] ERROR [ 40%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Tuple-str-Ellipsis] ERROR [ 40%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Union] ERROR [ 41%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[UnionType] ERROR [ 41%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Union-str-bool] ERROR [ 42%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Union-str-bool-None] ERROR [ 43%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Union-str-Any] ERROR [ 43%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Optional-str] ERROR [ 44%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Optional-str-None] ERROR [ 44%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[typevar union bar uniontype] ERROR [ 45%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Optional-Union-str-bool] ERROR [ 46%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[RecList] ERROR [ 46%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[MutualRecA] ERROR [ 47%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Callable] ERROR [ 47%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Callable-Ellipsis-int] ERROR [ 48%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Callable-int-int] ERROR [ 49%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Callable-int-str-bool0] ERROR [ 49%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Callable-int-str] ERROR [ 50%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Callable-T-T] ERROR [ 50%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Callable-int-str-bool1] ERROR [ 51%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Pattern] ERROR [ 52%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Pattern-str] ERROR [ 52%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[IO] ERROR [ 53%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[IO-str] ERROR [ 53%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Metaclass] ERROR [ 54%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[A] ERROR  [ 55%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[B] ERROR  [ 55%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[B-int] ERROR [ 56%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[C] ERROR  [ 56%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[D] ERROR  [ 57%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[E] ERROR  [ 58%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[E-int] ERROR [ 58%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[W] ERROR  [ 59%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[T] ERROR  [ 60%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[U-co] ERROR [ 60%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[V-contra] ERROR [ 61%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[X] ERROR  [ 61%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Y] ERROR  [ 62%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Z] ERROR  [ 63%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[S] ERROR  [ 63%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[P] ERROR  [ 64%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[P_co] ERROR [ 64%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[P-contra] ERROR [ 65%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[P-bound] ERROR [ 66%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Tuple-p] ERROR [ 66%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Tuple-p-int] ERROR [ 67%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Tuple-p-int-int] ERROR [ 67%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Tuple-p-Ellipsis] ERROR [ 68%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Annotated-metadata] ERROR [ 69%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Required] ERROR [ 69%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation[NotRequired] ERROR [ 70%]
+tests/test_sphinx_autodoc_typehints.py::test_always_use_bars_union[int | float-:py:class:`int` | :py:class:`float`] PASSED [ 70%]
+tests/test_sphinx_autodoc_typehints.py::test_always_use_bars_union[int | float | None-:py:class:`int` | :py:class:`float` | :py:obj:`None`] PASSED [ 71%]
+tests/test_sphinx_autodoc_typehints.py::test_always_use_bars_union[Union[int, float]-:py:class:`int` | :py:class:`float`] PASSED [ 72%]
+tests/test_sphinx_autodoc_typehints.py::test_always_use_bars_union[Union[int, float, None]-:py:class:`int` | :py:class:`float` | :py:obj:`None`] PASSED [ 72%]
+tests/test_sphinx_autodoc_typehints.py::test_always_use_bars_union[Optional[int | float]-:py:class:`int` | :py:class:`float` | :py:obj:`None`] PASSED [ 73%]
+tests/test_sphinx_autodoc_typehints.py::test_always_use_bars_union[Optional[Union[int, float]]-:py:class:`int` | :py:class:`float` | :py:obj:`None`] PASSED [ 73%]
+tests/test_sphinx_autodoc_typehints.py::test_always_use_bars_union[Union[int | float, str]-:py:class:`int` | :py:class:`float` | :py:class:`str`] PASSED [ 74%]
+tests/test_sphinx_autodoc_typehints.py::test_always_use_bars_union[Union[int, float] | str-:py:class:`int` | :py:class:`float` | :py:class:`str`] PASSED [ 75%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation_both_libs[ClassVar-typing] PASSED [ 75%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation_both_libs[ClassVar-typing_extensions] PASSED [ 76%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation_both_libs[NoReturn-typing] PASSED [ 76%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation_both_libs[NoReturn-typing_extensions] PASSED [ 77%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation_both_libs[Literal-typing] PASSED [ 78%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation_both_libs[Literal-typing_extensions] PASSED [ 78%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation_both_libs[Type-none-typing] PASSED [ 79%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation_both_libs[Type-none-typing_extensions] PASSED [ 80%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation_both_libs[Type-A-typing] PASSED [ 80%]
+tests/test_sphinx_autodoc_typehints.py::test_format_annotation_both_libs[Type-A-typing_extensions] PASSED [ 81%]
+tests/test_sphinx_autodoc_typehints.py::test_process_docstring_slot_wrapper PASSED [ 81%]
+tests/test_sphinx_autodoc_typehints.py::test_process_docstring_wrapper_loop FAILED [ 82%]
+tests/test_sphinx_autodoc_typehints.py::test_process_signature_wrapper_loop PASSED [ 83%]
+tests/test_sphinx_autodoc_typehints.py::test_always_document_param_types[doc_param_type] PASSED [ 83%]
+tests/test_sphinx_autodoc_typehints.py::test_always_document_param_types[no_doc_param_type] PASSED [ 84%]
+tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_future_annotations PASSED [ 84%]
+tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_default_role PASSED [ 85%]
+tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_defaults[None-("int") -- bar] PASSED [ 86%]
+tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_defaults[comma-("int", default: "1") -- bar] PASSED [ 86%]
+tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_defaults[braces-("int" (default: "1")) -- bar] PASSED [ 87%]
+tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_defaults[braces-after-("int") -- bar (default: "1")] PASSED [ 87%]
+tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_defaults[comma-after-expected4] PASSED [ 88%]
+tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_formatter[None-expected0] PASSED [ 89%]
+tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_formatter[<lambda>-expected1] PASSED [ 89%]
+tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_formatter[some string-expected2] PASSED [ 90%]
+tests/test_sphinx_autodoc_typehints.py::test_normalize_source_lines_async_def PASSED [ 90%]
+tests/test_sphinx_autodoc_typehints.py::test_normalize_source_lines_def_starting_decorator_parameter PASSED [ 91%]
+tests/test_sphinx_autodoc_typehints.py::test_default_no_signature[cmp_to_key] PASSED [ 92%]
+tests/test_sphinx_autodoc_typehints.py::test_default_no_signature[1] PASSED [ 92%]
+tests/test_sphinx_autodoc_typehints.py::test_bound_class_method[from_magic] PASSED [ 93%]
+tests/test_sphinx_autodoc_typehints.py::test_bound_class_method[method] PASSED [ 93%]
+tests/test_sphinx_autodoc_typehints.py::test_syntax_error_backfill PASSED [ 94%]
+tests/test_sphinx_autodoc_typehints.py::test_resolve_typing_guard_imports PASSED [ 95%]
+tests/test_sphinx_autodoc_typehints.py::test_resolve_typing_guard_attrs_imports PASSED [ 95%]
+tests/test_sphinx_autodoc_typehints.py::test_no_source_code_type_guard PASSED [ 96%]
+tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_formatter_no_use_rtype PASSED [ 96%]
+tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_with_use_signature PASSED [ 97%]
+tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_with_use_signature_return PASSED [ 98%]
+tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_with_use_signature_and_return PASSED [ 98%]
+tests/test_sphinx_autodoc_typehints.py::test_default_annotation_without_typehints PASSED [ 99%]
+tests/test_sphinx_autodoc_typehints.py::test_wrong_module_path PASSED    [100%]
+
+==================================== ERRORS ====================================
+________________ ERROR at setup of test_format_annotation[str] _________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+________________ ERROR at setup of test_format_annotation[int] _________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+______________ ERROR at setup of test_format_annotation[StringIO] ______________
+E   AttributeError: 'Config' object has no attribute 'cache'
+____________ ERROR at setup of test_format_annotation[EllipsisType] ____________
+E   AttributeError: 'Config' object has no attribute 'cache'
+____________ ERROR at setup of test_format_annotation[FunctionType] ____________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_____________ ERROR at setup of test_format_annotation[FrameType] ______________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_____________ ERROR at setup of test_format_annotation[ModuleType] _____________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_________ ERROR at setup of test_format_annotation[NotImplementedType] _________
+E   AttributeError: 'Config' object has no attribute 'cache'
+___________ ERROR at setup of test_format_annotation[TracebackType] ____________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_____________ ERROR at setup of test_format_annotation[type None] ______________
+E   AttributeError: 'Config' object has no attribute 'cache'
+________________ ERROR at setup of test_format_annotation[type] ________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+____________ ERROR at setup of test_format_annotation[abc-Callable] ____________
+E   AttributeError: 'Config' object has no attribute 'cache'
+____________ ERROR at setup of test_format_annotation[typing-Type] _____________
+E   AttributeError: 'Config' object has no attribute 'cache'
+______________ ERROR at setup of test_format_annotation[typing-A] ______________
+E   AttributeError: 'Config' object has no attribute 'cache'
+________________ ERROR at setup of test_format_annotation[Any] _________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_______________ ERROR at setup of test_format_annotation[AnyStr] _______________
+E   AttributeError: 'Config' object has no attribute 'cache'
+______________ ERROR at setup of test_format_annotation[Generic] _______________
+E   AttributeError: 'Config' object has no attribute 'cache'
+______________ ERROR at setup of test_format_annotation[Mapping] _______________
+E   AttributeError: 'Config' object has no attribute 'cache'
+___________ ERROR at setup of test_format_annotation[Mapping-T-int] ____________
+E   AttributeError: 'Config' object has no attribute 'cache'
+________ ERROR at setup of test_format_annotation[Mapping-T-int-contra] ________
+E   AttributeError: 'Config' object has no attribute 'cache'
+__________ ERROR at setup of test_format_annotation[Mapping-T-int-co] __________
+E   AttributeError: 'Config' object has no attribute 'cache'
+__________ ERROR at setup of test_format_annotation[Mapping-str-bool] __________
+E   AttributeError: 'Config' object has no attribute 'cache'
+________________ ERROR at setup of test_format_annotation[Dict] ________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_____________ ERROR at setup of test_format_annotation[Dict-T-int] _____________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_________ ERROR at setup of test_format_annotation[Dict-T-int-contra] __________
+E   AttributeError: 'Config' object has no attribute 'cache'
+___________ ERROR at setup of test_format_annotation[Dict-T-int-co] ____________
+E   AttributeError: 'Config' object has no attribute 'cache'
+___________ ERROR at setup of test_format_annotation[Dict-str-bool] ____________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_______________ ERROR at setup of test_format_annotation[Tuple] ________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+___________ ERROR at setup of test_format_annotation[Tuple-str-bool] ___________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_________ ERROR at setup of test_format_annotation[Tuple-int-int-int] __________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_________ ERROR at setup of test_format_annotation[Tuple-str-Ellipsis] _________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_______________ ERROR at setup of test_format_annotation[Union] ________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_____________ ERROR at setup of test_format_annotation[UnionType] ______________
+E   AttributeError: 'Config' object has no attribute 'cache'
+___________ ERROR at setup of test_format_annotation[Union-str-bool] ___________
+E   AttributeError: 'Config' object has no attribute 'cache'
+________ ERROR at setup of test_format_annotation[Union-str-bool-None] _________
+E   AttributeError: 'Config' object has no attribute 'cache'
+___________ ERROR at setup of test_format_annotation[Union-str-Any] ____________
+E   AttributeError: 'Config' object has no attribute 'cache'
+____________ ERROR at setup of test_format_annotation[Optional-str] ____________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_________ ERROR at setup of test_format_annotation[Optional-str-None] __________
+E   AttributeError: 'Config' object has no attribute 'cache'
+____ ERROR at setup of test_format_annotation[typevar union bar uniontype] _____
+E   AttributeError: 'Config' object has no attribute 'cache'
+______ ERROR at setup of test_format_annotation[Optional-Union-str-bool] _______
+E   AttributeError: 'Config' object has no attribute 'cache'
+______________ ERROR at setup of test_format_annotation[RecList] _______________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_____________ ERROR at setup of test_format_annotation[MutualRecA] _____________
+E   AttributeError: 'Config' object has no attribute 'cache'
+______________ ERROR at setup of test_format_annotation[Callable] ______________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_______ ERROR at setup of test_format_annotation[Callable-Ellipsis-int] ________
+E   AttributeError: 'Config' object has no attribute 'cache'
+__________ ERROR at setup of test_format_annotation[Callable-int-int] __________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_______ ERROR at setup of test_format_annotation[Callable-int-str-bool0] _______
+E   AttributeError: 'Config' object has no attribute 'cache'
+__________ ERROR at setup of test_format_annotation[Callable-int-str] __________
+E   AttributeError: 'Config' object has no attribute 'cache'
+____________ ERROR at setup of test_format_annotation[Callable-T-T] ____________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_______ ERROR at setup of test_format_annotation[Callable-int-str-bool1] _______
+E   AttributeError: 'Config' object has no attribute 'cache'
+______________ ERROR at setup of test_format_annotation[Pattern] _______________
+E   AttributeError: 'Config' object has no attribute 'cache'
+____________ ERROR at setup of test_format_annotation[Pattern-str] _____________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_________________ ERROR at setup of test_format_annotation[IO] _________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_______________ ERROR at setup of test_format_annotation[IO-str] _______________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_____________ ERROR at setup of test_format_annotation[Metaclass] ______________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_________________ ERROR at setup of test_format_annotation[A] __________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_________________ ERROR at setup of test_format_annotation[B] __________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_______________ ERROR at setup of test_format_annotation[B-int] ________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_________________ ERROR at setup of test_format_annotation[C] __________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_________________ ERROR at setup of test_format_annotation[D] __________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_________________ ERROR at setup of test_format_annotation[E] __________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_______________ ERROR at setup of test_format_annotation[E-int] ________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_________________ ERROR at setup of test_format_annotation[W] __________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_________________ ERROR at setup of test_format_annotation[T] __________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+________________ ERROR at setup of test_format_annotation[U-co] ________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+______________ ERROR at setup of test_format_annotation[V-contra] ______________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_________________ ERROR at setup of test_format_annotation[X] __________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_________________ ERROR at setup of test_format_annotation[Y] __________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_________________ ERROR at setup of test_format_annotation[Z] __________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_________________ ERROR at setup of test_format_annotation[S] __________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_________________ ERROR at setup of test_format_annotation[P] __________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+________________ ERROR at setup of test_format_annotation[P_co] ________________
+E   AttributeError: 'Config' object has no attribute 'cache'
+______________ ERROR at setup of test_format_annotation[P-contra] ______________
+E   AttributeError: 'Config' object has no attribute 'cache'
+______________ ERROR at setup of test_format_annotation[P-bound] _______________
+E   AttributeError: 'Config' object has no attribute 'cache'
+______________ ERROR at setup of test_format_annotation[Tuple-p] _______________
+E   AttributeError: 'Config' object has no attribute 'cache'
+____________ ERROR at setup of test_format_annotation[Tuple-p-int] _____________
+E   AttributeError: 'Config' object has no attribute 'cache'
+__________ ERROR at setup of test_format_annotation[Tuple-p-int-int] ___________
+E   AttributeError: 'Config' object has no attribute 'cache'
+__________ ERROR at setup of test_format_annotation[Tuple-p-Ellipsis] __________
+E   AttributeError: 'Config' object has no attribute 'cache'
+_________ ERROR at setup of test_format_annotation[Annotated-metadata] _________
+E   AttributeError: 'Config' object has no attribute 'cache'
+______________ ERROR at setup of test_format_annotation[Required] ______________
+E   AttributeError: 'Config' object has no attribute 'cache'
+____________ ERROR at setup of test_format_annotation[NotRequired] _____________
+E   AttributeError: 'Config' object has no attribute 'cache'
+=================================== FAILURES ===================================
+E   AttributeError: Mock object has no attribute 'typehints_document_rtype'
+/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py:660: AttributeError: Mock object has no attribute 'typehints_document_rtype'
+=============================== warnings summary ===============================
+tests/test_sphinx_autodoc_typehints.py: 376 warnings
+  /opt/conda/envs/testbed/lib/python3.12/site-packages/sphinx/ext/napoleon/docstring.py:361: RemovedInSphinx11Warning: The mapping interface for autodoc options objects is deprecated, and will be removed in Sphinx 11. Use attribute access instead.
+    if options:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: text
+# srcdir: /tmp/pytest-of-root/pytest-23/dummy
+# outdir: /tmp/pytest-of-root/pytest-23/dummy/_build/text
+# status: 
+[01mRunning Sphinx v9.1.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [text]: [39;49;00mtargets for 6 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 1 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[100%] [35mindex[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[100%] [32mindex[39;49;00m
+
+[01mbuild succeeded.[39;49;00m
+
+The text files are in ../tmp/pytest-of-root/pytest-23/dummy/_build/text.
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: text
+# srcdir: /tmp/pytest-of-root/pytest-23/dummy
+# outdir: /tmp/pytest-of-root/pytest-23/dummy/_build/text
+# status: 
+[01mRunning Sphinx v9.1.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [text]: [39;49;00mtargets for 6 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 1 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[100%] [35mindex[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[100%] [32mindex[39;49;00m
+
+[01mbuild succeeded.[39;49;00m
+
+The text files are in ../tmp/pytest-of-root/pytest-23/dummy/_build/text.
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: text
+# srcdir: /tmp/pytest-of-root/pytest-23/dummy
+# outdir: /tmp/pytest-of-root/pytest-23/dummy/_build/text
+# status: 
+[01mRunning Sphinx v9.1.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [text]: [39;49;00mtargets for 6 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 17%] [35mfuture_annotations[39;49;00m
+[01mreading sources... [39;49;00m[ 33%] [35msimple[39;49;00m
+[01mreading sources... [39;49;00m[ 50%] [35msimple_default_role[39;49;00m
+[01mreading sources... [39;49;00m[ 67%] [35msimple_no_use_rtype[39;49;00m
+[01mreading sources... [39;49;00m[ 83%] [35mwithout_complete_typehints[39;49;00m
+[01mreading sources... [39;49;00m[100%] [35mwrong_module_path[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[ 17%] [32mfuture_annotations[39;49;00m
+[01mwriting output... [39;49;00m[ 33%] [32msimple[39;49;00m
+[01mwriting output... [39;49;00m[ 50%] [32msimple_default_role[39;49;00m
+[01mwriting output... [39;49;00m[ 67%] [32msimple_no_use_rtype[39;49;00m
+[01mwriting output... [39;49;00m[ 83%] [32mwithout_complete_typehints[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mwrong_module_path[39;49;00m
+
+[01mbuild succeeded.[39;49;00m
+
+The text files are in ../tmp/pytest-of-root/pytest-23/dummy/_build/text.
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: pseudoxml
+# srcdir: /tmp/pytest-of-root/pytest-23/dummy
+# outdir: /tmp/pytest-of-root/pytest-23/dummy/_build/pseudoxml
+# status: 
+[01mRunning Sphinx v9.1.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [pseudoxml]: [39;49;00mtargets for 6 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 17%] [35mfuture_annotations[39;49;00m
+[01mreading sources... [39;49;00m[ 33%] [35msimple[39;49;00m
+[01mreading sources... [39;49;00m[ 50%] [35msimple_default_role[39;49;00m
+[01mreading sources... [39;49;00m[ 67%] [35msimple_no_use_rtype[39;49;00m
+[01mreading sources... [39;49;00m[ 83%] [35mwithout_complete_typehints[39;49;00m
+[01mreading sources... [39;49;00m[100%] [35mwrong_module_path[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[ 17%] [32mfuture_annotations[39;49;00m
+[01mwriting output... [39;49;00m[ 33%] [32msimple[39;49;00m
+[01mwriting output... [39;49;00m[ 50%] [32msimple_default_role[39;49;00m
+[01mwriting output... [39;49;00m[ 67%] [32msimple_no_use_rtype[39;49;00m
+[01mwriting output... [39;49;00m[ 83%] [32mwithout_complete_typehints[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mwrong_module_path[39;49;00m
+
+[01mbuild succeeded.[39;49;00m
+
+The pseudo-XML files are in ../tmp/pytest-of-root/pytest-23/dummy/_build/pseudoxml.
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: text
+# srcdir: /tmp/pytest-of-root/pytest-23/dummy
+# outdir: /tmp/pytest-of-root/pytest-23/dummy/_build/text
+# status: 
+[01mRunning Sphinx v9.1.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [text]: [39;49;00mtargets for 6 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 17%] [35mfuture_annotations[39;49;00m
+[01mreading sources... [39;49;00m[ 33%] [35msimple[39;49;00m
+[01mreading sources... [39;49;00m[ 50%] [35msimple_default_role[39;49;00m
+[01mreading sources... [39;49;00m[ 67%] [35msimple_no_use_rtype[39;49;00m
+[01mreading sources... [39;49;00m[ 83%] [35mwithout_complete_typehints[39;49;00m
+[01mreading sources... [39;49;00m[100%] [35mwrong_module_path[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[ 17%] [32mfuture_annotations[39;49;00m
+[01mwriting output... [39;49;00m[ 33%] [32msimple[39;49;00m
+[01mwriting output... [39;49;00m[ 50%] [32msimple_default_role[39;49;00m
+[01mwriting output... [39;49;00m[ 67%] [32msimple_no_use_rtype[39;49;00m
+[01mwriting output... [39;49;00m[ 83%] [32mwithout_complete_typehints[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mwrong_module_path[39;49;00m
+
+[01mbuild succeeded.[39;49;00m
+
+The text files are in ../tmp/pytest-of-root/pytest-23/dummy/_build/text.
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: text
+# srcdir: /tmp/pytest-of-root/pytest-23/dummy
+# outdir: /tmp/pytest-of-root/pytest-23/dummy/_build/text
+# status: 
+[01mRunning Sphinx v9.1.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [text]: [39;49;00mtargets for 6 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 17%] [35mfuture_annotations[39;49;00m
+[01mreading sources... [39;49;00m[ 33%] [35msimple[39;49;00m
+[01mreading sources... [39;49;00m[ 50%] [35msimple_default_role[39;49;00m
+[01mreading sources... [39;49;00m[ 67%] [35msimple_no_use_rtype[39;49;00m
+[01mreading sources... [39;49;00m[ 83%] [35mwithout_complete_typehints[39;49;00m
+[01mreading sources... [39;49;00m[100%] [35mwrong_module_path[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[ 17%] [32mfuture_annotations[39;49;00m
+[01mwriting output... [39;49;00m[ 33%] [32msimple[39;49;00m
+[01mwriting output... [39;49;00m[ 50%] [32msimple_default_role[39;49;00m
+[01mwriting output... [39;49;00m[ 67%] [32msimple_no_use_rtype[39;49;00m
+[01mwriting output... [39;49;00m[ 83%] [32mwithout_complete_typehints[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mwrong_module_path[39;49;00m
+
+[01mbuild succeeded.[39;49;00m
+
+The text files are in ../tmp/pytest-of-root/pytest-23/dummy/_build/text.
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: text
+# srcdir: /tmp/pytest-of-root/pytest-23/dummy
+# outdir: /tmp/pytest-of-root/pytest-23/dummy/_build/text
+# status: 
+[01mRunning Sphinx v9.1.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [text]: [39;49;00mtargets for 6 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 17%] [35mfuture_annotations[39;49;00m
+[01mreading sources... [39;49;00m[ 33%] [35msimple[39;49;00m
+[01mreading sources... [39;49;00m[ 50%] [35msimple_default_role[39;49;00m
+[01mreading sources... [39;49;00m[ 67%] [35msimple_no_use_rtype[39;49;00m
+[01mreading sources... [39;49;00m[ 83%] [35mwithout_complete_typehints[39;49;00m
+[01mreading sources... [39;49;00m[100%] [35mwrong_module_path[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[ 17%] [32mfuture_annotations[39;49;00m
+[01mwriting output... [39;49;00m[ 33%] [32msimple[39;49;00m
+[01mwriting output... [39;49;00m[ 50%] [32msimple_default_role[39;49;00m
+[01mwriting output... [39;49;00m[ 67%] [32msimple_no_use_rtype[39;49;00m
+[01mwriting output... [39;49;00m[ 83%] [32mwithout_complete_typehints[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mwrong_module_path[39;49;00m
+
+[01mbuild succeeded.[39;49;00m
+
+The text files are in ../tmp/pytest-of-root/pytest-23/dummy/_build/text.
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: text
+# srcdir: /tmp/pytest-of-root/pytest-23/dummy
+# outdir: /tmp/pytest-of-root/pytest-23/dummy/_build/text
+# status: 
+[01mRunning Sphinx v9.1.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [text]: [39;49;00mtargets for 6 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 17%] [35mfuture_annotations[39;49;00m
+[01mreading sources... [39;49;00m[ 33%] [35msimple[39;49;00m
+[01mreading sources... [39;49;00m[ 50%] [35msimple_default_role[39;49;00m
+[01mreading sources... [39;49;00m[ 67%] [35msimple_no_use_rtype[39;49;00m
+[01mreading sources... [39;49;00m[ 83%] [35mwithout_complete_typehints[39;49;00m
+[01mreading sources... [39;49;00m[100%] [35mwrong_module_path[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[ 17%] [32mfuture_annotations[39;49;00m
+[01mwriting output... [39;49;00m[ 33%] [32msimple[39;49;00m
+[01mwriting output... [39;49;00m[ 50%] [32msimple_default_role[39;49;00m
+[01mwriting output... [39;49;00m[ 67%] [32msimple_no_use_rtype[39;49;00m
+[01mwriting output... [39;49;00m[ 83%] [32mwithout_complete_typehints[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mwrong_module_path[39;49;00m
+
+[01mbuild succeeded.[39;49;00m
+
+The text files are in ../tmp/pytest-of-root/pytest-23/dummy/_build/text.
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: text
+# srcdir: /tmp/pytest-of-root/pytest-23/dummy
+# outdir: /tmp/pytest-of-root/pytest-23/dummy/_build/text
+# status: 
+[01mRunning Sphinx v9.1.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [text]: [39;49;00mtargets for 6 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: text
+# srcdir: /tmp/pytest-of-root/pytest-23/dummy
+# outdir: /tmp/pytest-of-root/pytest-23/dummy/_build/text
+# status: 
+[01mRunning Sphinx v9.1.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [text]: [39;49;00mtargets for 6 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 17%] [35mfuture_annotations[39;49;00m
+[01mreading sources... [39;49;00m[ 33%] [35msimple[39;49;00m
+[01mreading sources... [39;49;00m[ 50%] [35msimple_default_role[39;49;00m
+[01mreading sources... [39;49;00m[ 67%] [35msimple_no_use_rtype[39;49;00m
+[01mreading sources... [39;49;00m[ 83%] [35mwithout_complete_typehints[39;49;00m
+[01mreading sources... [39;49;00m[100%] [35mwrong_module_path[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[ 17%] [32mfuture_annotations[39;49;00m
+[01mwriting output... [39;49;00m[ 33%] [32msimple[39;49;00m
+[01mwriting output... [39;49;00m[ 50%] [32msimple_default_role[39;49;00m
+[01mwriting output... [39;49;00m[ 67%] [32msimple_no_use_rtype[39;49;00m
+[01mwriting output... [39;49;00m[ 83%] [32mwithout_complete_typehints[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mwrong_module_path[39;49;00m
+
+[01mbuild succeeded.[39;49;00m
+
+The text files are in ../tmp/pytest-of-root/pytest-23/dummy/_build/text.
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: text
+# srcdir: /tmp/pytest-of-root/pytest-23/dummy
+# outdir: /tmp/pytest-of-root/pytest-23/dummy/_build/text
+# status: 
+[01mRunning Sphinx v9.1.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [text]: [39;49;00mtargets for 6 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 17%] [35mfuture_annotations[39;49;00m
+[01mreading sources... [39;49;00m[ 33%] [35msimple[39;49;00m
+[01mreading sources... [39;49;00m[ 50%] [35msimple_default_role[39;49;00m
+[01mreading sources... [39;49;00m[ 67%] [35msimple_no_use_rtype[39;49;00m
+[01mreading sources... [39;49;00m[ 83%] [35mwithout_complete_typehints[39;49;00m
+[01mreading sources... [39;49;00m[100%] [35mwrong_module_path[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[ 17%] [32mfuture_annotations[39;49;00m
+[01mwriting output... [39;49;00m[ 33%] [32msimple[39;49;00m
+[01mwriting output... [39;49;00m[ 50%] [32msimple_default_role[39;49;00m
+[01mwriting output... [39;49;00m[ 67%] [32msimple_no_use_rtype[39;49;00m
+[01mwriting output... [39;49;00m[ 83%] [32mwithout_complete_typehints[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mwrong_module_path[39;49;00m
+
+[01mbuild succeeded, 1 warning.[39;49;00m
+
+The text files are in ../tmp/pytest-of-root/pytest-23/dummy/_build/text.
+
+# warning: 
+[91mWARNING: cannot cache unpickleable configuration value: 'typehints_formatter' (because it contains a function, class, or module object) [config.cache][39;49;00m
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: text
+# srcdir: /tmp/pytest-of-root/pytest-23/dummy
+# outdir: /tmp/pytest-of-root/pytest-23/dummy/_build/text
+# status: 
+[01mRunning Sphinx v9.1.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [text]: [39;49;00mtargets for 6 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: text
+# srcdir: /tmp/pytest-of-root/pytest-23/resolve-typing-guard
+# outdir: /tmp/pytest-of-root/pytest-23/resolve-typing-guard/_build/text
+# status: 
+[01mRunning Sphinx v9.1.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [text]: [39;49;00mtargets for 1 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 1 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[100%] [35mindex[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[100%] [32mindex[39;49;00m
+
+[01mbuild succeeded, 1 warning.[39;49;00m
+
+The text files are in ../tmp/pytest-of-root/pytest-23/resolve-typing-guard/_build/text.
+
+# warning: 
+[91mWARNING: Failed guarded type import with ImportError("cannot import name 'missing' from 'functools' (/opt/conda/envs/testbed/lib/python3.12/functools.py)") [sphinx_autodoc_typehints.guarded_import][39;49;00m
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: text
+# srcdir: /tmp/pytest-of-root/pytest-23/resolve-typing-guard-tmp
+# outdir: /tmp/pytest-of-root/pytest-23/resolve-typing-guard-tmp/_build/text
+# status: 
+[01mRunning Sphinx v9.1.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [text]: [39;49;00mtargets for 1 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 1 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[100%] [35mindex[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[100%] [32mindex[39;49;00m
+
+[01mbuild succeeded.[39;49;00m
+
+The text files are in ../tmp/pytest-of-root/pytest-23/resolve-typing-guard-tmp/_build/text.
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: text
+# srcdir: /tmp/pytest-of-root/pytest-23/dummy
+# outdir: /tmp/pytest-of-root/pytest-23/dummy/_build/text
+# status: 
+[01mRunning Sphinx v9.1.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [text]: [39;49;00mtargets for 6 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 17%] [35mfuture_annotations[39;49;00m
+[01mreading sources... [39;49;00m[ 33%] [35msimple[39;49;00m
+[01mreading sources... [39;49;00m[ 50%] [35msimple_default_role[39;49;00m
+[01mreading sources... [39;49;00m[ 67%] [35msimple_no_use_rtype[39;49;00m
+[01mreading sources... [39;49;00m[ 83%] [35mwithout_complete_typehints[39;49;00m
+[01mreading sources... [39;49;00m[100%] [35mwrong_module_path[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[ 17%] [32mfuture_annotations[39;49;00m
+[01mwriting output... [39;49;00m[ 33%] [32msimple[39;49;00m
+[01mwriting output... [39;49;00m[ 50%] [32msimple_default_role[39;49;00m
+[01mwriting output... [39;49;00m[ 67%] [32msimple_no_use_rtype[39;49;00m
+[01mwriting output... [39;49;00m[ 83%] [32mwithout_complete_typehints[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mwrong_module_path[39;49;00m
+
+[01mbuild succeeded.[39;49;00m
+
+The text files are in ../tmp/pytest-of-root/pytest-23/dummy/_build/text.
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: text
+# srcdir: /tmp/pytest-of-root/pytest-23/dummy
+# outdir: /tmp/pytest-of-root/pytest-23/dummy/_build/text
+# status: 
+[01mRunning Sphinx v9.1.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [text]: [39;49;00mtargets for 6 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 17%] [35mfuture_annotations[39;49;00m
+[01mreading sources... [39;49;00m[ 33%] [35msimple[39;49;00m
+[01mreading sources... [39;49;00m[ 50%] [35msimple_default_role[39;49;00m
+[01mreading sources... [39;49;00m[ 67%] [35msimple_no_use_rtype[39;49;00m
+[01mreading sources... [39;49;00m[ 83%] [35mwithout_complete_typehints[39;49;00m
+[01mreading sources... [39;49;00m[100%] [35mwrong_module_path[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[ 17%] [32mfuture_annotations[39;49;00m
+[01mwriting output... [39;49;00m[ 33%] [32msimple[39;49;00m
+[01mwriting output... [39;49;00m[ 50%] [32msimple_default_role[39;49;00m
+[01mwriting output... [39;49;00m[ 67%] [32msimple_no_use_rtype[39;49;00m
+[01mwriting output... [39;49;00m[ 83%] [32mwithout_complete_typehints[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mwrong_module_path[39;49;00m
+
+[01mbuild succeeded.[39;49;00m
+
+The text files are in ../tmp/pytest-of-root/pytest-23/dummy/_build/text.
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: text
+# srcdir: /tmp/pytest-of-root/pytest-23/dummy
+# outdir: /tmp/pytest-of-root/pytest-23/dummy/_build/text
+# status: 
+[01mRunning Sphinx v9.1.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [text]: [39;49;00mtargets for 6 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 17%] [35mfuture_annotations[39;49;00m
+[01mreading sources... [39;49;00m[ 33%] [35msimple[39;49;00m
+[01mreading sources... [39;49;00m[ 50%] [35msimple_default_role[39;49;00m
+[01mreading sources... [39;49;00m[ 67%] [35msimple_no_use_rtype[39;49;00m
+[01mreading sources... [39;49;00m[ 83%] [35mwithout_complete_typehints[39;49;00m
+[01mreading sources... [39;49;00m[100%] [35mwrong_module_path[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[ 17%] [32mfuture_annotations[39;49;00m
+[01mwriting output... [39;49;00m[ 33%] [32msimple[39;49;00m
+[01mwriting output... [39;49;00m[ 50%] [32msimple_default_role[39;49;00m
+[01mwriting output... [39;49;00m[ 67%] [32msimple_no_use_rtype[39;49;00m
+[01mwriting output... [39;49;00m[ 83%] [32mwithout_complete_typehints[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mwrong_module_path[39;49;00m
+
+[01mbuild succeeded.[39;49;00m
+
+The text files are in ../tmp/pytest-of-root/pytest-23/dummy/_build/text.
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: text
+# srcdir: /tmp/pytest-of-root/pytest-23/dummy
+# outdir: /tmp/pytest-of-root/pytest-23/dummy/_build/text
+# status: 
+[01mRunning Sphinx v9.1.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [text]: [39;49;00mtargets for 6 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 17%] [35mfuture_annotations[39;49;00m
+[01mreading sources... [39;49;00m[ 33%] [35msimple[39;49;00m
+[01mreading sources... [39;49;00m[ 50%] [35msimple_default_role[39;49;00m
+[01mreading sources... [39;49;00m[ 67%] [35msimple_no_use_rtype[39;49;00m
+[01mreading sources... [39;49;00m[ 83%] [35mwithout_complete_typehints[39;49;00m
+[01mreading sources... [39;49;00m[100%] [35mwrong_module_path[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[ 17%] [32mfuture_annotations[39;49;00m
+[01mwriting output... [39;49;00m[ 33%] [32msimple[39;49;00m
+[01mwriting output... [39;49;00m[ 50%] [32msimple_default_role[39;49;00m
+[01mwriting output... [39;49;00m[ 67%] [32msimple_no_use_rtype[39;49;00m
+[01mwriting output... [39;49;00m[ 83%] [32mwithout_complete_typehints[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mwrong_module_path[39;49;00m
+
+[01mbuild succeeded.[39;49;00m
+
+The text files are in ../tmp/pytest-of-root/pytest-23/dummy/_build/text.
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: text
+# srcdir: /tmp/pytest-of-root/pytest-23/dummy
+# outdir: /tmp/pytest-of-root/pytest-23/dummy/_build/text
+# status: 
+[01mRunning Sphinx v9.1.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [text]: [39;49;00mtargets for 6 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 17%] [35mfuture_annotations[39;49;00m
+[01mreading sources... [39;49;00m[ 33%] [35msimple[39;49;00m
+[01mreading sources... [39;49;00m[ 50%] [35msimple_default_role[39;49;00m
+[01mreading sources... [39;49;00m[ 67%] [35msimple_no_use_rtype[39;49;00m
+[01mreading sources... [39;49;00m[ 83%] [35mwithout_complete_typehints[39;49;00m
+[01mreading sources... [39;49;00m[100%] [35mwrong_module_path[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[ 17%] [32mfuture_annotations[39;49;00m
+[01mwriting output... [39;49;00m[ 33%] [32msimple[39;49;00m
+[01mwriting output... [39;49;00m[ 50%] [32msimple_default_role[39;49;00m
+[01mwriting output... [39;49;00m[ 67%] [32msimple_no_use_rtype[39;49;00m
+[01mwriting output... [39;49;00m[ 83%] [32mwithout_complete_typehints[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mwrong_module_path[39;49;00m
+
+[01mbuild succeeded.[39;49;00m
+
+The text files are in ../tmp/pytest-of-root/pytest-23/dummy/_build/text.
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: text
+# srcdir: /tmp/pytest-of-root/pytest-23/dummy
+# outdir: /tmp/pytest-of-root/pytest-23/dummy/_build/text
+# status: 
+[01mRunning Sphinx v9.1.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [text]: [39;49;00mtargets for 6 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 17%] [35mfuture_annotations[39;49;00m
+[01mreading sources... [39;49;00m[ 33%] [35msimple[39;49;00m
+[01mreading sources... [39;49;00m[ 50%] [35msimple_default_role[39;49;00m
+[01mreading sources... [39;49;00m[ 67%] [35msimple_no_use_rtype[39;49;00m
+[01mreading sources... [39;49;00m[ 83%] [35mwithout_complete_typehints[39;49;00m
+[01mreading sources... [39;49;00m[100%] [35mwrong_module_path[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[ 17%] [32mfuture_annotations[39;49;00m
+[01mwriting output... [39;49;00m[ 33%] [32msimple[39;49;00m
+[01mwriting output... [39;49;00m[ 50%] [32msimple_default_role[39;49;00m
+[01mwriting output... [39;49;00m[ 67%] [32msimple_no_use_rtype[39;49;00m
+[01mwriting output... [39;49;00m[ 83%] [32mwithout_complete_typehints[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mwrong_module_path[39;49;00m
+
+[01mbuild succeeded.[39;49;00m
+
+The text files are in ../tmp/pytest-of-root/pytest-23/dummy/_build/text.
+
+# warning: 
+
+=========================== short test summary info ============================
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[str]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[None]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[ModuleType]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[FunctionType]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[CodeType]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[CoroutineType]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Any]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[AnyStr]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Dict]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Dict_parametrized]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Dict_typevar]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Tuple]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Tuple_parametrized]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Union]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Callable]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Callable_returntype]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Callable_all_types]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[collections.abc.Callable_all_types]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Pattern]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Pattern_parametrized]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Match]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Match_parametrized]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[IO]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[W]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[P]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[P_args]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[P_kwargs]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Metaclass]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Slotted]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[A]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[B]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[C]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[D]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[E]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[E_parametrized]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_parse_annotation[Inner]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_always_use_bars_union[int | float-:py:class:`int` | :py:class:`float`]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_always_use_bars_union[int | float | None-:py:class:`int` | :py:class:`float` | :py:obj:`None`]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_always_use_bars_union[Union[int, float]-:py:class:`int` | :py:class:`float`]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_always_use_bars_union[Union[int, float, None]-:py:class:`int` | :py:class:`float` | :py:obj:`None`]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_always_use_bars_union[Optional[int | float]-:py:class:`int` | :py:class:`float` | :py:obj:`None`]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_always_use_bars_union[Optional[Union[int, float]]-:py:class:`int` | :py:class:`float` | :py:obj:`None`]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_always_use_bars_union[Union[int | float, str]-:py:class:`int` | :py:class:`float` | :py:class:`str`]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_always_use_bars_union[Union[int, float] | str-:py:class:`int` | :py:class:`float` | :py:class:`str`]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_format_annotation_both_libs[ClassVar-typing]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_format_annotation_both_libs[ClassVar-typing_extensions]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_format_annotation_both_libs[NoReturn-typing]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_format_annotation_both_libs[NoReturn-typing_extensions]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_format_annotation_both_libs[Literal-typing]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_format_annotation_both_libs[Literal-typing_extensions]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_format_annotation_both_libs[Type-none-typing]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_format_annotation_both_libs[Type-none-typing_extensions]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_format_annotation_both_libs[Type-A-typing]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_format_annotation_both_libs[Type-A-typing_extensions]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_process_docstring_slot_wrapper
+PASSED tests/test_sphinx_autodoc_typehints.py::test_process_signature_wrapper_loop
+PASSED tests/test_sphinx_autodoc_typehints.py::test_always_document_param_types[doc_param_type]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_always_document_param_types[no_doc_param_type]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_future_annotations
+PASSED tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_default_role
+PASSED tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_defaults[None-("int") -- bar]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_defaults[comma-("int", default: "1") -- bar]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_defaults[braces-("int" (default: "1")) -- bar]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_defaults[braces-after-("int") -- bar (default: "1")]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_defaults[comma-after-expected4]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_formatter[None-expected0]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_formatter[<lambda>-expected1]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_formatter[some string-expected2]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_normalize_source_lines_async_def
+PASSED tests/test_sphinx_autodoc_typehints.py::test_normalize_source_lines_def_starting_decorator_parameter
+PASSED tests/test_sphinx_autodoc_typehints.py::test_default_no_signature[cmp_to_key]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_default_no_signature[1]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_bound_class_method[from_magic]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_bound_class_method[method]
+PASSED tests/test_sphinx_autodoc_typehints.py::test_syntax_error_backfill
+PASSED tests/test_sphinx_autodoc_typehints.py::test_resolve_typing_guard_imports
+PASSED tests/test_sphinx_autodoc_typehints.py::test_resolve_typing_guard_attrs_imports
+PASSED tests/test_sphinx_autodoc_typehints.py::test_no_source_code_type_guard
+PASSED tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_formatter_no_use_rtype
+PASSED tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_with_use_signature
+PASSED tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_with_use_signature_return
+PASSED tests/test_sphinx_autodoc_typehints.py::test_sphinx_output_with_use_signature_and_return
+PASSED tests/test_sphinx_autodoc_typehints.py::test_default_annotation_without_typehints
+PASSED tests/test_sphinx_autodoc_typehints.py::test_wrong_module_path
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[str] - A...
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[int] - A...
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[StringIO]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[EllipsisType]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[FunctionType]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[FrameType]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[ModuleType]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[NotImplementedType]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[TracebackType]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[type None]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[type] - ...
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[abc-Callable]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[typing-Type]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[typing-A]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Any] - A...
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[AnyStr]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Generic]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Mapping]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Mapping-T-int]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Mapping-T-int-contra]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Mapping-T-int-co]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Mapping-str-bool]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Dict] - ...
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Dict-T-int]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Dict-T-int-contra]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Dict-T-int-co]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Dict-str-bool]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Tuple]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Tuple-str-bool]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Tuple-int-int-int]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Tuple-str-Ellipsis]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Union]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[UnionType]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Union-str-bool]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Union-str-bool-None]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Union-str-Any]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Optional-str]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Optional-str-None]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[typevar union bar uniontype]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Optional-Union-str-bool]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[RecList]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[MutualRecA]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Callable]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Callable-Ellipsis-int]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Callable-int-int]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Callable-int-str-bool0]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Callable-int-str]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Callable-T-T]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Callable-int-str-bool1]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Pattern]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Pattern-str]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[IO] - At...
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[IO-str]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Metaclass]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[A] - Att...
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[B] - Att...
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[B-int]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[C] - Att...
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[D] - Att...
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[E] - Att...
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[E-int]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[W] - Att...
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[T] - Att...
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[U-co] - ...
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[V-contra]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[X] - Att...
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Y] - Att...
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Z] - Att...
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[S] - Att...
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[P] - Att...
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[P_co] - ...
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[P-contra]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[P-bound]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Tuple-p]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Tuple-p-int]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Tuple-p-int-int]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Tuple-p-Ellipsis]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Annotated-metadata]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[Required]
+ERROR tests/test_sphinx_autodoc_typehints.py::test_format_annotation[NotRequired]
+FAILED tests/test_sphinx_autodoc_typehints.py::test_process_docstring_wrapper_loop
+============ 1 failed, 84 passed, 376 warnings, 80 errors in 3.35s =============
+Updated 1 path from db72804
+SWE-rebench results:
+FAILED

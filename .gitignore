@@ -30,3 +30,6 @@ Thumbs.db
 # --- Course material and old Sim Hours working copies (not part of the submission) ---
 simhours-skills/
 interim/simhours/
+
+# --- Prebuilt Node + Pi runtime for Harbor trials (docker/pi-runtime/build.sh) ---
+.cache/

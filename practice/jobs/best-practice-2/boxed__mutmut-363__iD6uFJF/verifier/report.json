@@ -1,0 +1,10 @@
+{
+  "fail_to_pass": {
+    "tests/test_mutmut3.py::test_yield_mutants_for_module": "FAILED",
+    "tests/test_mutmut3.py::test_avoid_annotations": "FAILED"
+  },
+  "pass_to_pass": {},
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": true,
+  "resolved": false
+}

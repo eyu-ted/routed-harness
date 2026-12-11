@@ -1,0 +1,23 @@
+Inference credentials: 1 mappings across 1 trials
+pi / native default (1 trials): native authentication; base URL=unknown (configured/default); API format=Agent/SDK default (unknown)
+Skipping image OS validation for hb__b99ac9ec051dca6b3b5f68e01dd91dd8: docker inspect returned 1
+Running command: chmod 644 /tmp/pi-runtime.tgz
+Command outputs captured
+Running command: set -euo pipefail; tar -xzf /tmp/pi-runtime.tgz -C "$HOME" && . ~/.nvm/nvm.sh && node -v && pi --version
+Command outputs captured
+Running command: rm -f /tmp/pi-runtime.tgz
+Command outputs captured
+Running command: pi_instruction_4b5195cdaee84fcda10c418153e3a6e1="$PI_INSTRUCTION_4B5195CDAEE84FCDA10C418153E3A6E1"; unset PI_INSTRUCTION_4B5195CDAEE84FCDA10C418153E3A6E1; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_4b5195cdaee84fcda10c418153e3a6e1" | pi --print --mode json --session-dir /logs/agent/pi/sessions --model nvidia/nemotron-3.5-lightning-30b-a3b 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to practice\jobs\B-practice-1c\spulec__freezegun-582__Qf4a7uV\agent\trajectory.json
+Collecting main service artifacts

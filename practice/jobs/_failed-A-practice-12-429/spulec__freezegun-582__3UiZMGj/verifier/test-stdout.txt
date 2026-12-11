@@ -1,0 +1,37 @@
+Updated 0 paths from bf4e6fd
+============================= test session starts ==============================
+collecting ... collected 10 items
+
+tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_fixture PASSED [ 10%]
+tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_without_fixture PASSED [ 20%]
+tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_yield_fixture PASSED [ 30%]
+tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_func_fixture FAILED [ 40%]
+tests/test_class_decorator.py::test_decorator_with_argument_named_func[a] FAILED [ 50%]
+tests/test_class_decorator.py::test_decorator_with_argument_named_func[b] FAILED [ 60%]
+tests/test_class_decorator.py::test_freezegun_with_argument_named_arg[a] PASSED [ 70%]
+tests/test_class_decorator.py::test_freezegun_with_argument_named_arg[b] PASSED [ 80%]
+tests/test_class_decorator.py::test_freezegun_decorator_first_parametrize_second[a] FAILED [ 90%]
+tests/test_class_decorator.py::test_freezegun_decorator_first_parametrize_second[b] FAILED [100%]
+
+=================================== FAILURES ===================================
+/testbed/freezegun/api.py:945: TypeError: _freeze_time._call_with_time_factory() got multiple values for argument 'func'
+/testbed/freezegun/api.py:945: TypeError: _freeze_time._call_with_time_factory() got multiple values for argument 'func'
+/testbed/freezegun/api.py:945: TypeError: _freeze_time._call_with_time_factory() got multiple values for argument 'func'
+/testbed/freezegun/api.py:945: TypeError: _freeze_time._call_with_time_factory() got multiple values for argument 'func'
+/testbed/freezegun/api.py:945: TypeError: _freeze_time._call_with_time_factory() got multiple values for argument 'func'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_fixture
+PASSED tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_without_fixture
+PASSED tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_yield_fixture
+PASSED tests/test_class_decorator.py::test_freezegun_with_argument_named_arg[a]
+PASSED tests/test_class_decorator.py::test_freezegun_with_argument_named_arg[b]
+FAILED tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_func_fixture
+FAILED tests/test_class_decorator.py::test_decorator_with_argument_named_func[a]
+FAILED tests/test_class_decorator.py::test_decorator_with_argument_named_func[b]
+FAILED tests/test_class_decorator.py::test_freezegun_decorator_first_parametrize_second[a]
+FAILED tests/test_class_decorator.py::test_freezegun_decorator_first_parametrize_second[b]
+========================= 5 failed, 5 passed in 0.15s ==========================
+Updated 1 path from bf4e6fd
+SWE-rebench results:
+FAILED

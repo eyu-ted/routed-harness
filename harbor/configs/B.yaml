@@ -1,0 +1,8 @@
+# Configuration B: stock Pi 1.8.0 pinned to the cheap model. No plugin.
+# Keys come from .env via scripts/run.sh (see harbor/pi_route_agent.py).
+n_concurrent_trials: 1
+agents:
+  - import_path: pi_route_agent:PiKeys
+    model_name: nvidia/nemotron-3.5-lightning-30b-a3b
+    kwargs:
+      version: "1.8.0"

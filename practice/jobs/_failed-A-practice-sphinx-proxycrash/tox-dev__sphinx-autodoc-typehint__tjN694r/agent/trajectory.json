@@ -1,0 +1,507 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a263e5-706b-71f8-8107-fe8172a0451b",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "google/gemini-3.5-flash-lite"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-11T06:58:30.759Z",
+      "source": "user",
+      "message": "autodoc-typehints fails on SQLAlchemy models\nWhen trying to document a project that's using SQLAlchemy, I get the following error message:\n\n```\nWARNING: error while formatting signature for module.DatabaseModel.created_at: Handler <function process_signature at 0x7f3faac891c0> for event 'autodoc-process-signature' threw an exception (exception: wrapper loop when unwrapping sqlalchemy.orm.mapped_column)\nWARNING: error while formatting signature for module.DatabaseModel.updated_at: Handler <function process_signature at 0x7f3faac891c0> for event 'autodoc-process-signature' threw an exception (exception: wrapper loop when unwrapping sqlalchemy.orm.mapped_column)\n\nExtension error (sphinx_autodoc_typehints):\nHandler <function process_signature at 0x7fdf8b48d1c0> for event 'autodoc-process-signature' threw an exception (exception: wrapper loop when unwrapping sqlalchemy.orm.mapped_column)\n```\n\nI fear SQLalchemy is generally troublesome when it comes to autodoc, which is why it's added to `autodoc_mock_imports` in my `conf.py`. Would it be possible to do something similar with sphinx-autodoc-typehints?\n\nA reproducible example:\n\n```python\nfrom datetime import datetime\n\nfrom sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column\nfrom sqlalchemy.sql import func\n\n\nclass DatabaseModel(DeclarativeBase):  # pylint: disable=too-few-public-methods\n    \"\"\"The declarative base for the ORM. Adds ``created_at`` and ``updated_at`` timestamp columns.\"\"\"\n\n    created_at: Mapped[datetime] = mapped_column(server_default=func.now())\n    \"\"\"A ``datetime`` object, that is set on creation.\"\"\"\n\n    updated_at: Mapped[datetime] = mapped_column(server_default=func.now(), server_onupdate=func.now())\n    \"\"\"A ``datetime`` object, that is updated on changes.\"\"\"\n```",
+      "extra": {
+        "pi_event_id": "e2f7446b",
+        "pi_parent_id": "c60ef572"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-11T06:58:32.015Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6042247725950505780",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": null,
+            "command": "git status"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6042247725950505780",
+            "content": "Not currently on any branch.\nnothing to commit, working tree clean",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 1774,
+        "completion_tokens": 63,
+        "cached_tokens": 0,
+        "cost_usd": 0.0006896999999999999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 44,
+          "pi_total_tokens": 1837
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "ced92692",
+        "pi_parent_id": "e2f7446b",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "F58ba5aGOp-YvdIP2pqOqQw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-11T06:58:32.914Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_7281449265588293191",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": null,
+            "command": "find . -maxdepth 3 -not -path '*/.*'"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_7281449265588293191",
+            "content": ".\n./whitelist.txt\n./pyproject.toml\n./tox.toml\n./src\n./src/sphinx_autodoc_typehints\n./src/sphinx_autodoc_typehints/patches.py\n./src/sphinx_autodoc_typehints/attributes_patch.py\n./src/sphinx_autodoc_typehints/__init__.py\n./src/sphinx_autodoc_typehints/py.typed\n./src/sphinx_autodoc_typehints/_parser.py\n./src/sphinx_autodoc_typehints/version.py\n./README.md\n./ignore-words.txt\n./LICENSE\n./tests\n./tests/conftest.py\n./tests/test_integration_issue_384.py\n./tests/test_sphinx_autodoc_typehints.py\n./tests/test_version.py\n./tests/test_integration_autodoc_type_aliases.py\n./tests/roots\n./tests/roots/test-integration\n./tests/roots/test-resolve-typing-guard-tmp\n./tests/roots/test-dummy\n./tests/roots/test-resolve-typing-guard\n./tests/test_integration.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 1859,
+        "completion_tokens": 43,
+        "cached_tokens": 0,
+        "cost_usd": 0.0006651999999999999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 11,
+          "pi_total_tokens": 1902
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e15daf76",
+        "pi_parent_id": "e508fc0c",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "GJ8ba7aFMKX-vdIPt_zIoAw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-11T06:58:34.187Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_13624075193168129299",
+          "function_name": "bash",
+          "arguments": {
+            "command": "git grep -i \"unwrap\"",
+            "timeout": 10
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_13624075193168129299",
+            "content": "src/sphinx_autodoc_typehints/__init__.py:    obj = inspect.unwrap(obj)\nsrc/sphinx_autodoc_typehints/__init__.py:    obj = inspect.unwrap(obj)",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2174,
+        "completion_tokens": 246,
+        "cached_tokens": 0,
+        "cost_usd": 0.0012672,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 221,
+          "pi_total_tokens": 2420
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "ed1528e6",
+        "pi_parent_id": "f7b3e3e2",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "GZ8ba-7VLPPqkdUPnuTjwQw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-11T06:58:35.043Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_2331058771647471730",
+          "function_name": "read",
+          "arguments": {
+            "offset": 1,
+            "path": "src/sphinx_autodoc_typehints/__init__.py",
+            "limit": 500
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_2331058771647471730",
+            "content": "\"\"\"Sphinx autodoc type hints.\"\"\"\n\nfrom __future__ import annotations\n\nimport ast\nimport importlib\nimport inspect\nimport re\nimport sys\nimport textwrap\nimport types\nfrom dataclasses import dataclass\nfrom typing import TYPE_CHECKING, Any, AnyStr, ForwardRef, NewType, TypeVar, Union, get_type_hints\n\nfrom docutils import nodes\nfrom docutils.frontend import get_default_settings\nfrom sphinx.ext.autodoc.mock import mock  # type: ignore[attr-defined]\nfrom sphinx.parsers import RSTParser\nfrom sphinx.util import logging, rst\nfrom sphinx.util.inspect import TypeAliasForwardRef, stringify_signature\nfrom sphinx.util.inspect import signature as sphinx_signature\n\nfrom ._parser import parse\nfrom .patches import install_patches\nfrom .version import __version__\n\nif TYPE_CHECKING:\n    from ast import FunctionDef, Module, stmt\n    from collections.abc import Callable\n\n    from docutils.nodes import Node\n    from docutils.parsers.rst import states\n    from sphinx.application import Sphinx\n    from sphinx.config import Config\n    from sphinx.environment import BuildEnvironment\n    from sphinx.ext.autodoc import Options\n\n_LOGGER = logging.getLogger(__name__)\n_PYDATA_ANNOTS_TYPING = {\n    \"Any\",\n    \"AnyStr\",\n    \"Callable\",\n    \"ClassVar\",\n    \"Literal\",\n    \"NoReturn\",\n    \"Optional\",\n    \"Tuple\",\n    *({\"Union\"} if sys.version_info < (3, 14) else set()),\n}\n_PYDATA_ANNOTS_TYPES = {\n    *(\"AsyncGeneratorType\", \"BuiltinFunctionType\", \"BuiltinMethodType\"),\n    *(\"CellType\", \"ClassMethodDescriptorType\", \"CoroutineType\"),\n    \"EllipsisType\",\n    *(\"FrameType\", \"FunctionType\"),\n    *(\"GeneratorType\", \"GetSetDescriptorType\"),\n    \"LambdaType\",\n    *(\"MemberDescriptorType\", \"MethodDescriptorType\", \"MethodType\", \"MethodWrapperType\"),\n    # NoneType is special, but included here for completeness' sake\n    *(\"NoneType\", \"NotImplementedType\"),\n    \"WrapperDescriptorType\",\n}\n_PYDATA_ANNOTATIONS = {\n    *((\"typing\", n) for n in _PYDATA_ANNOTS_TYPING),\n    *((\"types\", n) for n in _PYDATA_ANNOTS_TYPES),\n}\n\n# types has a bunch of things like ModuleType where ModuleType.__module__ is\n# \"builtins\" and ModuleType.__name__ is \"module\", so we have to check for this.\n_TYPES_DICT = {getattr(types, name): name for name in types.__all__}\n# Prefer FunctionType to LambdaType (they are synonymous)\n_TYPES_DICT[types.FunctionType] = \"FunctionType\"\n\n\nclass MyTypeAliasForwardRef(TypeAliasForwardRef):\n    def __or__(self, value: Any) -> Any:\n        return Union[self, value]  # noqa: UP007\n\n\ndef _get_types_type(obj: Any) -> str | None:\n    try:\n        return _TYPES_DICT.get(obj)\n    except Exception:  # noqa: BLE001\n        # e.g. exception: unhashable type\n        return None\n\n\ndef get_annotation_module(annotation: Any) -> str:\n    \"\"\"\n    Get module for an annotation.\n\n    :param annotation:\n    :return:\n    \"\"\"\n    if annotation is None:\n        return \"builtins\"\n    if _get_types_type(annotation) is not None:\n        return \"types\"\n    is_new_type = isinstance(annotation, NewType)\n    if (\n        is_new_type\n        or isinstance(annotation, TypeVar)\n        or type(annotation).__name__ in {\"ParamSpec\", \"ParamSpecArgs\", \"ParamSpecKwargs\"}\n    ):\n        return \"typing\"\n    if hasattr(annotation, \"__module__\"):\n        return annotation.__module__  # type: ignore[no-any-return]\n    if hasattr(annotation, \"__origin__\"):\n        return annotation.__origin__.__module__  # type: ignore[no-any-return]\n    msg = f\"Cannot determine the module of {annotation}\"\n    raise ValueError(msg)\n\n\ndef _is_newtype(annotation: Any) -> bool:\n    return isinstance(annotation, NewType)\n\n\ndef get_annotation_class_name(annotation: Any, module: str) -> str:  # noqa: C901, PLR0911\n    \"\"\"\n    Get class name for annotation.\n\n    :param annotation:\n    :param module:\n    :return:\n    \"\"\"\n    # Special cases\n    if annotation is None:\n        return \"None\"\n    if annotation is AnyStr:\n        return \"AnyStr\"\n    val = _get_types_type(annotation)\n    if val is not None:\n        return val\n    if _is_newtype(annotation):\n        return \"NewType\"\n\n    if getattr(annotation, \"__qualname__\", None):\n        return annotation.__qualname__  # type: ignore[no-any-return]\n    if getattr(annotation, \"_name\", None):  # Required for generic aliases on Python 3.7+\n        return annotation._name  # type: ignore[no-any-return]  # noqa: SLF001\n    if module in {\"typing\", \"typing_extensions\"} and isinstance(getattr(annotation, \"name\", None), str):\n        # Required for at least Pattern and Match\n        return annotation.name  # type: ignore[no-any-return]\n\n    origin = getattr(annotation, \"__origin__\", None)\n    if origin:\n        if getattr(origin, \"__qualname__\", None):  # Required for Protocol subclasses\n            return origin.__qualname__  # type: ignore[no-any-return]\n        if getattr(origin, \"_name\", None):  # Required for Union on Python 3.7+\n            return origin._name  # type: ignore[no-any-return]  # noqa: SLF001\n\n    annotation_cls = annotation if inspect.isclass(annotation) else type(annotation)\n    return annotation_cls.__qualname__.lstrip(\"_\")\n\n\ndef get_annotation_args(annotation: Any, module: str, class_name: str) -> tuple[Any, ...]:  # noqa: PLR0911\n    \"\"\"\n    Get annotation arguments.\n\n    :param annotation:\n    :param module:\n    :param class_name:\n    :return:\n    \"\"\"\n    try:\n        original = getattr(sys.modules[module], class_name)\n    except (KeyError, AttributeError):\n        pass\n    else:\n        if annotation is original:\n            return ()  # This is the original, not parametrized type\n\n    # Special cases\n    if class_name in {\"Pattern\", \"Match\"} and hasattr(annotation, \"type_var\"):  # Python < 3.7\n        return (annotation.type_var,)\n    if class_name == \"ClassVar\" and hasattr(annotation, \"__type__\"):  # ClassVar on Python < 3.7\n        return (annotation.__type__,)\n    if class_name == \"TypeVar\" and hasattr(annotation, \"__constraints__\"):\n        return annotation.__constraints__  # type: ignore[no-any-return]\n    if class_name == \"NewType\" and hasattr(annotation, \"__supertype__\"):\n        return (annotation.__supertype__,)\n    if class_name == \"Literal\" and hasattr(annotation, \"__values__\"):\n        return annotation.__values__  # type: ignore[no-any-return]\n    if class_name == \"Generic\":\n        return annotation.__parameters__  # type: ignore[no-any-return]\n    result = getattr(annotation, \"__args__\", ())\n    # 3.10 and earlier Tuple[()] returns ((), ) instead of () the tuple does\n    return () if len(result) == 1 and result[0] == () else result  # type: ignore[misc]\n\n\ndef format_internal_tuple(t: tuple[Any, ...], config: Config, *, short_literals: bool = False) -> str:\n    # An annotation can be a tuple, e.g., for numpy.typing:\n    # In this case, format_annotation receives:\n    # This solution should hopefully be general for *any* type that allows tuples in annotations\n    fmt = [format_annotation(a, config, short_literals=short_literals) for a in t]\n    if len(fmt) == 0:\n        return \"()\"\n    if len(fmt) == 1:\n        return f\"({fmt[0]}, )\"\n    return f\"({', '.join(fmt)})\"\n\n\ndef fixup_module_name(config: Config, module: str) -> str:\n    if getattr(config, \"typehints_fixup_module_name\", None):\n        module = config.typehints_fixup_module_name(module)\n\n    if module == \"typing_extensions\":\n        module = \"typing\"\n\n    if module == \"_io\":\n        module = \"io\"\n    return module\n\n\ndef format_annotation(annotation: Any, config: Config, *, short_literals: bool = False) -> str:  # noqa: C901, PLR0911, PLR0912, PLR0915, PLR0914\n    \"\"\"\n    Format the annotation.\n\n    :param annotation:\n    :param config:\n    :param short_literals: Render :py:class:`Literals` in PEP 604 style (``|``).\n    :return:\n    \"\"\"\n    typehints_formatter: Callable[..., str] | None = getattr(config, \"typehints_formatter\", None)\n    if typehints_formatter is not None:\n        formatted = typehints_formatter(annotation, config)\n        if formatted is not None:\n            return formatted\n\n    # Special cases\n    if isinstance(annotation, ForwardRef):\n        return annotation.__forward_arg__\n    if annotation is None or annotation is type(None):\n        return \":py:obj:`None`\"\n    if annotation is Ellipsis:\n        return \":py:data:`...<Ellipsis>`\"\n\n    if isinstance(annotation, tuple):\n        return format_internal_tuple(annotation, config)\n\n    if isinstance(annotation, TypeAliasForwardRef):\n        return annotation.name\n\n    try:\n        module = get_annotation_module(annotation)\n        class_name = get_annotation_class_name(annotation, module)\n        args = get_annotation_args(annotation, module, class_name)\n    except ValueError:\n        return str(annotation).strip(\"'\")\n\n    module = fixup_module_name(config, module)\n    full_name = f\"{module}.{class_name}\" if module != \"builtins\" else class_name\n    fully_qualified: bool = getattr(config, \"typehints_fully_qualified\", False)\n    prefix = \"\" if fully_qualified or full_name == class_name else \"~\"\n    role = \"data\" if (module, class_name) in _PYDATA_ANNOTATIONS else \"class\"\n    args_format = \"\\\\[{}]\"\n    formatted_args: str | None = \"\"\n\n    always_use_bars_union: bool = getattr(config, \"always_use_bars_union\", True)\n    is_bars_union = (\n        (sys.version_info >= (3, 14) and full_name == \"typing.Union\")\n        or full_name == \"types.UnionType\"\n        or (always_use_bars_union and type(annotation).__qualname__ == \"_UnionGenericAlias\")\n    )\n    if is_bars_union:\n        full_name = \"\"\n\n    # Some types require special handling\n    if full_name == \"typing.NewType\":\n        args_format = f\"\\\\(``{annotation.__name__}``, {{}})\"\n        role = \"obj\"\n    elif full_name == \"typing.Annotated\":\n        # By default we don't show metadata in Annotated\n        return format_annotation(annotation.__origin__, config, short_literals=short_literals)\n    elif full_name in {\"typing.TypeVar\", \"typing.ParamSpec\"}:\n        params = {k: getattr(annotation, f\"__{k}__\") for k in (\"bound\", \"covariant\", \"contravariant\")}\n        params = {k: v for k, v in params.items() if v}\n        if \"bound\" in params:\n            params[\"bound\"] = f\" {format_annotation(params['bound'], config, short_literals=short_literals)}\"\n        args_format = f\"\\\\(``{annotation.__name__}``{', {}' if args else ''}\"\n        if params:\n            args_format += \"\".join(f\", {k}={v}\" for k, v in params.items())\n        args_format += \")\"\n        formatted_args = None if args else args_format\n    elif full_name == \"typing.Optional\":\n        args = tuple(x for x in args if x is not type(None))\n    elif full_name in {\"typing.Union\", \"types.UnionType\"} and type(None) in args:\n        if len(args) == 2:  # noqa: PLR2004\n            full_name = \"typing.Optional\"\n            role = \"data\"\n            args = tuple(x for x in args if x is not type(None))\n        else:\n            simplify_optional_unions: bool = getattr(config, \"simplify_optional_unions\", True)\n            if not simplify_optional_unions:\n                full_name = \"typing.Optional\"\n                role = \"data\"\n                args_format = f\"\\\\[:py:data:`{prefix}typing.Union`\\\\[{{}}]]\"\n                args = tuple(x for x in args if x is not type(None))\n    elif full_name in {\"typing.Callable\", \"collections.abc.Callable\"} and args and args[0] is not ...:\n        fmt = [format_annotation(arg, config, short_literals=short_literals) for arg in args]\n        formatted_args = f\"\\\\[\\\\[{', '.join(fmt[:-1])}], {fmt[-1]}]\"\n    elif full_name == \"typing.Literal\":\n        if short_literals:\n            return f\"\\\\{' | '.join(f'``{arg!r}``' for arg in args)}\"\n        formatted_args = f\"\\\\[{', '.join(f'``{arg!r}``' for arg in args)}]\"\n    elif is_bars_union:\n        if not args:\n            return f\":py:{'class' if sys.version_info >= (3, 14) else 'data'}:`{prefix}typing.Union`\"\n        return \" | \".join([format_annotation(arg, config, short_literals=short_literals) for arg in args])\n\n    if args and not formatted_args:\n        try:\n            iter(args)\n        except TypeError:\n            fmt = [format_annotation(args, config, short_literals=short_literals)]\n        else:\n            fmt = [format_annotation(arg, config, short_literals=short_literals) for arg in args]\n        formatted_args = args_format.format(\", \".join(fmt))\n\n    escape = \"\\\\ \" if formatted_args else \"\"\n    return f\":py:{role}:`{prefix}{full_name}`{escape}{formatted_args}\"\n\n\n# reference: https://github.com/pytorch/pytorch/pull/46548/files\ndef normalize_source_lines(source_lines: str) -> str:\n    \"\"\"\n    Normalize the source lines.\n\n    It finds the indentation level of the function definition (`def`), then it indents all lines in the function body to\n    a point at or greater than that level. This allows for comments and continued string literals that are at a lower\n    indentation than the rest of the code.\n\n    :param source_lines: source code\n    :return: source lines that have been correctly aligned\n    \"\"\"\n    lines = source_lines.split(\"\\n\")\n\n    def remove_prefix(text: str, prefix: str) -> str:\n        return text[text.startswith(prefix) and len(prefix) :]\n\n    # Find the line and line number containing the function definition\n    for pos, line in enumerate(lines):\n        if line.lstrip().startswith(\"def \"):\n            idx = pos\n            whitespace_separator = \"def\"\n            break\n        if line.lstrip().startswith(\"async def\"):\n            idx = pos\n            whitespace_separator = \"async def\"\n            break\n\n    else:\n        return \"\\n\".join(lines)\n    fn_def = lines[idx]\n\n    # Get a string representing the amount of leading whitespace\n    whitespace = fn_def.split(whitespace_separator)[0]\n\n    # Add this leading whitespace to all lines before and after the `def`\n    aligned_prefix = [whitespace + remove_prefix(s, whitespace) for s in lines[:idx]]\n    aligned_suffix = [whitespace + remove_prefix(s, whitespace) for s in lines[idx + 1 :]]\n\n    # Put it together again\n    aligned_prefix.append(fn_def)\n    return \"\\n\".join(aligned_prefix + aligned_suffix)\n\n\ndef process_signature(  # noqa: C901, PLR0913, PLR0917\n    app: Sphinx,\n    what: str,\n    name: str,\n    obj: Any,\n    options: Options,  # noqa: ARG001\n    signature: str,  # noqa: ARG001\n    return_annotation: str,  # noqa: ARG001\n) -> tuple[str, None] | None:\n    \"\"\"\n    Process the signature.\n\n    :param app:\n    :param what:\n    :param name:\n    :param obj:\n    :param options:\n    :param signature:\n    :param return_annotation:\n    :return:\n    \"\"\"\n    if not callable(obj):\n        return None\n\n    original_obj = obj\n    obj = getattr(obj, \"__init__\", getattr(obj, \"__new__\", None)) if inspect.isclass(obj) else obj\n    if not getattr(obj, \"__annotations__\", None):  # when has no annotation we cannot autodoc typehints so bail\n        return None\n\n    obj = inspect.unwrap(obj)\n    sph_signature = sphinx_signature(obj, type_aliases=app.config[\"autodoc_type_aliases\"])\n    typehints_formatter: Callable[..., str | None] | None = getattr(app.config, \"typehints_formatter\", None)\n\n    def _get_formatted_annotation(annotation: TypeVar) -> TypeVar:\n        if typehints_formatter is None:\n            return annotation\n        formatted_name = typehints_formatter(annotation)\n        return annotation if not isinstance(formatted_name, str) else TypeVar(formatted_name)\n\n    if app.config.typehints_use_signature_return:\n        sph_signature = sph_signature.replace(\n            return_annotation=_get_formatted_annotation(sph_signature.return_annotation)\n        )\n\n    if app.config.typehints_use_signature:\n        parameters = [\n            param.replace(annotation=_get_formatted_annotation(param.annotation))\n            for param in sph_signature.parameters.values()\n        ]\n    else:\n        parameters = [param.replace(annotation=inspect.Parameter.empty) for param in sph_signature.parameters.values()]\n\n    # if we have parameters we may need to delete first argument that's not documented, e.g. self\n    start = 0\n    if parameters:\n        if inspect.isclass(original_obj) or (what == \"method\" and name.endswith(\".__init__\")):\n            start = 1\n        elif what == \"method\":\n            # bail if it is a local method as we cannot determine if first argument needs to be deleted or not\n            if \"<locals>\" in obj.__qualname__ and not _is_dataclass(name, what, obj.__qualname__):\n                _LOGGER.warning(\n                    'Cannot handle as a local function: \"%s\" (use @functools.wraps)',\n                    name,\n                    type=\"sphinx_autodoc_typehints\",\n                    subtype=\"local_function\",\n                )\n                return None\n            outer = inspect.getmodule(obj)\n            for class_name in obj.__qualname__.split(\".\")[:-1]:\n                outer = getattr(outer, class_name)\n            method_name = obj.__name__\n            if method_name.startswith(\"__\") and not method_name.endswith(\"__\"):\n                # when method starts with double underscore Python applies mangling -> prepend the class name\n                method_name = f\"_{obj.__qualname__.split('.')[-2]}{method_name}\"\n            method_object = outer.__dict__[method_name] if outer else obj\n            if not isinstance(method_object, classmethod | staticmethod):\n                start = 1\n\n    sph_signature = sph_signature.replace(parameters=parameters[start:])\n    show_return_annotation = app.config.typehints_use_signature_return\n    unqualified_typehints = not getattr(app.config, \"typehints_fully_qualified\", False)\n    return (\n        stringify_signature(\n            sph_signature,\n            show_return_annotation=show_return_annotation,\n            unqualified_typehints=unqualified_typehints,\n        ).replace(\"\\\\\", \"\\\\\\\\\"),\n        None,\n    )\n\n\ndef _is_dataclass(name: str, what: str, qualname: str) -> bool:\n    # generated dataclass __init__() and class need extra checks, as the function operates on the generated class\n    # and methods (not an instantiated dataclass object) it cannot be replaced by a call to\n    # `dataclasses.is_dataclass()` => check manually for either generated __init__ or generated class\n    return (what == \"method\" and name.endswith(\".__init__\")) or (what == \"class\" and qualname.endswith(\".__init__\"))\n\n\ndef _future_annotations_imported(obj: Any) -> bool:\n    annotations_ = getattr(inspect.getmodule(obj), \"annotations\", None)\n    if annotations_ is None:\n        return False\n\n    # Make sure that annotations is imported from __future__ - defined in cpython/Lib/__future__.py\n    # annotations become strings at runtime\n    return bool(annotations_.compiler_flag == 0x1000000)  # pragma: no cover # noqa: PLR2004\n\n\ndef get_all_type_hints(\n    autodoc_mock_imports: list[str], obj: Any, name: str, localns: dict[Any, MyTypeAliasForwardRef]\n) -> dict[str, Any]:\n    result = _get_type_hint(autodoc_mock_imports, name, obj, localns)\n    if not result:\n        result = backfill_type_hints(obj, name)\n        try:\n            obj.__annotations__ = result\n        except (AttributeError, TypeError):\n            pass\n        else:\n            result = _get_type_hint(autodoc_mock_imports, name, obj, localns)\n    return result\n\n\n_TYPE_GUARD_IMPORT_RE = re.compile(r\"\\nif (typing.)?TYPE_CHECKING:[^\\n]*([\\s\\S]*?)(?=\\n\\S)\")\n_TYPE_GUARD_IMPORTS_RESOLVED = set()\n_TYPE_GUARD_IMPORTS_RESOLVED_GLOBALS_ID = set()\n\n\ndef _should_skip_guarded_import_resolution(obj: Any) -> bool:\n    if isinstance(obj, types.ModuleType):\n        return False  # Don't skip modules\n\n    if not hasattr(obj, \"__globals__\"):\n        return True  # Skip objects without __globals__\n\n[609 more lines in file. Use offset=501 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2479,
+        "completion_tokens": 62,
+        "cached_tokens": 0,
+        "cost_usd": 0.0008986999999999999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 26,
+          "pi_total_tokens": 2541
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "c1ae5b4f",
+        "pi_parent_id": "0d854d62",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Gp8ba-fTNreqkdUPgteqgQw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-11T06:58:36.118Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6870091247167895958",
+          "function_name": "read",
+          "arguments": {
+            "limit": 600,
+            "path": "src/sphinx_autodoc_typehints/__init__.py",
+            "offset": 501
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6870091247167895958",
+            "content": "if hasattr(obj, \"__module__\"):\n        return obj.__module__ in _TYPE_GUARD_IMPORTS_RESOLVED or obj.__module__ in sys.builtin_module_names\n\n    return id(obj.__globals__) in _TYPE_GUARD_IMPORTS_RESOLVED_GLOBALS_ID\n\n\ndef _execute_guarded_code(autodoc_mock_imports: list[str], obj: Any, module_code: str) -> None:\n    for _, part in _TYPE_GUARD_IMPORT_RE.findall(module_code):\n        guarded_code = textwrap.dedent(part)\n        try:\n            try:\n                with mock(autodoc_mock_imports):\n                    exec(guarded_code, getattr(obj, \"__globals__\", obj.__dict__))  # noqa: S102\n            except ImportError as exc:\n                # ImportError might have occurred because the module has guarded code as well,\n                # so we recurse on the module.\n                if exc.name:\n                    _resolve_type_guarded_imports(autodoc_mock_imports, importlib.import_module(exc.name))\n\n                    # Retry the guarded code and see if it works now after resolving all nested type guards.\n                    with mock(autodoc_mock_imports):\n                        exec(guarded_code, getattr(obj, \"__globals__\", obj.__dict__))  # noqa: S102\n        except Exception as exc:  # noqa: BLE001\n            _LOGGER.warning(\n                \"Failed guarded type import with %r\", exc, type=\"sphinx_autodoc_typehints\", subtype=\"guarded_import\"\n            )\n\n\ndef _resolve_type_guarded_imports(autodoc_mock_imports: list[str], obj: Any) -> None:\n    if _should_skip_guarded_import_resolution(obj):\n        return\n\n    if hasattr(obj, \"__globals__\"):\n        _TYPE_GUARD_IMPORTS_RESOLVED_GLOBALS_ID.add(id(obj.__globals__))\n\n    module = inspect.getmodule(obj)\n\n    if module:\n        try:\n            module_code = inspect.getsource(module)\n        except (TypeError, OSError):\n            ...  # no source code => no type guards\n        else:\n            _TYPE_GUARD_IMPORTS_RESOLVED.add(module.__name__)\n            _execute_guarded_code(autodoc_mock_imports, obj, module_code)\n\n\ndef _get_type_hint(\n    autodoc_mock_imports: list[str], name: str, obj: Any, localns: dict[Any, MyTypeAliasForwardRef]\n) -> dict[str, Any]:\n    _resolve_type_guarded_imports(autodoc_mock_imports, obj)\n    try:\n        result = get_type_hints(obj, None, localns, include_extras=True)\n    except (AttributeError, TypeError, RecursionError) as exc:\n        # TypeError - slot wrapper, PEP-563 when part of new syntax not supported\n        # RecursionError - some recursive type definitions https://github.com/python/typing/issues/574\n        if isinstance(exc, TypeError) and _future_annotations_imported(obj) and \"unsupported operand type\" in str(exc):\n            result = obj.__annotations__\n        else:\n            result = {}\n    except NameError as exc:\n        _LOGGER.warning(\n            'Cannot resolve forward reference in type annotations of \"%s\": %s',\n            name,\n            exc,\n            type=\"sphinx_autodoc_typehints\",\n            subtype=\"forward_reference\",\n        )\n        result = obj.__annotations__\n    return result\n\n\ndef backfill_type_hints(obj: Any, name: str) -> dict[str, Any]:  # noqa: C901, PLR0911\n    \"\"\"\n    Backfill type hints.\n\n    :param obj: the object\n    :param name: the name\n    :return: backfilled value\n    \"\"\"\n    parse_kwargs = {\"type_comments\": True}\n\n    def _one_child(module: Module) -> stmt | None:\n        children = module.body  # use the body to ignore type comments\n        if len(children) != 1:\n            _LOGGER.warning(\n                'Did not get exactly one node from AST for \"%s\", got %s',\n                name,\n                len(children),\n                type=\"sphinx_autodoc_typehints\",\n                subtype=\"multiple_ast_nodes\",\n            )\n            return None\n        return children[0]\n\n    try:\n        code = textwrap.dedent(normalize_source_lines(inspect.getsource(obj)))\n        obj_ast = ast.parse(code, **parse_kwargs)  # type: ignore[call-overload]  # dynamic kwargs\n    except (OSError, TypeError, SyntaxError):\n        return {}\n\n    obj_ast = _one_child(obj_ast)\n    if obj_ast is None:\n        return {}\n\n    try:\n        type_comment = obj_ast.type_comment  # type: ignore[attr-defined]\n    except AttributeError:\n        return {}\n\n    if not type_comment:\n        return {}\n\n    try:\n        comment_args_str, comment_returns = type_comment.split(\" -> \")\n    except ValueError:\n        _LOGGER.warning(\n            'Unparseable type hint comment for \"%s\": Expected to contain ` -> `',\n            name,\n            type=\"sphinx_autodoc_typehints\",\n            subtype=\"comment\",\n        )\n        return {}\n\n    rv = {}\n    if comment_returns:\n        rv[\"return\"] = comment_returns\n\n    args = load_args(obj_ast)  # type: ignore[arg-type]\n    comment_args = split_type_comment_args(comment_args_str)\n    is_inline = len(comment_args) == 1 and comment_args[0] == \"...\"\n    if not is_inline:\n        if args and args[0].arg in {\"self\", \"cls\"} and len(comment_args) != len(args):\n            comment_args.insert(0, None)  # self/cls may be omitted in type comments, insert blank\n\n        if len(args) != len(comment_args):\n            _LOGGER.warning(\n                'Not enough type comments found on \"%s\"', name, type=\"sphinx_autodoc_typehints\", subtype=\"comment\"\n            )\n            return rv\n\n    for at, arg in enumerate(args):\n        arg_key = getattr(arg, \"arg\", None)\n        if arg_key is None:\n            continue\n\n        value = getattr(arg, \"type_comment\", None) if is_inline else comment_args[at]\n\n        if value is not None:\n            rv[arg_key] = value\n\n    return rv\n\n\ndef load_args(obj_ast: FunctionDef) -> list[Any]:\n    func_args = obj_ast.args\n    args = []\n    pos_only = getattr(func_args, \"posonlyargs\", None)\n    if pos_only:\n        args.extend(pos_only)\n\n    args.extend(func_args.args)\n    if func_args.vararg:\n        args.append(func_args.vararg)\n\n    args.extend(func_args.kwonlyargs)\n    if func_args.kwarg:\n        args.append(func_args.kwarg)\n\n    return args\n\n\ndef split_type_comment_args(comment: str) -> list[str | None]:\n    def add(val: str) -> None:\n        result.append(val.strip().lstrip(\"*\"))  # remove spaces, and var/kw arg marker\n\n    comment = comment.strip().lstrip(\"(\").rstrip(\")\")\n    result: list[str | None] = []\n    if not comment:\n        return result\n\n    brackets, start_arg_at, at = 0, 0, 0\n    for at, char in enumerate(comment):\n        if char in {\"[\", \"(\"}:\n            brackets += 1\n        elif char in {\"]\", \")\"}:\n            brackets -= 1\n        elif char == \",\" and brackets == 0:\n            add(comment[start_arg_at:at])\n            start_arg_at = at + 1\n\n    add(comment[start_arg_at : at + 1])\n    return result\n\n\ndef format_default(app: Sphinx, default: Any, is_annotated: bool) -> str | None:  # noqa: FBT001\n    if default is inspect.Parameter.empty:\n        return None\n    formatted = repr(default).replace(\"\\\\\", \"\\\\\\\\\")\n\n    if is_annotated:\n        if app.config.typehints_defaults.startswith(\"braces\"):\n            return f\" (default: ``{formatted}``)\"\n        return f\", default: ``{formatted}``\"\n    if app.config.typehints_defaults == \"braces-after\":\n        return f\" (default: ``{formatted}``)\"\n    return f\"default: ``{formatted}``\"\n\n\ndef process_docstring(  # noqa: PLR0913, PLR0917\n    app: Sphinx,\n    what: str,\n    name: str,\n    obj: Any,\n    options: Options | None,  # noqa: ARG001\n    lines: list[str],\n) -> None:\n    \"\"\"\n    Process the docstring for an entry.\n\n    :param app: the Sphinx app\n    :param what: the target\n    :param name: the name\n    :param obj: the object\n    :param options: the options\n    :param lines: the lines\n    :return:\n    \"\"\"\n    original_obj = obj\n    obj = obj.fget if isinstance(obj, property) else obj\n    if not callable(obj):\n        return\n    obj = obj.__init__ if inspect.isclass(obj) else obj\n    obj = inspect.unwrap(obj)\n\n    try:\n        signature = sphinx_signature(obj, type_aliases=app.config[\"autodoc_type_aliases\"])\n    except (ValueError, TypeError):\n        signature = None\n\n    localns = {key: MyTypeAliasForwardRef(value) for key, value in app.config[\"autodoc_type_aliases\"].items()}\n    type_hints = get_all_type_hints(app.config.autodoc_mock_imports, obj, name, localns)\n    app.config._annotation_globals = getattr(obj, \"__globals__\", {})  # noqa: SLF001\n    try:\n        _inject_types_to_docstring(type_hints, signature, original_obj, app, what, name, lines)\n    finally:\n        delattr(app.config, \"_annotation_globals\")\n\n\ndef _get_sphinx_line_keyword_and_argument(line: str) -> tuple[str, str | None] | None:\n    \"\"\"\n    Extract a keyword, and its optional argument out of a sphinx field option line.\n\n    For example\n    >>> _get_sphinx_line_keyword_and_argument(\":param parameter:\")\n    (\"param\", \"parameter\")\n    >>> _get_sphinx_line_keyword_and_argument(\":return:\")\n    (\"return\", None)\n    >>> _get_sphinx_line_keyword_and_argument(\"some invalid line\")\n    None\n    \"\"\"\n    param_line_without_description = line.split(\":\", maxsplit=2)\n    if len(param_line_without_description) != 3:  # noqa: PLR2004\n        return None\n\n    split_directive_and_name = param_line_without_description[1].split(maxsplit=1)\n    if len(split_directive_and_name) != 2:  # noqa: PLR2004\n        if not len(split_directive_and_name):\n            return None\n        return split_directive_and_name[0], None\n\n    return tuple(split_directive_and_name)  # type: ignore[return-value]\n\n\ndef _line_is_param_line_for_arg(line: str, arg_name: str) -> bool:\n    \"\"\"Return True if `line` is a valid parameter line for `arg_name`, false otherwise.\"\"\"\n    keyword_and_name = _get_sphinx_line_keyword_and_argument(line)\n    if keyword_and_name is None:\n        return False\n\n    keyword, doc_name = keyword_and_name\n    if doc_name is None:\n        return False\n\n    if keyword not in {\"param\", \"parameter\", \"arg\", \"argument\"}:\n        return False\n\n    return any(doc_name == prefix + arg_name for prefix in (\"\", \"\\\\*\", \"\\\\**\", \"\\\\*\\\\*\"))\n\n\ndef _inject_types_to_docstring(  # noqa: PLR0913, PLR0917\n    type_hints: dict[str, Any],\n    signature: inspect.Signature | None,\n    original_obj: Any,\n    app: Sphinx,\n    what: str,\n    name: str,\n    lines: list[str],\n) -> None:\n    if signature is not None:\n        _inject_signature(type_hints, signature, app, lines)\n    if \"return\" in type_hints:\n        _inject_rtype(type_hints, original_obj, app, what, name, lines)\n\n\ndef _inject_signature(\n    type_hints: dict[str, Any],\n    signature: inspect.Signature,\n    app: Sphinx,\n    lines: list[str],\n) -> None:\n    for arg_name in signature.parameters:\n        _inject_arg_signature(type_hints, signature, app, lines, arg_name)\n\n\ndef _inject_arg_signature(\n    type_hints: dict[str, Any],\n    signature: inspect.Signature,\n    app: Sphinx,\n    lines: list[str],\n    arg_name: str,\n) -> None:\n    annotation = type_hints.get(arg_name)\n\n    default = signature.parameters[arg_name].default\n\n    if arg_name.endswith(\"_\"):\n        arg_name = f\"{arg_name[:-1]}\\\\_\"\n\n    insert_index = None\n    for at, line in enumerate(lines):\n        if _line_is_param_line_for_arg(line, arg_name):\n            # Get the arg_name from the doc to match up for type in case it has a star prefix.\n            # Line is in the correct format so this is guaranteed to return tuple[str, str].\n            _, arg_name = _get_sphinx_line_keyword_and_argument(line)  # type: ignore[assignment, misc]\n            insert_index = at\n            break\n\n    if annotation is not None and insert_index is None and app.config.always_document_param_types:\n        lines.append(f\":param {arg_name}:\")\n        insert_index = len(lines)\n\n    if insert_index is not None:\n        has_preexisting_annotation = False\n\n        if annotation is None:\n            type_annotation, has_preexisting_annotation = _find_preexisting_type_annotation(lines, arg_name)\n        else:\n            short_literals = app.config.python_display_short_literal_types\n            formatted_annotation = add_type_css_class(\n                format_annotation(annotation, app.config, short_literals=short_literals)\n            )\n            type_annotation = f\":type {arg_name}: {formatted_annotation}\"\n\n        if app.config.typehints_defaults:\n            formatted_default = format_default(app, default, annotation is not None or has_preexisting_annotation)\n            if formatted_default:\n                type_annotation = _append_default(app, lines, insert_index, type_annotation, formatted_default)\n\n        lines.insert(insert_index, type_annotation)\n\n\ndef _find_preexisting_type_annotation(lines: list[str], arg_name: str) -> tuple[str, bool]:\n    \"\"\"Find a type entry in the input docstring that matches the given arg name.\"\"\"\n    type_annotation = f\":type {arg_name}: \"\n    for line in lines:\n        if line.startswith(type_annotation):\n            return line, True\n    return type_annotation, False\n\n\ndef _append_default(\n    app: Sphinx, lines: list[str], insert_index: int, type_annotation: str, formatted_default: str\n) -> str:\n    if app.config.typehints_defaults.endswith(\"after\"):\n        # advance the index to the end of the :param: paragraphs\n        # (terminated by a line with no indentation)\n        # append default to the last nonempty line\n        nlines = len(lines)\n        next_index = insert_index + 1\n        append_index = insert_index  # last nonempty line\n        while next_index < nlines and (not lines[next_index] or lines[next_index].startswith(\" \")):\n            if lines[next_index]:\n                append_index = next_index\n            next_index += 1\n        lines[append_index] += formatted_default\n\n    else:  # add to last param doc line\n        type_annotation += formatted_default\n\n    return type_annotation\n\n\n@dataclass\nclass InsertIndexInfo:\n    insert_index: int\n    found_param: bool = False\n    found_return: bool = False\n    found_directive: bool = False\n\n\n# Sphinx allows so many synonyms...\n# See sphinx.domains.python.PyObject\nPARAM_SYNONYMS = (\"param \", \"parameter \", \"arg \", \"argument \", \"keyword \", \"kwarg \", \"kwparam \")\n\n\ndef node_line_no(node: Node) -> int | None:\n    \"\"\"\n    Get the 1-indexed line on which the node starts if possible. If not, return None.\n\n    Descend through the first children until we locate one with a line number or return None if None of them have one.\n\n    I'm not aware of any rst on which this returns None, to find out would require a more detailed analysis of the\n    docutils rst parser source code. An example where the node doesn't have a line number but the first child does is\n    all `definition_list` nodes. It seems like bullet_list and option_list get line numbers, but enum_list also doesn't.\n    \"\"\"\n    if node is None:\n        return None\n\n    while node.line is None and node.children:\n        node = node.children[0]\n    return node.line\n\n\ndef tag_name(node: Node) -> str:\n    return node.tagname  # type:ignore[attr-defined,no-any-return]\n\n\ndef get_insert_index(app: Sphinx, lines: list[str]) -> InsertIndexInfo | None:\n    # 1. If there is an existing :rtype: anywhere, don't insert anything.\n    if any(line.startswith(\":rtype:\") for line in lines):\n        return None\n\n    # 2. If there is a :returns: anywhere, either modify that line or insert\n    #    just before it.\n    for at, line in enumerate(lines):\n        if line.startswith((\":return:\", \":returns:\")):\n            return InsertIndexInfo(insert_index=at, found_return=True)\n\n    # 3. Insert after the parameters.\n    # To find the parameters, parse as a docutils tree.\n    settings = get_default_settings(RSTParser)  # type: ignore[arg-type]\n    settings.env = app.env\n    doc = parse(\"\\n\".join(lines), settings)\n\n    # Find a top level child which is a field_list that contains a field whose\n    # name starts with one of the PARAM_SYNONYMS. This is the parameter list. We\n    # hope there is at most of these.\n    for child in doc.children:\n        if tag_name(child) != \"field_list\":\n            continue\n\n        if not any(c.children[0].astext().startswith(PARAM_SYNONYMS) for c in child.children):\n            continue\n\n        # Found it! Try to insert before the next sibling. If there is no next\n        # sibling, insert at end.\n        # If there is a next sibling but we can't locate a line number, insert\n        # at end. (I don't know of any input where this happens.)\n        next_sibling = child.next_node(descend=False, siblings=True)\n        line_no = node_line_no(next_sibling) if next_sibling else None\n        at = max(line_no - 2, 0) if line_no else len(lines)\n        return InsertIndexInfo(insert_index=at, found_param=True)\n\n    # 4. Insert before examples\n    for child in doc.children:\n        if tag_name(child) in {\"literal_block\", \"paragraph\", \"field_list\"}:\n            continue\n        line_no = node_line_no(child)\n        at = max(line_no - 2, 0) if line_no else len(lines)\n        if lines[at - 1]:  # skip if something on this line\n            break\n        return InsertIndexInfo(insert_index=at, found_directive=True)\n\n    # 5. Otherwise, insert at end\n    return InsertIndexInfo(insert_index=len(lines))\n\n\ndef _inject_rtype(  # noqa: C901, PLR0913, PLR0917\n    type_hints: dict[str, Any],\n    original_obj: Any,\n    app: Sphinx,\n    what: str,\n    name: str,\n    lines: list[str],\n) -> None:\n    if inspect.isclass(original_obj) or inspect.isdatadescriptor(original_obj):\n        return\n    if what == \"method\" and name.endswith(\".__init__\"):  # avoid adding a return type for data class __init__\n        return\n    if not app.config.typehints_document_rtype:\n        return\n    if not app.config.typehints_document_rtype_none and type_hints[\"return\"] is types.NoneType:\n        return\n\n    r = get_insert_index(app, lines)\n    if r is None:\n        return\n\n    insert_index = r.insert_index\n\n    if not app.config.typehints_use_rtype and r.found_return and \" -- \" in lines[insert_index]:\n        return\n\n    short_literals = app.config.python_display_short_literal_types\n    formatted_annotation = add_type_css_class(\n        format_annotation(type_hints[\"return\"], app.config, short_literals=short_literals)\n    )\n\n    if r.found_param and insert_index < len(lines) and lines[insert_index].strip():\n        insert_index -= 1\n\n    if insert_index == len(lines) and not r.found_param:\n        # ensure that :rtype: doesn't get joined with a paragraph of text\n        lines.append(\"\")\n        insert_index += 1\n    if app.config.typehints_use_rtype or not r.found_return:\n        line = f\":rtype: {formatted_annotation}\"\n        lines.insert(insert_index, line)\n        if r.found_directive:\n            lines.insert(insert_index + 1, \"\")\n    else:\n        line = lines[insert_index]\n        lines[insert_index] = f\":return: {formatted_annotation} --{line[line.find(' ') :]}\"\n\n\ndef validate_config(app: Sphinx, env: BuildEnvironment, docnames: list[str]) -> None:  # noqa: ARG001\n    valid = {None, \"comma\", \"braces\", \"braces-after\"}\n    if app.config.typehints_defaults not in valid | {False}:\n        msg = f\"typehints_defaults needs to be one of {valid!r}, not {app.config.typehints_defaults!r}\"\n        raise ValueError(msg)\n\n    formatter = app.config.typehints_formatter\n    if formatter is not None and not callable(formatter):\n        msg = f\"typehints_formatter needs to be callable or `None`, not {formatter}\"\n        raise ValueError(msg)\n\n\ndef unescape(escaped: str) -> str:\n    # For some reason the string we get has a bunch of null bytes in it??\n    # Remove them...\n    escaped = escaped.replace(\"\\x00\", \"\")\n    # For some reason the extra slash before spaces gets lost between the .rst\n    # source and when this directive is called. So don't replace \"\\<space>\" =>\n    # \"<space>\"\n    return re.sub(r\"\\\\([^ ])\", r\"\\1\", escaped)\n\n\ndef add_type_css_class(type_rst: str) -> str:\n    return f\":sphinx_autodoc_typehints_type:`{rst.escape(type_rst)}`\"\n\n\ndef sphinx_autodoc_typehints_type_role(\n    _role: str,\n    _rawtext: str,\n    text: str,\n    _lineno: int,\n    inliner: states.Inliner,\n    _options: dict[str, Any] | None = None,\n    _content: list[str] | None = None,\n) -> tuple[list[Node], list[Node]]:\n    \"\"\"\n    Add css tag around rendered type.\n\n    The body should be escaped rst. This renders its body as rst and wraps the\n    result in <span class=\"sphinx_autodoc_typehints-type\"> </span>\n    \"\"\"\n    unescaped = unescape(text)\n    doc = parse(unescaped, inliner.document.settings)\n    n = nodes.inline(text)\n    n[\"classes\"].append(\"sphinx_autodoc_typehints-type\")\n    n += doc.children[0].children\n    return [n], []\n\n\ndef setup(app: Sphinx) -> dict[str, bool]:\n    app.add_config_value(\"always_document_param_types\", False, \"html\")  # noqa: FBT003\n    app.add_config_value(\"typehints_fully_qualified\", False, \"env\")  # noqa: FBT003\n    app.add_config_value(\"typehints_document_rtype\", True, \"env\")  # noqa: FBT003\n    app.add_config_value(\"typehints_document_rtype_none\", True, \"env\")  # noqa: FBT003\n    app.add_config_value(\"typehints_use_rtype\", True, \"env\")  # noqa: FBT003\n    app.add_config_value(\"typehints_defaults\", None, \"env\")\n    app.add_config_value(\"simplify_optional_unions\", True, \"env\")  # noqa: FBT003\n    app.add_config_value(\"always_use_bars_union\", False, \"env\")  # noqa: FBT003\n    app.add_config_value(\"typehints_formatter\", None, \"env\")\n    app.add_config_value(\"typehints_use_signature\", False, \"env\")  # noqa: FBT003\n    app.add_config_value(\"typehints_use_signature_return\", False, \"env\")  # noqa: FBT003\n    app.add_config_value(\"typehints_fixup_module_name\", None, \"env\")\n    app.add_role(\"sphinx_autodoc_typehints_type\", sphinx_autodoc_typehints_type_role)\n    app.connect(\"env-before-read-docs\", validate_config)  # config may be changed after \u201cconfig-inited\u201d event\n    app.connect(\"autodoc-process-signature\", process_signature)\n    app.connect(\"autodoc-process-docstring\", process_docstring)\n    install_patches(app)\n    return {\"parallel_read_safe\": True, \"parallel_write_safe\": True}\n\n\n__all__ = [\n    \"__version__\",\n    \"backfill_type_hints\",\n\n[9 more lines in file. Use offset=1101 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 8135,
+        "completion_tokens": 93,
+        "cached_tokens": 0,
+        "cost_usd": 0.002673,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 55,
+          "pi_total_tokens": 8228
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3ff6ceeb",
+        "pi_parent_id": "29a4980d",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "G58ba5PVO4KFkdUPvsK26Ak",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-11T06:58:37.983Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Investigating signature formatting errors**\n\nI am currently tracking down where `inspect.unwrap` is invoked and examining how autodoc processes type hints and attributes. By analyzing the specific warning from the traceback, I can pinpoint why the handler function fails during signature generation for `DatabaseModel.created_at`.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_15370639098544589923",
+          "function_name": "bash",
+          "arguments": {
+            "command": "pytest",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_15370639098544589923",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-9.0.3, pluggy-1.6.0\nrootdir: /testbed\nconfigfile: pyproject.toml\ntestpaths: tests\nplugins: cov-7.1.0\ncollected 344 items\n\ntests/test_integration.py .............................................. [ 13%]\n........................................................................ [ 34%]\n..........................................................               [ 51%]\ntests/test_integration_autodoc_type_aliases.py ...                       [ 52%]\ntests/test_integration_issue_384.py .                                    [ 52%]\ntests/test_sphinx_autodoc_typehints.py ................................. [ 61%]\n........................................................................ [ 82%]\n..........................................................               [ 99%]\ntests/test_version.py .                                                  [100%]\n\n=============================== warnings summary ===============================\ntests/test_integration.py: 456 warnings\ntests/test_integration_autodoc_type_aliases.py: 6 warnings\ntests/test_integration_issue_384.py: 2 warnings\ntests/test_sphinx_autodoc_typehints.py: 376 warnings\n  /opt/conda/envs/testbed/lib/python3.12/site-packages/sphinx/ext/napoleon/docstring.py:361: RemovedInSphinx11Warning: The mapping interface for autodoc options objects is deprecated, and will be removed in Sphinx 11. Use attribute access instead.\n    if options:\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n====================== 344 passed, 840 warnings in 21.16s ======================",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14819,
+        "completion_tokens": 301,
+        "cached_tokens": 8135,
+        "cost_usd": 0.00300175,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 282,
+          "pi_total_tokens": 15120
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "06b8f9db",
+        "pi_parent_id": "1d43a5ca",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "HZ8ba_O6DpDqkdUP0YaZqAk",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-11T06:59:02.224Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_15767396549119428183",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "git grep \"autodoc_mock_imports\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_15767396549119428183",
+            "content": "src/sphinx_autodoc_typehints/__init__.py:    autodoc_mock_imports: list[str], obj: Any, name: str, localns: dict[Any, MyTypeAliasForwardRef]\nsrc/sphinx_autodoc_typehints/__init__.py:    result = _get_type_hint(autodoc_mock_imports, name, obj, localns)\nsrc/sphinx_autodoc_typehints/__init__.py:            result = _get_type_hint(autodoc_mock_imports, name, obj, localns)\nsrc/sphinx_autodoc_typehints/__init__.py:def _execute_guarded_code(autodoc_mock_imports: list[str], obj: Any, module_code: str) -> None:\nsrc/sphinx_autodoc_typehints/__init__.py:                with mock(autodoc_mock_imports):\nsrc/sphinx_autodoc_typehints/__init__.py:                    _resolve_type_guarded_imports(autodoc_mock_imports, importlib.import_module(exc.name))\nsrc/sphinx_autodoc_typehints/__init__.py:                    with mock(autodoc_mock_imports):\nsrc/sphinx_autodoc_typehints/__init__.py:def _resolve_type_guarded_imports(autodoc_mock_imports: list[str], obj: Any) -> None:\nsrc/sphinx_autodoc_typehints/__init__.py:            _execute_guarded_code(autodoc_mock_imports, obj, module_code)\nsrc/sphinx_autodoc_typehints/__init__.py:    autodoc_mock_imports: list[str], name: str, obj: Any, localns: dict[Any, MyTypeAliasForwardRef]\nsrc/sphinx_autodoc_typehints/__init__.py:    _resolve_type_guarded_imports(autodoc_mock_imports, obj)\nsrc/sphinx_autodoc_typehints/__init__.py:    type_hints = get_all_type_hints(app.config.autodoc_mock_imports, obj, name, localns)\ntests/roots/test-resolve-typing-guard/demo_typing_guard_dummy.py:from viktor import AI  # module part of autodoc_mock_imports # noqa: F401\ntests/test_sphinx_autodoc_typehints.py:        autodoc_mock_imports=[],\ntests/test_sphinx_autodoc_typehints.py:    app.config.autodoc_mock_imports = [\"mailbox\"]  # create flag\ntests/test_sphinx_autodoc_typehints.py:        autodoc_mock_imports=[],\ntests/test_sphinx_autodoc_typehints.py:        autodoc_mock_imports=[],\ntests/test_sphinx_autodoc_typehints.py:    app.config.autodoc_mock_imports = [\"viktor\"]  # create flag",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 15620,
+        "completion_tokens": 218,
+        "cached_tokens": 12248,
+        "cost_usd": 0.00192404,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 190,
+          "pi_total_tokens": 15838
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "8bcb2560",
+        "pi_parent_id": "26cd0eab",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "NZ8ba8SIN-rOvdIP9_XegQc",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-11T06:59:05.078Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Locating unwrap function calls**\n\nI am examining `src/sphinx_autodoc_typehints/__init__.py` to pinpoint all occurrences of `inspect.unwrap`. My search confirms it is utilized directly within both `process_signature` and `process_docstring`, helping me trace how objects are handled prior to typehint processing.\n\n**Investigating potential wrapper loops**\n\nI am checking for any additional `unwrap` occurrences and analyzing edge cases, particularly how Python's `inspect.unwrap` handles SQLAlchemy mapped columns or objects creating wrapper loops. I need to determine if non-callable descriptors like `mapped_column` could trigger a `ValueError` during unwrapping in `process_signature`.\n\n**Analyzing unwrap exception cause**\n\nI have identified why SQLAlchemy's `mapped_column` triggers a `ValueError` during unwrapping. Because `process_signature` and `process_docstring` invoke `inspect.unwrap` directly without catching exceptions, the wrapper loop error propagates up and crashes the Sphinx signature formatting.",
+      "metrics": {
+        "prompt_tokens": 15684,
+        "completion_tokens": 1177,
+        "cached_tokens": 0,
+        "cost_usd": 0.0076476999999999995,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 1177,
+          "pi_total_tokens": 16861
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5c8957c1",
+        "pi_parent_id": "3c04c706",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Np8ba5rrO8brkdUPtbiZ0QQ",
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 10,
+      "timestamp": "2026-12-11T06:59:07.110Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "738cad30",
+        "pi_parent_id": "90136313",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 11,
+      "timestamp": "2026-12-11T06:59:35.249Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "9e5dd486",
+        "pi_parent_id": "b883cede",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 12,
+      "timestamp": "2026-12-11T06:59:43.273Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "7b0dcc54",
+        "pi_parent_id": "4c1059e3",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 62544,
+    "total_completion_tokens": 2203,
+    "total_cached_tokens": 20383,
+    "total_cost_usd": 0.01876729,
+    "total_steps": 12,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 2006,
+      "pi_total_tokens": 64747
+    }
+  }
+}

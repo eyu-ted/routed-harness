@@ -1,0 +1,51 @@
+Traceback (most recent call last):
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\environments\docker\docker.py", line 1108, in start
+    await self._run_docker_compose_command(["build"])
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\environments\docker\docker.py", line 801, in _run_docker_compose_command
+    result = await self._collect_buffered_output(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\environments\docker\docker.py", line 831, in _collect_buffered_output
+    stdout_bytes, stderr_bytes = await process.communicate(input=stdin_data)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\subprocess.py", line 201, in communicate
+    stdin, stdout, stderr = await tasks.gather(stdin, stdout, stderr)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\subprocess.py", line 181, in _read_stream
+    output = await stream.read()
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py", line 706, in read
+    block = await self.read(self._limit)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py", line 713, in read
+    await self._wait_for_data('read')
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\trial\trial.py", line 1901, in _start_agent_environment
+    await asyncio.wait_for(
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py", line 519, in wait_for
+    async with timeouts.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\asyncio\timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\trial\trial.py", line 614, in run
+    await self._prepare()
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\trial\trial.py", line 657, in _prepare
+    await self._setup_agent_environment()
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\trial\trial.py", line 1895, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "C:\Users\PC\Desktop\trp1 challenge\routed-harness\.venv\Lib\site-packages\harbor\trial\trial.py", line 1908, in _start_agent_environment
+    raise EnvironmentStartTimeoutError(
+harbor.trial.errors.EnvironmentStartTimeoutError: Environment start timed out after 1800.0 seconds

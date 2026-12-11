@@ -1,0 +1,18 @@
+Updated 1 path from 1311a00
+============================= test session starts ==============================
+collecting ... collected 2 items
+
+tests/test_mutmut3.py::test_yield_mutants_for_module FAILED              [ 50%]
+tests/test_mutmut3.py::test_avoid_annotations FAILED                     [100%]
+
+=================================== FAILURES ===================================
+/testbed/tests/test_mutmut3.py:49: assert "\nimport typ...'x_foo'\n\n\n" == "\nimport typ...'x_foo'\n\n\n"
+/testbed/tests/test_mutmut3.py:83: assert "\nimport typ...'x_foo'\n\n\n" == "\nimport typ...'x_foo'\n\n\n"
+----------------- generated xml file: /testbed/testreport.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_mutmut3.py::test_yield_mutants_for_module - assert "\nimpor...
+FAILED tests/test_mutmut3.py::test_avoid_annotations - assert "\nimport typ.....
+============================== 2 failed in 0.09s ===============================
+Updated 1 path from 1311a00
+SWE-rebench results:
+FAILED

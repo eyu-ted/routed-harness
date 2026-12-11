@@ -18,7 +18,7 @@ Status (10 Dec 2026): Phase 3 done, **both routing levels, receipt and `/route`*
   written spec. It is how a floor-path edit, blocked for the cheap model, still gets done.
 - **Receipt:** printed and saved at the end of each run.
 - **Rules:** live in `plugin/policy.yaml`.
-- **Not built yet:** the Harbor run command (Phase 4).
+- **Harbor:** `scripts/run.sh` runs A, B and Best through Harbor (Phase 4, see "Running on Harbor").
 
 ## What is here
 
@@ -48,8 +48,8 @@ Status (10 Dec 2026): Phase 3 done, **both routing levels, receipt and `/route`*
 | What | Version |
 |---|---|
 | Pi | `@earendil-works/pi-coding-agent@1.8.0` (Node ≥ 22.19; the dev container uses Node 22.24) |
-| Harbor | `harbor==0.28.0` (agent adapter: Harbor's built-in `pi` agent, extended in Phase 4) |
-| pi-route | 0.2.0 (`plugin/package.json`); policy 1.0.0; one dependency: `yaml@2.9.0` (exact pin, no dependencies of its own) |
+| Harbor | `harbor==0.28.0` (agent adapter: `harbor/pi_route_agent.py`, built on Harbor's own `pi` agent) |
+| pi-route | 0.3.0 (`plugin/package.json`); policy 1.1.0; prices 0.3.0; one dependency: `yaml@2.9.0` (exact pin, no dependencies of its own) |
 
 ## Install pi-route
 
@@ -107,6 +107,44 @@ docker run --rm --env-file .env -v "$PWD:/work" pi-route-dev bash /work/docker/p
 docker run --rm --env-file .env -v "$PWD:/work" pi-route-dev bash /work/docker/probes/phase2.sh   # two routed sessions
 docker run --rm --env-file .env -v "$PWD:/work" pi-route-dev bash /work/docker/probes/phase3.sh   # delegation, receipt, /route
 ```
+
+## Running on Harbor
+
+Harbor runs on the host (in `.venv`); each task runs in its own SWE-rebench container, where Harbor installs
+Pi 1.8.0. `harbor/pi_route_agent.py` has two agents built on Harbor's own `Pi` agent:
+
+| Agent | Used by | What it adds to Harbor's `Pi` |
+|---|---|---|
+| `PiKeys` | A, B | Passes `GEMINI_API_KEY` and `NVIDIA_API_KEY` to the `pi --print` command only (Harbor passes none for these providers). Installs Pi from a prebuilt runtime tarball instead of the network. Starts `harbor/gemini-proxy.mjs` next to Pi (see below). No plugin. |
+| `PiRoute` | Best | The same, plus: copies `plugin/` into the container, `pi install`s it, merges `plugin/models.json` into Pi's `models.json`, and sets `PI_ROUTE_TRACE_DIR` to the trial's `agent/pi-route/` |
+
+```bash
+python -m venv .venv && .venv/Scripts/pip install harbor==0.28.0   # once (Windows path; .venv/bin on Linux)
+docker run --rm -v "$PWD:/work" -w /work/plugin pi-route-dev npm ci # once: plugin/node_modules (yaml)
+docker run --rm --user root -v "$PWD/.cache:/out" -v "$PWD/docker/pi-runtime:/build:ro" \
+  pi-route-dev bash /build/build.sh                                 # once: .cache/pi-runtime-*.tgz (Node + Pi)
+scripts/prefetch.sh <ids-file>            # pull each task's image first (~1.3 GB each)
+scripts/run.sh <A|B|best> <ids-file>      # one config over the listed tasks, one task at a time
+python scripts/attach_outcomes.py <job-dir>...              # pass/fail into the traces + outcomes.csv
+python scripts/analyze.py <job-dir>... --md out.md          # the figures table
+python scripts/brier.py                                      # PREDICTIONS.md vs FAILURES.md
+```
+
+- Configs: `harbor/configs/A.yaml` (Gemini pinned), `B.yaml` (Nemotron pinned), `best.yaml` (`pi-route/auto`).
+- Keys: `run.sh` loads `.env` into the Harbor process only; they reach the container only in the `pi --print`
+  command, never in a job file. Harbor redacts `*_API_KEY` in its logs.
+- Output: `practice/jobs/<job>/` by default (`JOBS_DIR` to change). Each trial folder has Harbor's
+  `result.json`, Pi's session in `agent/pi/sessions/`, and for Best the pi-route trace in `agent/pi-route/`.
+- `analyze.py` counts everything from Pi's own session files, not from the plugin, and checks the plugin's
+  receipt against them.
+- **Gemini proxy (all three configs):** Pi 1.8.0 ends the session on Gemini's free-tier per-minute 429,
+  because its text says "quota exceeded". `harbor/gemini-proxy.mjs` (Node built-ins only) runs in the task
+  container, and Pi's `models.json` points `providers.google.baseUrl` at it. It keeps under 14 requests per
+  minute and resends a request after a per-minute 429; a per-day 429 and every other response go back to Pi
+  unchanged. Its waits are logged in each trial's `agent/gemini-proxy.jsonl`. Details:
+  `docs/platform-notes.md`. Test: `node --test harbor/tests/*.test.mjs` (in the dev container).
+- `run.sh` sets `PYTHONUTF8=1` (Harbor otherwise reads task files with the Windows code page) and gives the
+  container build 3x Harbor's time; prefetch the images anyway.
 
 ## Credits
 

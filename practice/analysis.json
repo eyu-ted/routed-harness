@@ -1,0 +1,456 @@
+{
+ "configs": {
+  "B": {
+   "tasks": 3,
+   "passed": 2,
+   "paid_usd": 0.0,
+   "list_cost_usd_total": {
+    "uncached_input": 0.042761,
+    "cached_input": 0.482824,
+    "output": 0.009943,
+    "total": 0.535528
+   },
+   "list_cost_usd_per_passed_task": {
+    "uncached_input": 0.021381,
+    "cached_input": 0.241412,
+    "output": 0.004971,
+    "total": 0.267764
+   },
+   "cache_hit_rate": 0.9826,
+   "median_latency_ms_per_call": 2403,
+   "wall_clock_s_per_task_median": 392.528599,
+   "wall_clock_s_total": 3564.0,
+   "switches_model": 0,
+   "switches_effort_only": 0,
+   "delegations": 0,
+   "calls": 733,
+   "calls_per_task_mean": 244.3,
+   "error_calls": 6,
+   "calls_by_model": {
+    "nvidia/nemotron-3.5-lightning-30b-a3b": 733
+   },
+   "trials_ended_in_error": 0,
+   "trials_with_harbor_exception": 1,
+   "unpriced_models": []
+  },
+  "A": {
+   "tasks": 3,
+   "passed": 1,
+   "paid_usd": 0.0,
+   "list_cost_usd_total": {
+    "uncached_input": 0.219971,
+    "cached_input": 0.21768,
+    "output": 0.14762,
+    "total": 0.585271
+   },
+   "list_cost_usd_per_passed_task": {
+    "uncached_input": 0.219971,
+    "cached_input": 0.21768,
+    "output": 0.14762,
+    "total": 0.585271
+   },
+   "cache_hit_rate": 0.9082,
+   "median_latency_ms_per_call": 1897.5,
+   "wall_clock_s_per_task_median": 345.773829,
+   "wall_clock_s_total": 2345.7,
+   "switches_model": 0,
+   "switches_effort_only": 0,
+   "delegations": 0,
+   "calls": 181,
+   "calls_per_task_mean": 60.3,
+   "error_calls": 5,
+   "calls_by_model": {
+    "gemini-3.5-flash-lite": 181
+   },
+   "trials_ended_in_error": 0,
+   "trials_with_harbor_exception": 0,
+   "unpriced_models": []
+  },
+  "Best": {
+   "tasks": 2,
+   "passed": 1,
+   "paid_usd": 0.0,
+   "list_cost_usd_total": {
+    "uncached_input": 0.022232,
+    "cached_input": 0.011157,
+    "output": 0.004754,
+    "total": 0.038143
+   },
+   "list_cost_usd_per_passed_task": {
+    "uncached_input": 0.022232,
+    "cached_input": 0.011157,
+    "output": 0.004754,
+    "total": 0.038143
+   },
+   "cache_hit_rate": 0.8675,
+   "median_latency_ms_per_call": 2403.0,
+   "wall_clock_s_per_task_median": 471.434307,
+   "wall_clock_s_total": 942.9,
+   "switches_model": 2,
+   "switches_effort_only": 15,
+   "delegations": 0,
+   "calls": 92,
+   "calls_per_task_mean": 46.0,
+   "error_calls": 2,
+   "calls_by_model": {
+    "gemini-3.5-flash-lite": 18,
+    "nvidia/nemotron-3.5-lightning-30b-a3b": 74
+   },
+   "trials_ended_in_error": 0,
+   "trials_with_harbor_exception": 0,
+   "unpriced_models": []
+  }
+ },
+ "trials": [
+  {
+   "config": "B",
+   "task": "spulec__freezegun-582",
+   "trial": "spulec__freezegun-582__Qf4a7uV",
+   "passed": true,
+   "reward": 1.0,
+   "exception": null,
+   "ended_in_error": false,
+   "agent_seconds": 171.447109,
+   "calls": 33,
+   "calls_level1": 33,
+   "calls_level2": 0,
+   "error_calls": 0,
+   "calls_by_model": {
+    "nvidia/nemotron-3.5-lightning-30b-a3b": 33
+   },
+   "tokens": {
+    "uncached_input": 40547,
+    "cached_input": 255552,
+    "output": 6244
+   },
+   "cache_hit_rate": 0.8631,
+   "list_cost_usd": {
+    "uncached_input": 0.00202735,
+    "cached_input": 0.00255552,
+    "output": 0.00099904,
+    "total": 0.00558191
+   },
+   "unpriced_models": [],
+   "median_latency_ms": 1477,
+   "switches": {
+    "model": 0,
+    "effort_only": 0
+   },
+   "delegations": 0,
+   "sessions": 1,
+   "plugin_loaded": null,
+   "trace_delegations": null,
+   "receipt_check": null
+  },
+  {
+   "config": "B",
+   "task": "boxed__mutmut-363",
+   "trial": "boxed__mutmut-363__fB2B3CS",
+   "passed": false,
+   "reward": 0.0,
+   "exception": null,
+   "ended_in_error": false,
+   "agent_seconds": 392.528599,
+   "calls": 85,
+   "calls_level1": 85,
+   "calls_level2": 0,
+   "error_calls": 0,
+   "calls_by_model": {
+    "nvidia/nemotron-3.5-lightning-30b-a3b": 85
+   },
+   "tokens": {
+    "uncached_input": 122384,
+    "cached_input": 1434048,
+    "output": 10148
+   },
+   "cache_hit_rate": 0.9214,
+   "list_cost_usd": {
+    "uncached_input": 0.0061192,
+    "cached_input": 0.01434048,
+    "output": 0.00162368,
+    "total": 0.02208336
+   },
+   "unpriced_models": [],
+   "median_latency_ms": 1701,
+   "switches": {
+    "model": 0,
+    "effort_only": 0
+   },
+   "delegations": 0,
+   "sessions": 1,
+   "plugin_loaded": null,
+   "trace_delegations": null,
+   "receipt_check": null
+  },
+  {
+   "config": "B",
+   "task": "tox-dev__sphinx-autodoc-typehints-607",
+   "trial": "tox-dev__sphinx-autodoc-typehint__i4oPrQm",
+   "passed": true,
+   "reward": 1.0,
+   "exception": "AgentTimeoutError",
+   "ended_in_error": false,
+   "agent_seconds": 2999.998121,
+   "calls": 615,
+   "calls_level1": 615,
+   "calls_level2": 0,
+   "error_calls": 6,
+   "calls_by_model": {
+    "nvidia/nemotron-3.5-lightning-30b-a3b": 615
+   },
+   "tokens": {
+    "uncached_input": 692291,
+    "cached_input": 46592832,
+    "output": 45750
+   },
+   "cache_hit_rate": 0.9854,
+   "list_cost_usd": {
+    "uncached_input": 0.03461455,
+    "cached_input": 0.46592832,
+    "output": 0.00732,
+    "total": 0.50786287
+   },
+   "unpriced_models": [],
+   "median_latency_ms": 2582,
+   "switches": {
+    "model": 0,
+    "effort_only": 0
+   },
+   "delegations": 0,
+   "sessions": 1,
+   "plugin_loaded": null,
+   "trace_delegations": null,
+   "receipt_check": null
+  },
+  {
+   "config": "A",
+   "task": "boxed__mutmut-363",
+   "trial": "boxed__mutmut-363__NxNZPDY",
+   "passed": false,
+   "reward": 0.0,
+   "exception": null,
+   "ended_in_error": false,
+   "agent_seconds": 345.773829,
+   "calls": 49,
+   "calls_level1": 49,
+   "calls_level2": 0,
+   "error_calls": 3,
+   "calls_by_model": {
+    "gemini-3.5-flash-lite": 49
+   },
+   "tokens": {
+    "uncached_input": 151311,
+    "cached_input": 963080,
+    "output": 11890
+   },
+   "cache_hit_rate": 0.8642,
+   "list_cost_usd": {
+    "uncached_input": 0.0453933,
+    "cached_input": 0.0288924,
+    "output": 0.029725,
+    "total": 0.1040107
+   },
+   "unpriced_models": [],
+   "median_latency_ms": 1412.0,
+   "switches": {
+    "model": 0,
+    "effort_only": 0
+   },
+   "delegations": 0,
+   "sessions": 1,
+   "plugin_loaded": null,
+   "trace_delegations": null,
+   "receipt_check": null
+  },
+  {
+   "config": "A",
+   "task": "spulec__freezegun-582",
+   "trial": "spulec__freezegun-582__zhrj84k",
+   "passed": true,
+   "reward": 1.0,
+   "exception": null,
+   "ended_in_error": false,
+   "agent_seconds": 155.847288,
+   "calls": 31,
+   "calls_level1": 31,
+   "calls_level2": 0,
+   "error_calls": 1,
+   "calls_by_model": {
+    "gemini-3.5-flash-lite": 31
+   },
+   "tokens": {
+    "uncached_input": 98960,
+    "cached_input": 454889,
+    "output": 7834
+   },
+   "cache_hit_rate": 0.8213,
+   "list_cost_usd": {
+    "uncached_input": 0.029688,
+    "cached_input": 0.01364667,
+    "output": 0.019585,
+    "total": 0.06291967
+   },
+   "unpriced_models": [],
+   "median_latency_ms": 1373.5,
+   "switches": {
+    "model": 0,
+    "effort_only": 0
+   },
+   "delegations": 0,
+   "sessions": 1,
+   "plugin_loaded": null,
+   "trace_delegations": null,
+   "receipt_check": null
+  },
+  {
+   "config": "A",
+   "task": "tox-dev__sphinx-autodoc-typehints-607",
+   "trial": "tox-dev__sphinx-autodoc-typehint__QxbV4Cg",
+   "passed": false,
+   "reward": 0.0,
+   "exception": null,
+   "ended_in_error": false,
+   "agent_seconds": 1844.063152,
+   "calls": 101,
+   "calls_level1": 101,
+   "calls_level2": 0,
+   "error_calls": 1,
+   "calls_by_model": {
+    "gemini-3.5-flash-lite": 101
+   },
+   "tokens": {
+    "uncached_input": 482965,
+    "cached_input": 5838045,
+    "output": 39324
+   },
+   "cache_hit_rate": 0.9236,
+   "list_cost_usd": {
+    "uncached_input": 0.1448895,
+    "cached_input": 0.17514135,
+    "output": 0.09831,
+    "total": 0.41834085
+   },
+   "unpriced_models": [],
+   "median_latency_ms": 2399.5,
+   "switches": {
+    "model": 0,
+    "effort_only": 0
+   },
+   "delegations": 0,
+   "sessions": 1,
+   "plugin_loaded": null,
+   "trace_delegations": null,
+   "receipt_check": null
+  },
+  {
+   "config": "Best",
+   "task": "spulec__freezegun-582",
+   "trial": "spulec__freezegun-582__raMQyVr",
+   "passed": true,
+   "reward": 1.0,
+   "exception": null,
+   "ended_in_error": false,
+   "agent_seconds": 310.268219,
+   "calls": 32,
+   "calls_level1": 32,
+   "calls_level2": 0,
+   "error_calls": 2,
+   "calls_by_model": {
+    "gemini-3.5-flash-lite": 10,
+    "nvidia/nemotron-3.5-lightning-30b-a3b": 22
+   },
+   "tokens": {
+    "uncached_input": 61939,
+    "cached_input": 223156,
+    "output": 5102
+   },
+   "cache_hit_rate": 0.7827,
+   "list_cost_usd": {
+    "uncached_input": 0.0092377,
+    "cached_input": 0.00251292,
+    "output": 0.00224138,
+    "total": 0.013992
+   },
+   "unpriced_models": [],
+   "median_latency_ms": 2066.5,
+   "switches": {
+    "model": 1,
+    "effort_only": 5
+   },
+   "delegations": 0,
+   "sessions": 1,
+   "plugin_loaded": true,
+   "trace_delegations": 0,
+   "receipt_check": {
+    "receipt_calls": 30,
+    "session_calls_ok": 30,
+    "receipt_usd": 0.013992,
+    "session_usd": 0.013992,
+    "receipt_switches": {
+     "model": 1,
+     "effort_only": 5
+    },
+    "session_switches": {
+     "model": 1,
+     "effort_only": 5
+    },
+    "match": true
+   }
+  },
+  {
+   "config": "Best",
+   "task": "boxed__mutmut-363",
+   "trial": "boxed__mutmut-363__iD6uFJF",
+   "passed": false,
+   "reward": 0.0,
+   "exception": null,
+   "ended_in_error": false,
+   "agent_seconds": 632.600395,
+   "calls": 60,
+   "calls_level1": 60,
+   "calls_level2": 0,
+   "error_calls": 0,
+   "calls_by_model": {
+    "gemini-3.5-flash-lite": 8,
+    "nvidia/nemotron-3.5-lightning-30b-a3b": 52
+   },
+   "tokens": {
+    "uncached_input": 101151,
+    "cached_input": 844294,
+    "output": 8245
+   },
+   "cache_hit_rate": 0.893,
+   "list_cost_usd": {
+    "uncached_input": 0.01299405,
+    "cached_input": 0.00864402,
+    "output": 0.0025126,
+    "total": 0.02415067
+   },
+   "unpriced_models": [],
+   "median_latency_ms": 2595.0,
+   "switches": {
+    "model": 1,
+    "effort_only": 10
+   },
+   "delegations": 0,
+   "sessions": 1,
+   "plugin_loaded": true,
+   "trace_delegations": 0,
+   "receipt_check": {
+    "receipt_calls": 60,
+    "session_calls_ok": 60,
+    "receipt_usd": 0.02415067,
+    "session_usd": 0.02415067,
+    "receipt_switches": {
+     "model": 1,
+     "effort_only": 10
+    },
+    "session_switches": {
+     "model": 1,
+     "effort_only": 10
+    },
+    "match": true
+   }
+  }
+ ]
+}

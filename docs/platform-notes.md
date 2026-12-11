@@ -299,6 +299,86 @@ them out of the call count and the cost, while `delegate_end.calls` counts attem
   images. Ids look like `swe-rebench/spulec__freezegun-582`. Full list: `practice/swe-rebench-leaderboard.tasks.json`.
   (Also in the registry: `ibragim-badertdinov/swe-rebench-07-2026`, 111 multi-language tasks.)
 
+## Harbor 0.28.0 in Phase 4 (tested 10 Dec 2026)
+
+- **Keys:** for `google/...` and `nvidia/...` models Harbor's `Pi` agent resolves no key env at all
+  (`model_connection.env` is empty; checked in Python). So stock Harbor + Pi would run with no key. Our adapter
+  (`harbor/pi_route_agent.py`) adds `GEMINI_API_KEY`/`NVIDIA_API_KEY` from the Harbor process to the one
+  `pi --print` exec. Harbor keeps the provider name `google` as given (its own alias `google` → `gemini` is not
+  passed to Pi). The plan above (`--extension`, custom `--provider`) was not needed: `pi install` of the plugin
+  folder plus model `pi-route/auto` is enough.
+- **Task names** need the dataset prefix: `-i swe-rebench/<id>`; a bare id matches nothing.
+- **`pi-route/auto`** makes Harbor's credential preflight unable to pick a key ("No API key selected"), so
+  `best.yaml` sets `skip_credential_checks: true`; the adapter checks both keys itself.
+- **Task container:** each SWE-rebench task has its own image (`swerebench/sweb.eval.x86_64.<repo>-<n>`),
+  1.25-2.2 GB compressed (Docker Hub sizes for 7 tasks). Task limits: agent 3,000 s, verifier 3,000 s,
+  build 1,800 s, 1 CPU, 8 GB memory. Docker Desktop here has 8.18 GB in total.
+- **First practice run failed on the download, not on Pi:** `EnvironmentStartTimeoutError: Environment start
+  timed out after 1800.0 seconds` for `spulec__freezegun-582` (B). Our link pulled the 1.33 GB image at
+  ~0.6 MB/s, so the 30-min build limit ran out before the agent started (no LLM calls were made).
+  Evidence: `practice/jobs/B-practice-1/`. Fix: `scripts/prefetch.sh <ids>` pulls every task image before the
+  runs, and `run.sh` gives the build 3x the time. **For Friday: prefetch the held-out images first** - about
+  30 min per task on this link - so download time stays out of the wall-clock figures and the quota window.
+- **Agent setup timed out (run 1b):** `Agent setup timed out after 360.0 seconds`. Harbor's `Pi.install()`
+  downloads nvm, Node 22 and Pi from the internet in every task container. Fix: `docker/pi-runtime/build.sh`
+  packs Node 22.24.0 + Pi 1.8.0 from our dev image into `.cache/pi-runtime-node22.24.0-pi1.8.0.tgz` (76 MB,
+  git-ignored), and `PiKeys.install()` uploads and unpacks it (about 2 s), then checks `pi --version`.
+  Same Pi version, no network. Falls back to Harbor's install if the tarball is missing.
+- **Network errors while building:** the task Dockerfile downloads `uv` from GitHub; one build failed on that,
+  one `docker pull` failed with `short read: unexpected EOF`. `prefetch.sh` retries a pull 3 times.
+- **Windows encoding crash:** Harbor read the task instruction with the Windows default code page
+  (`UnicodeDecodeError: 'charmap' codec`) for `boxed__mutmut-363`. Fix: `run.sh` sets `PYTHONUTF8=1`.
+- **Logs appear only at the end on Windows:** Harbor copies `/logs` out when a trial ends, so during a run the
+  Pi session is visible only with `docker exec <container> ls /logs/agent/pi/sessions`.
+- **Harbor's token counts match Pi's sessions exactly** (freezegun, B): `n_input_tokens` 296,099 =
+  40,547 uncached + 255,552 cached; output 6,244. So `analyze.py` can trust either source.
+- **A timed-out task can still pass:** the verifier runs on the final repo state after `AgentTimeoutError`.
+  `tox-dev__sphinx-autodoc-typehints-607` (B) passed with reward 1.0 after 3,000 s.
+
+- **Pi ends the session on Gemini's per-minute 429 (found 11 Dec 2026):** the first A practice run stopped both
+  tasks part-way (`practice/jobs/_failed-A-practice-12-429/`). Gemini's free tier answers a per-minute overrun
+  with HTTP 429 "You exceeded your current quota ... Quota exceeded for metric ... per minute", and Pi 1.8.0's
+  `NON_RETRYABLE_PROVIDER_LIMIT_ERROR_PATTERN` contains "quota exceeded", so Pi treats it like a used-up monthly
+  balance: no retry, session over (the 503 "high demand" errors are retried; this is not). The same would end
+  Best's Gemini plan stage and every delegate child. **Fix, the same for A, B and Best:** `harbor/gemini-proxy.mjs`,
+  a small Node proxy started next to Pi in the task container; `~/.pi/agent/models.json` sets only
+  `providers.google.baseUrl` to it (Pi's documented way to put a built-in provider behind a proxy; models and
+  auth unchanged). It starts at most 14 requests per 60 s, and on a per-minute 429 it waits the delay Gemini
+  asks for and sends the same request again; a per-day 429 goes back to Pi unchanged. It never changes a
+  request or response body. Tested against the real API: a burst of 20 requests got 5 per-minute 429s, all
+  were resent, all 20 ended HTTP 200. In the rerun of A every 429 was for **input tokens per minute**
+  (`generate_content_free_tier_input_token_count`, limit 250K), not requests. Each wait is logged in the
+  trial's `agent/gemini-proxy.jsonl`. Cost: proxy waits are inside the wall-clock figures.
+  **The first proxy version crashed** in the A sphinx run (`practice/jobs/_failed-A-practice-sphinx-proxycrash/`):
+  a Gemini stream broke mid-response (`terminated: other side closed`), the stream error was unhandled, the
+  Node process died, and every later call failed with `ECONNREFUSED 127.0.0.1:8787`. Fixed: a stream error
+  now ends only that response (logged as `stream_error`), unexpected exceptions are logged not fatal, and the
+  adapter runs the proxy in a restart loop (an exit is logged as `exited`). Checked offline with a fake
+  upstream that cuts its stream, and by killing the proxy: the next request was served each time.
+
+- **The agent printed both API keys (security, 11 Dec 2026):** in A's freezegun run Gemini ran `env` in the task
+  container. The output held `GEMINI_API_KEY` and `NVIDIA_API_KEY`, so both went into Pi's session, `pi.txt` and
+  `trajectory.json`, and were sent to Google as part of the conversation (the NVIDIA key too). Harbor redacts
+  keys only in its own log. Nothing was committed: `scripts/redact_keys.py` replaced the values in those three
+  files, and `run.sh` now runs it after every job. Prevention: the adapter sets Pi's `shellCommandPrefix` to
+  `unset GEMINI_API_KEY NVIDIA_API_KEY`, which Pi runs before every bash-tool command. Tested: asked to run
+  `env | grep -c _API_KEY`, the agent's shell printed `0` while Pi's own call still worked. Remaining gap: an
+  agent running as root could still read Pi's process environment under `/proc`. Recommendation to the owner:
+  rotate both keys after the runs.
+
+### Practice results, config B (11 Dec 2026, Nemotron only; not held-out)
+
+| Task | Passed | Calls (errors) | List $ | Cache hit | Wall-clock |
+|---|---|---|---|---|---|
+| spulec__freezegun-582 | yes | 33 (0) | $0.0056 | 86% | 171 s |
+| boxed__mutmut-363 | no | 85 (0) | $0.0221 | 92% | 393 s |
+| tox-dev__sphinx-autodoc-typehints-607 | yes | 615 (6) | $0.5079 | 99% | 3,000 s (timeout) |
+
+**Loop on a tool that does not exist:** in the sphinx task Nemotron made the fix within about 113 calls, then
+called a `finish` tool 497 times. Pi has no such tool and answered `Tool finish not found` each time, until
+Harbor's 3,000 s limit. 81% of the calls and about 95% of the list cost were this loop. Evidence:
+`practice/jobs/B-practice-23/tox-dev__sphinx-autodoc-typehints-607__*/agent/pi/sessions/`.
+
 ## Prices and limits (read 10 Dec 2026; `plugin/prices.yaml` 0.2.0)
 
 | | Gemini 3.5 Flash Lite (strong, A) | Nemotron 3.5 Lightning (cheap, B) |
