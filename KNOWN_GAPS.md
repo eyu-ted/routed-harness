@@ -44,7 +44,7 @@ ids); finished after the held-out runs.
     routing. RESULTS.md must say so where it happens.
 12. **LP-1 could stop legitimate repetition,** for example a model polling a slow command that prints the same thing
     5 times. In practice the longest run of identical calls outside the loop was 1.
-12b. **LP-1 misses a loop of two alternating calls.** In the extra B run on pyinfra (`heldout/jobs/B2-pyinfra-*`),
+12b. **LP-1 misses a loop of two alternating calls.** In the extra B run on pyinfra (`runs/B2-pyinfra-*`),
     Nemotron alternated `finish {}` (a tool that does not exist, 276 times) and `echo "Fix complete"` (243 times):
     519 of 583 calls, until the 50-minute limit. The longest run of identical consecutive calls was 3, so LP-1 (5 in a
     row) would not have stopped it. A guard on "the last N calls contain no new call" would.
@@ -66,7 +66,7 @@ ids); finished after the held-out runs.
     no proxy in front of NVIDIA. We put the same proxy in front of NVIDIA (429s waited out, hangs cut off, network
     errors retried) and reran B; Best ran with both. So A-copier, A-pyinfra and A-ytmusicapi ran without the time
     limits and A never had network-error retries (it had no network errors). A-copier's wall-clock is inflated by the
-    wait. Evidence: `heldout/NOTES.md`, `heldout/jobs/_infra-B-*`.
+    wait. Evidence: `heldout/NOTES.md`, `runs/_infra-B-*`.
 18. **Image downloads can be slow** (about 30 minutes per task during practice; the five held-out images took about
     2 minutes each). We download images first, and wall-clock figures count only the agent's working time.
 
@@ -93,6 +93,10 @@ ids); finished after the held-out runs.
 25. **DN-1's notice gives both reasons.** It reads "the strong model made its first edit (or ...)" even when it
     fired on the 8-call limit, which it did in every held-out task. The trace records which one (`strong_edits: 0`),
     but the on-screen line does not say.
+26. **A decision's usage and outcome are separate trace records.** pi-route writes `route_decision` before the
+    call, `usage_reported` after it and `outcome` after grading, not one record holding all three.
+    [scripts/join_traces.py](scripts/join_traces.py) joins them into `traces/best-<task>.decisions.jsonl` (one
+    record per decision, every one of the 457 with its reported usage and outcome).
 
 ## Security
 

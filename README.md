@@ -14,7 +14,8 @@ both on free tiers.
 [CLAIMS.md](CLAIMS.md) (each claim with its file and lines), [FAILURES.md](FAILURES.md) (what went wrong, and the
 interim predictions scored), [DESIGN.md](DESIGN.md) (how it works and why), [POLICY.md](POLICY.md) (every rule in
 plain words, with its line of code), [KNOWN_GAPS.md](KNOWN_GAPS.md) (what it does not do). Held-out list:
-[HELDOUT.md](HELDOUT.md); run log: [heldout/NOTES.md](heldout/NOTES.md).
+[HELDOUT.md](HELDOUT.md); Harbor output of A, B and Best: [runs/](runs/); Best decision records:
+[traces/](traces/); run log: [heldout/NOTES.md](heldout/NOTES.md).
 
 Status (12 Dec 2026): held-out runs done (A 3/5, B 1/5, Best 1/5). **Policy 1.3.0 was frozen before the held-out
 ids** and not changed after.

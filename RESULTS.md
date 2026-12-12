@@ -19,11 +19,22 @@ money saved.
 
 ## Headline
 
-| Config | Passed | Actual $ | Reference $ (5 tasks) | Reference $ per passed task | Cache hit rate | Median latency per call | Median wall-clock per task | Model / effort switches | Delegations | LLM calls (failed) |
-|---|---|---|---|---|---|---|---|---|---|---|
-| A | **3/5** | $0 | $1.2715 | $0.4238 | 82.4% | 4.4 s | 820 s | 0 / 0 | 0 | 224 (29) |
-| B | **1/5** | $0 | $0.2700 | $0.2700 | 96.8% | 6.2 s | 3,000 s | 0 / 0 | 0 | 458 (0) |
-| Best | **1/5** | $0 | $0.4822 | $0.4822 | 93.6% | 2.1 s | 574 s | 13 / 27 | 0 | 457 (9) |
+| Config | Passed | Actual $ | Reference $ (5 tasks) | Reference $ per passed task | of which uncached input | cached input | output | Cache hit rate | Median latency per LLM call | Median wall-clock per task | Model / effort switches | Delegations | LLM calls (failed) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A | **3/5** | $0 | $1.2715 | $0.4238 | $0.2233 | $0.1047 | $0.0958 | 82.4% | 4.4 s | 820 s | 0 / 0 | 0 | 224 (29) |
+| B | **1/5** | $0 | $0.2700 | $0.2700 | $0.0347 | $0.2109 | $0.0244 | 96.8% | 6.2 s | 3,000 s | 0 / 0 | 0 | 458 (0) |
+| Best | **1/5** | $0 | $0.4822 | $0.4822 | $0.1964 | $0.2198 | $0.0659 | 93.6% | 2.1 s | 574 s | 13 / 27 | 0 | 457 (9) |
+
+"Per passed task" divides each configuration's total by its passed tasks. Wall-clock is Harbor's
+`agent_execution` time from each `result.json` (the agent's working time, not image builds or the verifier):
+
+| Task | A | B | Best |
+|---|---|---|---|
+| copier-2646 | 4,431 s (includes about 63 min waiting on one request) | 3,318 s (timeout) | 574 s |
+| hermes-webui-330 | 675 s | 745 s | 212 s |
+| fusesoc-776 | 820 s | 362 s | 600 s |
+| pyinfra-1679 | 181 s | 3,000 s (timeout) | 177 s |
+| ytmusicapi-909 | 2,266 s | 3,722 s (timeout) | 891 s |
 
 **Extra B run at Best's hours (B2, labelled, not the official B result).** Best met no NVIDIA throttling and B a
 lot, so we ran B once more on all five tasks right after Best (12 Dec 06:21-08:18 UTC; decided before seeing any B2
@@ -88,8 +99,8 @@ Gemini calls in Best: 89 of 457 (19%), including 9 failed 503s; that is 89 of th
    proxy from the B rerun, proxy ports moved before B-hermes' rerun and Best. Details and which task ran with what:
    [KNOWN_GAPS.md](KNOWN_GAPS.md) #17 and #23.
 4. **Two re-runs, both for harness faults,** each kept as evidence: the first B run (all five tasks lost to NVIDIA
-   429s, a hang and a DNS failure: `heldout/jobs/_infra-B-*`) and B-hermes (our proxy held the task's test port:
-   `heldout/jobs/_portclash-B-*`). A-hermes failed on Gemini 503s and was **not** re-run.
+   429s, a hang and a DNS failure: `runs/_infra-B-*`) and B-hermes (our proxy held the task's test port:
+   `runs/_portclash-B-*`). A-hermes failed on Gemini 503s and was **not** re-run.
 5. **A-copier's wall-clock** includes about 63 minutes of waiting for one Gemini request that never answered.
 6. **Best used a new Gemini key** (a new Google project, same model and tier); A and B used the old one.
 7. **LP-1 is Best-only.** It fired once (ytmusicapi), after the task was already lost. It would not have stopped

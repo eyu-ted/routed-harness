@@ -1,7 +1,7 @@
 # Held-out run log (11-12 Dec 2026)
 
 Task ids (from the tutors, 11 Dec): `heldout/ids.txt`. Policy frozen at 1.3.0 (commit 60601c9) before they arrived.
-Jobs: `heldout/jobs/<config>-<task>/`, one Harbor job per task, run by `scripts/heldout.sh` (one task at a time).
+Jobs: `runs/<config>-<task>/`, one Harbor job per task, run by `scripts/heldout.sh` (one task at a time).
 Images pulled first by `scripts/prefetch.sh` (11:48-11:58 UTC, about 2 minutes each).
 
 ## Config A (Gemini 3.5 Flash Lite only), 11 Dec 11:51-14:26 UTC: 3/5 passed
@@ -20,7 +20,7 @@ comparison. RESULTS.md must say why it failed.
 
 ## Config B (Nemotron only), first run 11 Dec 14:26-17:35 UTC: 0/5, all on infrastructure (not counted)
 
-Kept as evidence in `heldout/jobs/_infra-B-*` and `heldout/_infra-B-run.txt`.
+Kept as evidence in `runs/_infra-B-*` and `heldout/_infra-B-run.txt`.
 
 | Task | What happened |
 |---|---|

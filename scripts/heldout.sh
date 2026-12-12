@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Held-out runs, one task per Harbor job, each started as soon as its image is in Docker.
 #   scripts/heldout.sh <A|B|best> [ids-file]          (default ids: heldout/ids.txt)
-# Jobs: heldout/jobs/<cfg>-<task>/ . A task whose job already has a result.json is skipped, so the script can be
+# Jobs: runs/<cfg>-<task>/ . A task whose job already has a result.json is skipped, so the script can be
 # re-run after a stop (e.g. the next day, after Gemini's daily quota resets).
 # Stops (exit 3) when Gemini answered "per day" 429: the remaining tasks would fail on quota, not on their merits.
 # Images are pulled by scripts/prefetch.sh (run it first, in the background); this script waits for them.
@@ -11,7 +11,7 @@ cfg=${1:?usage: scripts/heldout.sh <A|B|best> [ids-file]}
 ids=${2:-heldout/ids.txt}
 py=.venv/bin/python; [ -x "$py" ] || py=.venv/Scripts/python
 cache=${HARBOR_TASK_CACHE:-$HOME/.cache/harbor/tasks/packages/swe-rebench}
-export JOBS_DIR=heldout/jobs
+export JOBS_DIR=runs
 mkdir -p "$JOBS_DIR" heldout/logs
 
 while IFS= read -r id || [ -n "$id" ]; do

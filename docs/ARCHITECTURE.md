@@ -369,3 +369,21 @@ docs/            these working notes
    reading usage). Phase 0 reads the pinned version's docs and source first, and this file is updated.
 5. **Windows host.** Harbor and Docker must work under Docker Desktop (WSL2) with at least 4 GB of
    memory and about 30 GB of disk (we have 328 GB free).
+
+## 9. Provider errors: proxy, Pi and pi-route
+
+Every error is logged: proxy waits in `agent/<provider>-proxy.jsonl`, failed calls in Pi's
+session, routing reactions in the pi-route trace.
+
+| Error | Proxy | Pi | pi-route (Best only) |
+|---|---|---|---|
+| 429 per minute | waits (Retry-After or backoff, 2-65 s) and resends, same key | never sees it | - |
+| 429 per day | passes it on | ends the session | - |
+| 503 overloaded | passes it on | retries with backoff | FB-1: after 2 failures in a row, next call goes to the other provider |
+| no answer 120 s / stalled 180 s | cuts it off, resends (or 504) | retries | counts as a failure for FB-1 |
+| network error | resends up to 6 times, then 502 | retries | as above |
+| 413 too big | passes it on | ends the session | not handled (never seen; KNOWN_GAPS #20) |
+
+There is one key per provider, so the proxy never switches key (KNOWN_GAPS #21). **Spend:** actual spend is $0 (free
+tiers). Every call's tokens come from the provider's own usage report in Pi's session; `scripts/analyze.py` prices
+them at the dated list prices in `plugin/prices.yaml` and reports that as reference spend, next to the actual $0.

@@ -48,12 +48,12 @@ answering 0.5 scores 0.25).
 
 | # | Task(s) | What went wrong | Effect | Evidence |
 |---|---|---|---|---|
-| P9 | all 5 | DN-1 handed over on its 8-call limit (`max_plan_calls`) before Gemini had made any edit. The limit was meant as a fallback; on these tasks it was the only trigger | Gemini never changed code; Nemotron made every edit. Best lost pyinfra and fusesoc, which A passed | `route_decision` records with `DN-1` at call 9 and `strong_edits: 0` in each `heldout/jobs/best-*/*/agent/pi-route/*.jsonl` |
+| P9 | all 5 | DN-1 handed over on its 8-call limit (`max_plan_calls`) before Gemini had made any edit. The limit was meant as a fallback; on these tasks it was the only trigger | Gemini never changed code; Nemotron made every edit. Best lost pyinfra and fusesoc, which A passed | `route_decision` records with `DN-1` at call 9 and `strong_edits: 0` in each `runs/best-*/*/agent/pi-route/*.jsonl` |
 | P10 | copier, pyinfra, fusesoc, ytmusicapi | HB-1 brought Gemini back for about 8 calls; Gemini spent them running tests, made no edit, and the rules then stepped down again (DN-2 / quiet signals) | the step-up happened but changed nothing | `handback_note` at call 20 in the same traces |
 | P11 | all 5 | `delegate` was never called (same as P6) | level 2 unused on held-out tasks | `delegations: 0` in every receipt |
 | P12 | all 5 | Effort flapped: 27 effort-only changes in 457 calls (11 in fusesoc) | no extra cost on NVIDIA (cache kept), noise in the trace | [RESULTS.md](RESULTS.md) |
 | P13 | ytmusicapi | The receipt left out 3 failed Gemini calls that still reported usage ($0.0418) | receipt $0.2152 vs sessions $0.2569 | KNOWN_GAPS #24 |
-| P14 | (seen in plain Pi, extra B run on pyinfra) | A loop of two **alternating** calls (`finish {}` 276 times, `echo "Fix complete"` 243 times; longest identical run 3) would get past LP-1, which needs 5 identical calls in a row | 519 of 583 calls wasted in B2-pyinfra; Best would not have been protected | `heldout/jobs/B2-pyinfra-dev__pyinfra-1679/`, KNOWN_GAPS #12b |
+| P14 | (seen in plain Pi, extra B run on pyinfra) | A loop of two **alternating** calls (`finish {}` 276 times, `echo "Fix complete"` 243 times; longest identical run 3) would get past LP-1, which needs 5 identical calls in a row | 519 of 583 calls wasted in B2-pyinfra; Best would not have been protected | `runs/B2-pyinfra-dev__pyinfra-1679/`, KNOWN_GAPS #12b |
 
 LP-1 fired once (ytmusicapi, five identical `echo "Fix complete"` calls) and stopped the run as designed; the task
 was already lost by then (the tests could not import a name the task asked for, as in A).
@@ -65,6 +65,6 @@ was already lost by then (the tests could not import a name the task asked for, 
 | H1 | Practice A | Pi ended sessions on Gemini's per-minute 429 ("quota exceeded") | Gemini proxy waits and resends | `docs/platform-notes.md` |
 | H2 | Practice A | The agent ran `env` and printed both API keys into logs (and Google's context) | keys unset in the agent's shell, logs redacted, every job scanned, keys being rotated | KNOWN_GAPS #19 |
 | H3 | Held-out A-copier | One Gemini request never answered; the run sat idle about 63 minutes (the task still passed) | 120 s / 180 s time limits in the proxy | `heldout/NOTES.md` |
-| H4 | First held-out B run | NVIDIA 429s, a 2 h 45 min hang and a DNS failure ended all 5 tasks | proxy in front of NVIDIA, B rerun | `heldout/jobs/_infra-B-*` |
-| H5 | Held-out B-hermes | Our NVIDIA proxy held port 8788, the task's test port, so the verifier could not run the tests | proxies moved to 47187/47188, B-hermes rerun | `heldout/jobs/_portclash-B-*` |
+| H4 | First held-out B run | NVIDIA 429s, a 2 h 45 min hang and a DNS failure ended all 5 tasks | proxy in front of NVIDIA, B rerun | `runs/_infra-B-*` |
+| H5 | Held-out B-hermes | Our NVIDIA proxy held port 8788, the task's test port, so the verifier could not run the tests | proxies moved to 47187/47188, B-hermes rerun | `runs/_portclash-B-*` |
 | H6 | B practice sphinx | Plain Pi called a `finish` tool that does not exist 497 times | LP-1 (Best only; A and B can still loop) | KNOWN_GAPS #11 |

@@ -107,18 +107,6 @@ NVIDIA (35 requests per minute) since the B rerun. Both are used in all three co
 ran before the time limits were added: KNOWN_GAPS #17). Every trace starts with `plugin_loaded`, which proves the
 plugin ran inside Harbor.
 
-**Provider errors.** Every error is logged: proxy waits in `agent/<provider>-proxy.jsonl`, failed calls in Pi's
-session, routing reactions in the pi-route trace.
-
-| Error | Proxy | Pi | pi-route (Best only) |
-|---|---|---|---|
-| 429 per minute | waits (Retry-After or backoff, 2-65 s) and resends, same key | never sees it | - |
-| 429 per day | passes it on | ends the session | - |
-| 503 overloaded | passes it on | retries with backoff | FB-1: after 2 failures in a row, next call goes to the other provider |
-| no answer 120 s / stalled 180 s | cuts it off, resends (or 504) | retries | counts as a failure for FB-1 |
-| network error | resends up to 6 times, then 502 | retries | as above |
-| 413 too big | passes it on | ends the session | not handled (never seen; KNOWN_GAPS #20) |
-
-There is one key per provider, so the proxy never switches key (KNOWN_GAPS #21). **Spend:** actual spend is $0 (free
-tiers). Every call's tokens come from the provider's own usage report in Pi's session; `scripts/analyze.py` prices
-them at the dated list prices in `plugin/prices.yaml` and reports that as reference spend, next to the actual $0.
+**Provider errors** (429, 503, hangs, network errors, 413): what the proxy, Pi and pi-route each do is in
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) §9. **Spend:** actual $0 (free tiers); `scripts/analyze.py` prices
+each call's reported tokens at the dated list prices in `plugin/prices.yaml` as reference spend.

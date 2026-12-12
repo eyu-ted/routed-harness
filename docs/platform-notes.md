@@ -387,7 +387,7 @@ them out of the call count and the cost, while `delegate_end.calls` counts attem
 
 ### A Gemini request that never answered (held-out job A-copier, 11 Dec 2026)
 
-In `heldout/jobs/A-copier-org__copier-2646` Gemini fixed the bug by 12:04:42 (tests ran, `git status`). The next
+In `runs/A-copier-org__copier-2646` Gemini fixed the bug by 12:04:42 (tests ran, `git status`). The next
 request went through the proxy's per-minute retry (two 429s on input tokens per minute) and its third attempt, at
 about 12:06, got **no response at all**: no headers, no error. The proxy log ends there, and Pi's session ends with
 `turn_start`. Neither the proxy nor Pi had a time limit, so the run sat idle until Harbor's agent limit
@@ -401,7 +401,7 @@ ran without it, A-ytmusicapi was already running. Consequence for RESULTS.md: A-
 
 ### NVIDIA without a proxy (first held-out B run, 11 Dec 2026, 14:26-17:40 UTC)
 
-All five B tasks failed on infrastructure, not on the code (jobs kept as `heldout/jobs/_infra-B-*`):
+All five B tasks failed on infrastructure, not on the code (jobs kept as `runs/_infra-B-*`):
 NVIDIA `429 Too Many Requests` ended three sessions (Pi gives up after its own retries), one request hung for
 2 h 45 min, and one task lost the network (`getaddrinfo ENOTFOUND integrate.api.nvidia.com`). A test from the host at
 17:36 got a 429 on 2 of 3 single requests, so the endpoint was congested, not our process.
