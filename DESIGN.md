@@ -65,6 +65,9 @@ back in 1 call. Reported: 7,008 uncached tokens = $0.000350, 2.6% above the esti
 ([practice/estimates.md](practice/estimates.md)), switches that lost the cache came within 0.6–11% on input cost.
 NVIDIA effort changes were up to 40% low; rounding to 2,112-token blocks (prices 0.4.0) predicts NVIDIA's reported
 cached tokens exactly in 12 of 13 cases.
+**Held-out:** first switches to a model came 10-16% above the reported input cost; switches **back** to a model used
+earlier came 1.2-2.7x too high, because the provider still held that model's earlier prefix and the pricer assumes
+cold (KNOWN_GAPS #27).
 
 ## Context integrity
 

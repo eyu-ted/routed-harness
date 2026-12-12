@@ -97,6 +97,14 @@ ids); finished after the held-out runs.
     call, `usage_reported` after it and `outcome` after grading, not one record holding all three.
     [scripts/join_traces.py](scripts/join_traces.py) joins them into `traces/best-<task>.decisions.jsonl` (one
     record per decision, every one of the 457 with its reported usage and outcome).
+27. **The pricer assumes a switch always meets a cold cache, also when switching back.** In the held-out Best runs
+    the 5 first switches to Nemotron (DN-1) and the FB-1 switch were estimated 10-16% above the reported input cost,
+    with 0 cached tokens as predicted. The 6 switches back to a model used earlier in the task (HB-1 to Gemini, then
+    back to Nemotron) were estimated 1.2-2.7x too high: the provider still held that model's earlier prefix (for
+    example copier call 21: estimate $0.01136 cold, reported 24,473 cached of 38,561 input tokens, $0.00496). The
+    pricer should remember each model's last prefix and the time of its last call. Since a step-up is never held
+    for money (NS-2 applies to moves down), these estimates changed no decision. Table: `traces/*.decisions.jsonl`
+    (`estimate` against `reported_usage`).
 
 ## Security
 
