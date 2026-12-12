@@ -10,12 +10,18 @@ both on free tiers.
 > gpt-oss-20b. NVIDIA retired gpt-oss-20b on 18 Nov 2026 (HTTP 410), and Gemini 3.8 Flash's free tier allows only
 > 20 requests per day. Evidence and tests: `docs/platform-notes.md`. The interim files are left unchanged.
 
-**Read first:** [DESIGN.md](DESIGN.md) (how it works and why), [POLICY.md](POLICY.md) (every rule in plain words, with
-its line of code), [KNOWN_GAPS.md](KNOWN_GAPS.md) (what it does not do).
+**Read first:** [MEMO.md](MEMO.md) (the recommendation), [RESULTS.md](RESULTS.md) (held-out numbers and caveats),
+[CLAIMS.md](CLAIMS.md) (each claim with its file and lines), [FAILURES.md](FAILURES.md) (what went wrong, and the
+interim predictions scored), [DESIGN.md](DESIGN.md) (how it works and why), [POLICY.md](POLICY.md) (every rule in
+plain words, with its line of code), [KNOWN_GAPS.md](KNOWN_GAPS.md) (what it does not do). Held-out list:
+[HELDOUT.md](HELDOUT.md); run log: [heldout/NOTES.md](heldout/NOTES.md).
 
-Status (11 Dec 2026): Phase 5, **policy 1.3.0 frozen before the held-out ids**.
+Status (12 Dec 2026): held-out runs done (A 3/5, B 1/5, Best 1/5). **Policy 1.3.0 was frozen before the held-out
+ids** and not changed after.
+- **What the held-out runs showed:** DN-1 below handed over on its 8-call limit in every task, before the strong
+  model's first edit, so the cheap model wrote all the code (RESULTS.md).
 - **Level 1:** each task starts on the strong model to read and plan (rule ST-1). After its first edit it hands over
-  once to the cheap model (DN-1), and that switch is priced before it happens. Step-up and step-down rules then
+  once to the cheap model (DN-1; at the latest after 8 calls), and that switch is priced before it happens. Step-up and step-down rules then
   change the cheap model's effort. Floors (FL-1: `payments/`, `auth/`) are applied last.
 - **Level 2:** the `delegate` tool runs a sub-task in a fresh child Pi on the strong model. The child sees only the
   written spec. It is how a floor-path edit, blocked for the cheap model, still gets done.

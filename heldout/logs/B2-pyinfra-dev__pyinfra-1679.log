@@ -1,0 +1,32 @@
+LiteLLM could not resolve model 'nvidia/nemotron-3.5-lightning-30b-a3b'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+LiteLLM could not resolve model 'nvidia/nemotron-3.5-lightning-30b-a3b'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+  1/1 Mean: 0.000 ---------------------------------------- 0:50:32 0:00:00
+swe-rebench/swe-rebench-leaderboard • pi • 
+nvidia/nemotron-3.5-lightning-30b-a3b
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          1 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 0.0    │     1 │
+└────────┴───────┘
+
+┌───────────────────┬───────┐
+│ Exception         │ Count │
+├───────────────────┼───────┤
+│ AgentTimeoutError │     1 │
+└───────────────────┴───────┘
+
+Job Info
+Total runtime: 50m 32s
+Results written to heldout\jobs\B2-pyinfra-dev__pyinfra-1679\result.json
+Inspect results by running `harbor view heldout\jobs`
+Share results by running `harbor upload 
+heldout\jobs\B2-pyinfra-dev__pyinfra-1679`
+
+redact_keys: 0 file(s) changed, 0 warning(s)
+job dir: heldout/jobs/B2-pyinfra-dev__pyinfra-1679

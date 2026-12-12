@@ -1,0 +1,3 @@
+{"ts":"2026-12-12T05:36:51.287Z","event":"listening","port":47187,"upstream":"https://generativelanguage.googleapis.com","max_per_min":14}
+{"ts":"2026-12-12T05:41:29.697Z","event":"retry_429","path":"/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent","attempt":1,"wait_ms":31000,"metric":"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"}
+{"ts":"2026-12-12T05:42:02.090Z","event":"recovered","path":"/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent","attempts":2,"status":200}

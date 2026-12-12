@@ -1,0 +1,239 @@
+{
+ "configs": {
+  "B": {
+   "tasks": 5,
+   "passed": 0,
+   "paid_usd": 0.0,
+   "list_cost_usd_total": {
+    "uncached_input": 0.06222,
+    "cached_input": 0.367171,
+    "output": 0.019247,
+    "total": 0.448638
+   },
+   "list_cost_usd_per_passed_task": {
+    "uncached_input": null,
+    "cached_input": null,
+    "output": null,
+    "total": null
+   },
+   "cache_hit_rate": 0.9672,
+   "median_latency_ms_per_call": 1854,
+   "wall_clock_s_per_task_median": 1081.413159,
+   "wall_clock_s_total": 6421.5,
+   "switches_model": 0,
+   "switches_effort_only": 0,
+   "delegations": 0,
+   "calls": 911,
+   "calls_per_task_mean": 182.2,
+   "error_calls": 0,
+   "calls_by_model": {
+    "nvidia/nemotron-3.5-lightning-30b-a3b": 911
+   },
+   "trials_ended_in_error": 0,
+   "trials_with_harbor_exception": 1,
+   "unpriced_models": []
+  }
+ },
+ "trials": [
+  {
+   "config": "B",
+   "task": "copier-org__copier-2646",
+   "trial": "copier-org__copier-2646__s8eBHqV",
+   "passed": false,
+   "reward": 0.0,
+   "exception": null,
+   "ended_in_error": false,
+   "agent_seconds": 787.98935,
+   "calls": 135,
+   "calls_level1": 135,
+   "calls_level2": 0,
+   "error_calls": 0,
+   "calls_by_model": {
+    "nvidia/nemotron-3.5-lightning-30b-a3b": 135
+   },
+   "tokens": {
+    "uncached_input": 194636,
+    "cached_input": 5284224,
+    "output": 27151
+   },
+   "cache_hit_rate": 0.9645,
+   "list_cost_usd": {
+    "uncached_input": 0.0097318,
+    "cached_input": 0.05284224,
+    "output": 0.00434416,
+    "total": 0.0669182
+   },
+   "unpriced_models": [],
+   "median_latency_ms": 1854,
+   "switches": {
+    "model": 0,
+    "effort_only": 0
+   },
+   "delegations": 0,
+   "sessions": 1,
+   "plugin_loaded": null,
+   "trace_delegations": null,
+   "receipt_check": null
+  },
+  {
+   "config": "B",
+   "task": "nesquena__hermes-webui-330_interface",
+   "trial": "nesquena__hermes-webui-330_inter__JTqt3yB",
+   "passed": false,
+   "reward": 0.0,
+   "exception": null,
+   "ended_in_error": false,
+   "agent_seconds": 1241.087369,
+   "calls": 81,
+   "calls_level1": 81,
+   "calls_level2": 0,
+   "error_calls": 0,
+   "calls_by_model": {
+    "nvidia/nemotron-3.5-lightning-30b-a3b": 81
+   },
+   "tokens": {
+    "uncached_input": 143324,
+    "cached_input": 3170112,
+    "output": 17209
+   },
+   "cache_hit_rate": 0.9567,
+   "list_cost_usd": {
+    "uncached_input": 0.0071662,
+    "cached_input": 0.03170112,
+    "output": 0.00275344,
+    "total": 0.04162076
+   },
+   "unpriced_models": [],
+   "median_latency_ms": 4159,
+   "switches": {
+    "model": 0,
+    "effort_only": 0
+   },
+   "delegations": 0,
+   "sessions": 1,
+   "plugin_loaded": null,
+   "trace_delegations": null,
+   "receipt_check": null
+  },
+  {
+   "config": "B",
+   "task": "olofk__fusesoc-776_interface",
+   "trial": "olofk__fusesoc-776_interface__dT3Gzeu",
+   "passed": false,
+   "reward": 0.0,
+   "exception": null,
+   "ended_in_error": false,
+   "agent_seconds": 310.985919,
+   "calls": 34,
+   "calls_level1": 34,
+   "calls_level2": 0,
+   "error_calls": 0,
+   "calls_by_model": {
+    "nvidia/nemotron-3.5-lightning-30b-a3b": 34
+   },
+   "tokens": {
+    "uncached_input": 54268,
+    "cached_input": 344256,
+    "output": 5215
+   },
+   "cache_hit_rate": 0.8638,
+   "list_cost_usd": {
+    "uncached_input": 0.0027134,
+    "cached_input": 0.00344256,
+    "output": 0.0008344,
+    "total": 0.00699036
+   },
+   "unpriced_models": [],
+   "median_latency_ms": 5235.0,
+   "switches": {
+    "model": 0,
+    "effort_only": 0
+   },
+   "delegations": 0,
+   "sessions": 1,
+   "plugin_loaded": null,
+   "trace_delegations": null,
+   "receipt_check": null
+  },
+  {
+   "config": "B",
+   "task": "pyinfra-dev__pyinfra-1679_interface",
+   "trial": "pyinfra-dev__pyinfra-1679_interf__WRJx5hd",
+   "passed": false,
+   "reward": 0.0,
+   "exception": "AgentTimeoutError",
+   "ended_in_error": false,
+   "agent_seconds": 3000.041184,
+   "calls": 583,
+   "calls_level1": 583,
+   "calls_level2": 0,
+   "error_calls": 0,
+   "calls_by_model": {
+    "nvidia/nemotron-3.5-lightning-30b-a3b": 583
+   },
+   "tokens": {
+    "uncached_input": 700708,
+    "cached_input": 24072576,
+    "output": 42221
+   },
+   "cache_hit_rate": 0.9717,
+   "list_cost_usd": {
+    "uncached_input": 0.0350354,
+    "cached_input": 0.24072576,
+    "output": 0.00675536,
+    "total": 0.28251652
+   },
+   "unpriced_models": [],
+   "median_latency_ms": 1632,
+   "switches": {
+    "model": 0,
+    "effort_only": 0
+   },
+   "delegations": 0,
+   "sessions": 1,
+   "plugin_loaded": null,
+   "trace_delegations": null,
+   "receipt_check": null
+  },
+  {
+   "config": "B",
+   "task": "sigma67__ytmusicapi-909_interface",
+   "trial": "sigma67__ytmusicapi-909_interfac__7avMqa3",
+   "passed": false,
+   "reward": 0.0,
+   "exception": null,
+   "ended_in_error": false,
+   "agent_seconds": 1081.413159,
+   "calls": 78,
+   "calls_level1": 78,
+   "calls_level2": 0,
+   "error_calls": 0,
+   "calls_by_model": {
+    "nvidia/nemotron-3.5-lightning-30b-a3b": 78
+   },
+   "tokens": {
+    "uncached_input": 151467,
+    "cached_input": 3845952,
+    "output": 28495
+   },
+   "cache_hit_rate": 0.9621,
+   "list_cost_usd": {
+    "uncached_input": 0.00757335,
+    "cached_input": 0.03845952,
+    "output": 0.0045592,
+    "total": 0.05059207
+   },
+   "unpriced_models": [],
+   "median_latency_ms": 9862.5,
+   "switches": {
+    "model": 0,
+    "effort_only": 0
+   },
+   "delegations": 0,
+   "sessions": 1,
+   "plugin_loaded": null,
+   "trace_delegations": null,
+   "receipt_check": null
+  }
+ ]
+}

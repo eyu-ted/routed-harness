@@ -1,0 +1,28 @@
+Skipping image OS validation for hb__1512c8c062012f25805d22a90ae87d49: docker inspect returned 1
+Running command: chmod 644 /tmp/pi-runtime.tgz
+Command outputs captured
+Running command: set -euo pipefail; tar -xzf /tmp/pi-runtime.tgz -C "$HOME" && . ~/.nvm/nvm.sh && node -v && pi --version
+Command outputs captured
+Running command: rm -f /tmp/pi-runtime.tgz
+Command outputs captured
+Running command: chmod 644 /installed-agent/gemini-proxy.mjs
+Command outputs captured
+Running command: chmod 644 /tmp/pi-models.json
+Command outputs captured
+Running command: mkdir -p ~/.pi/agent && cp /tmp/pi-models.json ~/.pi/agent/models.json && cat ~/.pi/agent/models.json
+Command outputs captured
+Running command: . ~/.nvm/nvm.sh; node -e 'const fs=require("fs"),f=process.env.HOME+"/.pi/agent/settings.json";let s={};try{s=JSON.parse(fs.readFileSync(f,"utf8"))}catch{}s.shellCommandPrefix="unset GEMINI_API_KEY NVIDIA_API_KEY";fs.writeFileSync(f,JSON.stringify(s,null,2));console.log(JSON.stringify(s))'
+Command outputs captured
+Running command: pi_instruction_aa2376a0f7894c238cc61a80404fa849="$PI_INSTRUCTION_AA2376A0F7894C238CC61A80404FA849"; unset PI_INSTRUCTION_AA2376A0F7894C238CC61A80404FA849; . ~/.nvm/nvm.sh; (export GEMINI_PROXY_PORT=47187 GEMINI_PROXY_LOG=/logs/agent/gemini-proxy.jsonl; nohup bash -c 'while true; do node /installed-agent/gemini-proxy.mjs; echo "{\"event\":\"exited\",\"code\":$?}" >> "$GEMINI_PROXY_LOG"; sleep 0.5; done' >/dev/null 2>&1 &); for i in $(seq 1 50); do (exec 3<>/dev/tcp/127.0.0.1/47187) 2>/dev/null && break; sleep 0.1; done; (export GEMINI_PROXY_UPSTREAM=https://integrate.api.nvidia.com GEMINI_PROXY_RPM=35 GEMINI_PROXY_PORT=47188 GEMINI_PROXY_LOG=/logs/agent/nvidia-proxy.jsonl; nohup bash -c 'while true; do node /installed-agent/gemini-proxy.mjs; echo "{\"event\":\"exited\",\"code\":$?}" >> "$GEMINI_PROXY_LOG"; sleep 0.5; done' >/dev/null 2>&1 &); for i in $(seq 1 50); do (exec 3<>/dev/tcp/127.0.0.1/47188) 2>/dev/null && break; sleep 0.1; done; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_aa2376a0f7894c238cc61a80404fa849" | pi --print --mode json --session-dir /logs/agent/pi/sessions --model nvidia/nemotron-3.5-lightning-30b-a3b 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Wrote Pi trajectory to heldout\jobs\B2-pyinfra-dev__pyinfra-1679\pyinfra-dev__pyinfra-1679_interf__WRJx5hd\agent\trajectory.json
+Collecting main service artifacts

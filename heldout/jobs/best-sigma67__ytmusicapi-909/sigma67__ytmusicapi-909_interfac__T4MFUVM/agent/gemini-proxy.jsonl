@@ -1,0 +1,10 @@
+{"ts":"2026-12-12T05:50:48.813Z","event":"listening","port":47187,"upstream":"https://generativelanguage.googleapis.com","max_per_min":14}
+{"ts":"2026-12-12T05:51:39.321Z","event":"pace_wait","wait_ms":11479,"in_window":14}
+{"ts":"2026-12-12T05:52:14.249Z","event":"pace_wait","wait_ms":12398,"in_window":14}
+{"ts":"2026-12-12T05:52:28.338Z","event":"pace_wait","wait_ms":1406,"in_window":14}
+{"ts":"2026-12-12T05:52:30.131Z","event":"retry_429","path":"/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent","attempt":1,"wait_ms":30000,"metric":"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"}
+{"ts":"2026-12-12T05:53:01.431Z","event":"recovered","path":"/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent","attempts":2,"status":200}
+{"ts":"2026-12-12T05:53:08.457Z","event":"retry_429","path":"/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent","attempt":1,"wait_ms":52000,"metric":"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"}
+{"ts":"2026-12-12T05:54:03.044Z","event":"recovered","path":"/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent","attempts":2,"status":200}
+{"ts":"2026-12-12T05:54:15.157Z","event":"retry_429","path":"/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent","attempt":1,"wait_ms":45000,"metric":"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"}
+{"ts":"2026-12-12T05:55:03.042Z","event":"recovered","path":"/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent","attempts":2,"status":503}

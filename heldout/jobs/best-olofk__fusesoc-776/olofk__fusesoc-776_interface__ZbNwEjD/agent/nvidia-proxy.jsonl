@@ -1,0 +1,3 @@
+{"ts":"2026-12-12T06:06:13.870Z","event":"listening","port":47188,"upstream":"https://integrate.api.nvidia.com","max_per_min":35}
+{"ts":"2026-12-12T06:14:31.411Z","event":"upstream_error_retry","path":"/v1/chat/completions","attempt":1,"wait_ms":5000,"error":"UND_ERR_SOCKET"}
+{"ts":"2026-12-12T06:14:38.709Z","event":"recovered","path":"/v1/chat/completions","attempts":2,"status":200}

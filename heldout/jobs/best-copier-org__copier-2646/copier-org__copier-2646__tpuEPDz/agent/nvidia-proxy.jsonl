@@ -1,0 +1,3 @@
+{"ts":"2026-12-12T05:36:51.447Z","event":"listening","port":47188,"upstream":"https://integrate.api.nvidia.com","max_per_min":35}
+{"ts":"2026-12-12T05:39:05.163Z","event":"upstream_timeout","path":"/v1/chat/completions","attempt":1,"after_ms":120000}
+{"ts":"2026-12-12T05:40:06.212Z","event":"recovered","path":"/v1/chat/completions","attempts":2,"status":200}

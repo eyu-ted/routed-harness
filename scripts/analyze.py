@@ -256,30 +256,47 @@ def trial_figures(t: Trial, prices: dict[str, dict[str, float]]) -> dict[str, An
         "sessions": t.sessions,
         "plugin_loaded": t.plugin_loaded,
         "trace_delegations": t.trace_delegations,
-        "receipt_check": receipt_check(t, cost),
+        "receipt_check": receipt_check(t, cost, prices),
     }
 
 
-def receipt_check(t: Trial, cost: dict[str, float]) -> dict[str, Any] | None:
-    """Plugin's own receipt vs this independent count from Pi's sessions."""
+def receipt_check(t: Trial, cost: dict[str, float], prices: dict[str, dict[str, float]] | None = None) -> dict[str, Any] | None:
+    """Plugin's own receipt vs this independent count from Pi's sessions.
+
+    The receipt prices successful calls only. Two kinds of session entries are not in it on purpose:
+    a call that failed but still reported usage (a Gemini 503 in the middle of a reply reports its input
+    tokens; this script prices them, the receipt does not), and a call LP-1 aborted before sending
+    (stopReason "aborted", zero tokens). `match` compares like with like; `failed_call_usd` shows the gap.
+    """
     if t.receipt is None:
         return None
     r = t.receipt
-    ok_calls = sum(1 for c in t.calls if c.ok)
+    sent_ok = [c for c in t.calls if c.ok and (c.input_only or c.cached or c.output or c.cache_write)]
+    failed_with_usage = [c for c in t.calls if not c.ok and (c.input_only or c.cached or c.output)]
+    ok_usd = failed_usd = 0.0
+    for group, acc in ((sent_ok, "ok"), (failed_with_usage, "failed")):
+        for c in group:
+            lc = list_cost(c, prices or {}) if prices else None
+            if lc:
+                if acc == "ok":
+                    ok_usd += lc["total"]
+                else:
+                    failed_usd += lc["total"]
     receipt_calls = (r.get("calls") or {}).get("total")
     receipt_usd = (r.get("cost_usd_list") or {}).get("total")
-    session_usd = round(cost["total"], 8)
     return {
-        # The receipt counts successful calls only; error calls carry no usage.
         "receipt_calls": receipt_calls,
-        "session_calls_ok": ok_calls,
+        "session_calls_ok": len(sent_ok),
         "receipt_usd": receipt_usd,
-        "session_usd": session_usd,
+        "session_usd_ok_calls": round(ok_usd, 8),
+        "session_usd_all": round(cost["total"], 8),
+        "failed_calls_with_usage": len(failed_with_usage),
+        "failed_call_usd": round(failed_usd, 8),
         "receipt_switches": r.get("switches"),
         "session_switches": count_switches(t.calls),
-        "match": receipt_calls == ok_calls
+        "match": receipt_calls == len(sent_ok)
         and receipt_usd is not None
-        and abs(receipt_usd - session_usd) < 1e-6
+        and abs(receipt_usd - ok_usd) < 1e-6
         and r.get("switches") == count_switches(t.calls),
     }
 
@@ -359,8 +376,11 @@ def render_md(figs: dict[str, dict[str, Any]], rows: list[dict[str, Any]]) -> st
             notes.append("last call failed")
         if r["config"] == "Best" and not r["plugin_loaded"]:
             notes.append("NO plugin_loaded")
-        if r["receipt_check"] is not None and not r["receipt_check"]["match"]:
+        rc = r["receipt_check"]
+        if rc is not None and not rc["match"]:
             notes.append("receipt differs from sessions")
+        if rc is not None and rc["failed_calls_with_usage"]:
+            notes.append(f"{rc['failed_calls_with_usage']} failed calls reported usage ({money(rc['failed_call_usd'])}, priced here, not in the receipt)")
         if r["unpriced_models"]:
             notes.append("unpriced: " + ", ".join(r["unpriced_models"]))
         hit = "n/a" if r["cache_hit_rate"] is None else f"{r['cache_hit_rate']:.0%}"

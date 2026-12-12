@@ -16,7 +16,7 @@ mkdir -p "$JOBS_DIR" heldout/logs
 
 while IFS= read -r id || [ -n "$id" ]; do
   id=$(echo "${id%%#*}" | tr -d '[:space:]'); [ -n "$id" ] || continue
-  job="$cfg-${id%%_interface}"
+  job="$cfg${JOB_TAG:-}-${id%%_interface}"   # JOB_TAG: a labelled extra run, e.g. JOB_TAG=2 -> B2-<task>
   if [ -f "$JOBS_DIR/$job/result.json" ]; then echo "$(date -u +%H:%M:%S) $job: done before, skipped"; continue; fi
   rm -rf "${JOBS_DIR:?}/$job"   # a stopped, unfinished job is rerun from the start
 

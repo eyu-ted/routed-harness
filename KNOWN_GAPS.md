@@ -44,6 +44,10 @@ ids); finished after the held-out runs.
     routing. RESULTS.md must say so where it happens.
 12. **LP-1 could stop legitimate repetition,** for example a model polling a slow command that prints the same thing
     5 times. In practice the longest run of identical calls outside the loop was 1.
+12b. **LP-1 misses a loop of two alternating calls.** In the extra B run on pyinfra (`heldout/jobs/B2-pyinfra-*`),
+    Nemotron alternated `finish {}` (a tool that does not exist, 276 times) and `echo "Fix complete"` (243 times):
+    519 of 583 calls, until the 50-minute limit. The longest run of identical consecutive calls was 3, so LP-1 (5 in a
+    row) would not have stopped it. A guard on "the last N calls contain no new call" would.
 
 ## Measurement
 
@@ -82,6 +86,13 @@ ids); finished after the held-out runs.
     the proxies to 47187/47188; `heldout/NOTES.md`). In A-hermes the Gemini proxy held 8787, the app's default
     server port, during the agent's run (the verifier was not affected). Any port can clash with some repo; we only
     checked the five held-out tasks.
+24. **The receipt leaves out usage reported by failed calls.** A Gemini 503 in the middle of a reply still reports
+    its input tokens. In Best-ytmusicapi 3 such calls reported about 130K input tokens ($0.0418 reference), which
+    `scripts/analyze.py` prices and the plugin's receipt does not (receipt $0.2152, sessions $0.2569). Every other
+    figure in the receipt matched the sessions exactly. RESULTS.md uses the sessions' figure.
+25. **DN-1's notice gives both reasons.** It reads "the strong model made its first edit (or ...)" even when it
+    fired on the 8-call limit, which it did in every held-out task. The trace records which one (`strong_edits: 0`),
+    but the on-screen line does not say.
 
 ## Security
 

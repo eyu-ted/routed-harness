@@ -64,3 +64,24 @@ where the app's own server needed 8787; RESULTS.md says so.
 **B-hermes rerun (20:57-21:10 UTC, proxies on 47187/47188):** not passed, a valid result this time: the verifier
 started the task's test server and ran the tests (3 passed, 5 failed). 55 calls, 0 errors seen by Pi, reference
 $0.0258. **Config B final: 1/5** (fusesoc).
+
+## Best (12 Dec, from 05:36 UTC)
+
+Before Best the Gemini key was replaced by a key from a **new Google Cloud project** (the old key had been exposed in
+a practice run; Gemini counts the 500 requests a day per project, so the new project starts with a fresh quota).
+Same model (`gemini-3.5-flash-lite`) and same free tier; one test request answered at 05:35. A and B ran on the old
+key. Best runs with policy 1.3.0, both proxies on 47187/47188.
+
+**Best results (05:36-06:21 UTC):** 1/5 (copier). All five verifiers ran the tests. 0 NVIDIA 429s in any Best trial
+(B last night: 14-77 per task).
+
+## Extra B run, same hours as Best (12 Dec, from 06:25 UTC): `jobs/B2-*`
+
+Decision (12 Dec, before seeing any B2 result): Best ran with no NVIDIA throttling and B with heavy throttling, so
+Best vs B partly measured NVIDIA's load at different hours. We run B once more on all five tasks right after Best.
+**The official B result stays the run above;** B2 is reported next to it as "B, same hours as Best", never instead.
+Same harness as Best (proxies on 47187/47188), same old NVIDIA key.
+
+**B2 results (06:21-08:18 UTC):** 0/5. NVIDIA 429s waited out: copier 0, pyinfra 75, ytmusicapi 45, fusesoc 18,
+hermes 52 (190; last night 268). One timeout (pyinfra: an alternating loop of `finish {}` and `echo "Fix complete"`,
+519 of 583 calls). All verifiers ran the tests. Reported next to the official B, not instead of it.
