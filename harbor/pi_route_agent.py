@@ -56,9 +56,18 @@ REMOTE_RUNTIME = "/tmp/pi-runtime.tgz"
 ROUTED_MODEL = "pi-route/auto"
 PROXY_FILE = Path(__file__).resolve().parent / "gemini-proxy.mjs"
 REMOTE_PROXY = "/installed-agent/gemini-proxy.mjs"
-PROXY_PORT = 8787
+# Ports chosen to be unlikely in a task repo: 8787/8788 (used until 11 Dec 21:00 UTC) are hermes-webui's own server
+# and test ports, so the proxy blocked that task's tests (held-out B-hermes, verifier: "Test server on port 8788 did
+# not start"). See docs/platform-notes.md.
+PROXY_PORT = 47187
 # Pi's google provider default is https://generativelanguage.googleapis.com/v1beta; the proxy forwards the path.
 PROXY_BASE_URL = f"http://127.0.0.1:{PROXY_PORT}/v1beta"
+# A second copy of the same proxy in front of NVIDIA (held-out B, 11 Dec 2026: 429s, a 2 h 45 min hang, a DNS failure).
+# Pi's nvidia provider default is https://integrate.api.nvidia.com/v1.
+NV_PROXY_PORT = 47188
+NV_UPSTREAM = "https://integrate.api.nvidia.com"
+NV_PROXY_BASE_URL = f"http://127.0.0.1:{NV_PROXY_PORT}/v1"
+NV_PROXY_RPM = 35  # NVIDIA's free tier is about 40 requests per minute (docs/platform-notes.md)
 NVM_PREFIX = ". ~/.nvm/nvm.sh; "
 SHELL_PREFIX = "unset " + " ".join(KEY_NAMES)
 
@@ -98,8 +107,8 @@ class PiKeys(Pi):
             raise RuntimeError(f"pi runtime tarball gave Pi {reported[-1:]} not {self._version}")
 
     def _models_json(self) -> dict[str, Any]:
-        """~/.pi/agent/models.json for this agent: only the google baseUrl (models and auth unchanged)."""
-        return {"providers": {"google": {"baseUrl": PROXY_BASE_URL}}}
+        """~/.pi/agent/models.json for this agent: only the two proxy baseUrls (models and auth unchanged)."""
+        return {"providers": {"google": {"baseUrl": PROXY_BASE_URL}, "nvidia": {"baseUrl": NV_PROXY_BASE_URL}}}
 
     @override
     async def configure(self, environment: BaseEnvironment) -> None:
@@ -133,13 +142,18 @@ class PiKeys(Pi):
         )
 
     def _proxy_start(self) -> str:
-        log = shlex.quote((self.environment_logs_dir / "gemini-proxy.jsonl").as_posix())
+        return self._one_proxy(PROXY_PORT, "gemini-proxy.jsonl", "") + self._one_proxy(
+            NV_PROXY_PORT, "nvidia-proxy.jsonl", f"GEMINI_PROXY_UPSTREAM={NV_UPSTREAM} GEMINI_PROXY_RPM={NV_PROXY_RPM} "
+        )
+
+    def _one_proxy(self, port: int, log_name: str, extra_env: str) -> str:
+        log = shlex.quote((self.environment_logs_dir / log_name).as_posix())
         return (
             # restart loop: if the proxy ever exits, it is back within a second (each exit is logged)
-            f"(export GEMINI_PROXY_PORT={PROXY_PORT} GEMINI_PROXY_LOG={log}; nohup bash -c "
+            f"(export {extra_env}GEMINI_PROXY_PORT={port} GEMINI_PROXY_LOG={log}; nohup bash -c "
             f"'while true; do node {REMOTE_PROXY}; echo \"{{\\\"event\\\":\\\"exited\\\",\\\"code\\\":$?}}\" >> \"$GEMINI_PROXY_LOG\"; sleep 0.5; done' "
             f">/dev/null 2>&1 &); "
-            f"for i in $(seq 1 50); do (exec 3<>/dev/tcp/127.0.0.1/{PROXY_PORT}) 2>/dev/null && break; sleep 0.1; done; "
+            f"for i in $(seq 1 50); do (exec 3<>/dev/tcp/127.0.0.1/{port}) 2>/dev/null && break; sleep 0.1; done; "
         )
 
     def _run_env(self, environment: BaseEnvironment) -> dict[str, str]:
@@ -190,6 +204,7 @@ class PiRoute(PiKeys):
         # plugin/models.json turns on reasoning effort for Nemotron (docs/platform-notes.md T19/T20).
         merged = json.loads((PLUGIN_DIR / "models.json").read_text(encoding="utf-8"))
         merged.setdefault("providers", {}).setdefault("google", {})["baseUrl"] = PROXY_BASE_URL
+        merged["providers"].setdefault("nvidia", {})["baseUrl"] = NV_PROXY_BASE_URL
         return merged
 
     @override

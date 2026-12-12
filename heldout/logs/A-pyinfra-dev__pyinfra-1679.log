@@ -1,0 +1,25 @@
+LiteLLM could not resolve model 'google/gemini-3.5-flash-lite'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+LiteLLM could not resolve model 'google/gemini-3.5-flash-lite'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+  1/1 Mean: 1.000 ---------------------------------------- 0:04:11 0:00:00
+swe-rebench/swe-rebench-leaderboard • pi • google/gemini-3.5-flash-lite
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 4m 11s
+Results written to heldout\jobs\A-pyinfra-dev__pyinfra-1679\result.json
+Inspect results by running `harbor view heldout\jobs`
+Share results by running `harbor upload 
+heldout\jobs\A-pyinfra-dev__pyinfra-1679`
+
+redact_keys: 0 file(s) changed, 0 warning(s)
+job dir: heldout/jobs/A-pyinfra-dev__pyinfra-1679

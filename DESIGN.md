@@ -102,5 +102,23 @@ tarball and, for Best only, installs pi-route and points its trace at the trial'
 passed to the `pi` process only, and the agent's shell has them unset: in a practice run the agent printed them with
 `env`, and [scripts/redact_keys.py](scripts/redact_keys.py) now checks every job. A small proxy
 ([harbor/gemini-proxy.mjs](harbor/gemini-proxy.mjs)) paces Gemini at 14 requests per minute and retries per-minute
-429s, because Pi ends a session on Gemini's "quota exceeded" text. It is used in all three configurations. Every
-trace starts with `plugin_loaded`, which proves the plugin ran inside Harbor.
+429s, because Pi ends a session on Gemini's "quota exceeded" text. A second copy of the same proxy sits in front of
+NVIDIA (35 requests per minute) since the B rerun. Both are used in all three configurations (A's first three tasks
+ran before the time limits were added: KNOWN_GAPS #17). Every trace starts with `plugin_loaded`, which proves the
+plugin ran inside Harbor.
+
+**Provider errors.** Every error is logged: proxy waits in `agent/<provider>-proxy.jsonl`, failed calls in Pi's
+session, routing reactions in the pi-route trace.
+
+| Error | Proxy | Pi | pi-route (Best only) |
+|---|---|---|---|
+| 429 per minute | waits (Retry-After or backoff, 2-65 s) and resends, same key | never sees it | - |
+| 429 per day | passes it on | ends the session | - |
+| 503 overloaded | passes it on | retries with backoff | FB-1: after 2 failures in a row, next call goes to the other provider |
+| no answer 120 s / stalled 180 s | cuts it off, resends (or 504) | retries | counts as a failure for FB-1 |
+| network error | resends up to 6 times, then 502 | retries | as above |
+| 413 too big | passes it on | ends the session | not handled (never seen; KNOWN_GAPS #20) |
+
+There is one key per provider, so the proxy never switches key (KNOWN_GAPS #21). **Spend:** actual spend is $0 (free
+tiers). Every call's tokens come from the provider's own usage report in Pi's session; `scripts/analyze.py` prices
+them at the dated list prices in `plugin/prices.yaml` and reports that as reference spend, next to the actual $0.

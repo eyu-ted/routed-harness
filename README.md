@@ -148,7 +148,10 @@ python scripts/brier.py                                      # PREDICTIONS.md vs
   because its text says "quota exceeded". `harbor/gemini-proxy.mjs` (Node built-ins only) runs in the task
   container, and Pi's `models.json` points `providers.google.baseUrl` at it. It keeps under 14 requests per
   minute and resends a request after a per-minute 429; a per-day 429 and every other response go back to Pi
-  unchanged. Its waits are logged in each trial's `agent/gemini-proxy.jsonl`. Details:
+  unchanged. Its waits are logged in each trial's `agent/gemini-proxy.jsonl`. It also cuts off a request with no
+  answer after 120 s (or stalled for 180 s) and resends it, and retries network errors.
+- **NVIDIA proxy (all three configs, from the B rerun on):** a second copy of the same proxy on port 47188 (the Gemini one on 47187; until 11 Dec 21:00 UTC 8787/8788, which clashed with a task: platform-notes) in front
+  of `https://integrate.api.nvidia.com` (35 requests per minute), logged in `agent/nvidia-proxy.jsonl`. Details:
   `docs/platform-notes.md`. Test: `node --test harbor/tests/*.test.mjs` (in the dev container).
 - `run.sh` sets `PYTHONUTF8=1` (Harbor otherwise reads task files with the Windows code page) and gives the
   container build 3x Harbor's time; prefetch the images anyway.

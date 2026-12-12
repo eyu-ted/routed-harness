@@ -1,0 +1,84 @@
+{"ts":"2026-12-11T20:42:04.973Z","event":"listening","port":8788,"upstream":"https://integrate.api.nvidia.com","max_per_min":35}
+{"ts":"2026-12-11T20:42:07.099Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:42:17.461Z","event":"retry_429","path":"/v1/chat/completions","attempt":2,"wait_ms":20000,"metric":null}
+{"ts":"2026-12-11T20:42:37.905Z","event":"recovered","path":"/v1/chat/completions","attempts":3,"status":200}
+{"ts":"2026-12-11T20:42:43.210Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:42:53.730Z","event":"retry_429","path":"/v1/chat/completions","attempt":2,"wait_ms":20000,"metric":null}
+{"ts":"2026-12-11T20:43:14.236Z","event":"retry_429","path":"/v1/chat/completions","attempt":3,"wait_ms":40000,"metric":null}
+{"ts":"2026-12-11T20:43:54.972Z","event":"recovered","path":"/v1/chat/completions","attempts":4,"status":200}
+{"ts":"2026-12-11T20:43:59.106Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:44:09.987Z","event":"recovered","path":"/v1/chat/completions","attempts":2,"status":200}
+{"ts":"2026-12-11T20:44:41.700Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:44:52.301Z","event":"retry_429","path":"/v1/chat/completions","attempt":2,"wait_ms":20000,"metric":null}
+{"ts":"2026-12-11T20:45:13.890Z","event":"recovered","path":"/v1/chat/completions","attempts":3,"status":200}
+{"ts":"2026-12-11T20:45:14.524Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:45:25.581Z","event":"recovered","path":"/v1/chat/completions","attempts":2,"status":200}
+{"ts":"2026-12-11T20:45:31.872Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:45:42.891Z","event":"recovered","path":"/v1/chat/completions","attempts":2,"status":200}
+{"ts":"2026-12-11T20:45:47.804Z","event":"pace_wait","wait_ms":3948,"in_window":35}
+{"ts":"2026-12-11T20:45:51.750Z","event":"pace_wait","wait_ms":20608,"in_window":35}
+{"ts":"2026-12-11T20:46:12.368Z","event":"pace_wait","wait_ms":2034,"in_window":35}
+{"ts":"2026-12-11T20:46:14.405Z","event":"pace_wait","wait_ms":10172,"in_window":35}
+{"ts":"2026-12-11T20:46:24.584Z","event":"pace_wait","wait_ms":1720,"in_window":35}
+{"ts":"2026-12-11T20:46:26.306Z","event":"pace_wait","wait_ms":5009,"in_window":35}
+{"ts":"2026-12-11T20:46:31.319Z","event":"pace_wait","wait_ms":10609,"in_window":35}
+{"ts":"2026-12-11T20:46:41.935Z","event":"pace_wait","wait_ms":2174,"in_window":35}
+{"ts":"2026-12-11T20:46:44.110Z","event":"pace_wait","wait_ms":260,"in_window":35}
+{"ts":"2026-12-11T20:46:52.076Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:47:02.876Z","event":"retry_429","path":"/v1/chat/completions","attempt":2,"wait_ms":20000,"metric":null}
+{"ts":"2026-12-11T20:47:23.872Z","event":"recovered","path":"/v1/chat/completions","attempts":3,"status":200}
+{"ts":"2026-12-11T20:48:05.348Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:48:16.514Z","event":"recovered","path":"/v1/chat/completions","attempts":2,"status":200}
+{"ts":"2026-12-11T20:48:31.644Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:48:42.926Z","event":"recovered","path":"/v1/chat/completions","attempts":2,"status":200}
+{"ts":"2026-12-11T20:48:45.248Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:48:51.851Z","event":"stream_idle_timeout","path":"/health","after_ms":180000}
+{"ts":"2026-12-11T20:48:51.852Z","event":"stream_error","path":"/health","error":"Error: gemini-proxy: response stalled"}
+{"ts":"2026-12-11T20:48:56.372Z","event":"recovered","path":"/v1/chat/completions","attempts":2,"status":200}
+{"ts":"2026-12-11T20:49:04.483Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:49:12.688Z","event":"stream_idle_timeout","path":"/health","after_ms":180000}
+{"ts":"2026-12-11T20:49:12.688Z","event":"stream_error","path":"/health","error":"Error: gemini-proxy: response stalled"}
+{"ts":"2026-12-11T20:49:14.507Z","event":"stream_idle_timeout","path":"/health","after_ms":180000}
+{"ts":"2026-12-11T20:49:14.507Z","event":"stream_error","path":"/health","error":"Error: gemini-proxy: response stalled"}
+{"ts":"2026-12-11T20:49:15.145Z","event":"retry_429","path":"/v1/chat/completions","attempt":2,"wait_ms":20000,"metric":null}
+{"ts":"2026-12-11T20:49:24.912Z","event":"stream_idle_timeout","path":"/health","after_ms":180000}
+{"ts":"2026-12-11T20:49:24.913Z","event":"stream_error","path":"/health","error":"Error: gemini-proxy: response stalled"}
+{"ts":"2026-12-11T20:49:26.401Z","event":"stream_idle_timeout","path":"/health","after_ms":180000}
+{"ts":"2026-12-11T20:49:26.402Z","event":"stream_error","path":"/health","error":"Error: gemini-proxy: response stalled"}
+{"ts":"2026-12-11T20:49:31.622Z","event":"stream_idle_timeout","path":"/health","after_ms":180000}
+{"ts":"2026-12-11T20:49:31.623Z","event":"stream_error","path":"/health","error":"Error: gemini-proxy: response stalled"}
+{"ts":"2026-12-11T20:49:36.086Z","event":"recovered","path":"/v1/chat/completions","attempts":3,"status":200}
+{"ts":"2026-12-11T20:49:42.237Z","event":"stream_idle_timeout","path":"/health","after_ms":180000}
+{"ts":"2026-12-11T20:49:42.237Z","event":"stream_error","path":"/health","error":"Error: gemini-proxy: response stalled"}
+{"ts":"2026-12-11T20:49:44.207Z","event":"stream_idle_timeout","path":"/health","after_ms":180000}
+{"ts":"2026-12-11T20:49:44.207Z","event":"stream_error","path":"/health","error":"Error: gemini-proxy: response stalled"}
+{"ts":"2026-12-11T20:49:45.416Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:49:56.598Z","event":"recovered","path":"/v1/chat/completions","attempts":2,"status":200}
+{"ts":"2026-12-11T20:49:59.233Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:50:12.117Z","event":"recovered","path":"/v1/chat/completions","attempts":2,"status":200}
+{"ts":"2026-12-11T20:50:12.953Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:50:24.183Z","event":"recovered","path":"/v1/chat/completions","attempts":2,"status":200}
+{"ts":"2026-12-11T20:50:27.770Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:50:40.524Z","event":"retry_429","path":"/v1/chat/completions","attempt":2,"wait_ms":20000,"metric":null}
+{"ts":"2026-12-11T20:51:01.763Z","event":"recovered","path":"/v1/chat/completions","attempts":3,"status":200}
+{"ts":"2026-12-11T20:51:13.291Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:51:24.007Z","event":"retry_429","path":"/v1/chat/completions","attempt":2,"wait_ms":20000,"metric":null}
+{"ts":"2026-12-11T20:51:44.695Z","event":"retry_429","path":"/v1/chat/completions","attempt":3,"wait_ms":40000,"metric":null}
+{"ts":"2026-12-11T20:52:25.729Z","event":"recovered","path":"/v1/chat/completions","attempts":4,"status":200}
+{"ts":"2026-12-11T20:52:41.074Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:52:51.729Z","event":"retry_429","path":"/v1/chat/completions","attempt":2,"wait_ms":20000,"metric":null}
+{"ts":"2026-12-11T20:53:12.710Z","event":"recovered","path":"/v1/chat/completions","attempts":3,"status":200}
+{"ts":"2026-12-11T20:53:16.323Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:53:27.349Z","event":"recovered","path":"/v1/chat/completions","attempts":2,"status":200}
+{"ts":"2026-12-11T20:53:59.578Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:54:10.700Z","event":"recovered","path":"/v1/chat/completions","attempts":2,"status":200}
+{"ts":"2026-12-11T20:54:15.243Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:54:25.981Z","event":"retry_429","path":"/v1/chat/completions","attempt":2,"wait_ms":20000,"metric":null}
+{"ts":"2026-12-11T20:54:47.225Z","event":"recovered","path":"/v1/chat/completions","attempts":3,"status":200}
+{"ts":"2026-12-11T20:54:54.347Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:55:05.303Z","event":"recovered","path":"/v1/chat/completions","attempts":2,"status":200}
+{"ts":"2026-12-11T20:55:09.882Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:55:20.644Z","event":"retry_429","path":"/v1/chat/completions","attempt":2,"wait_ms":20000,"metric":null}
+{"ts":"2026-12-11T20:55:41.713Z","event":"recovered","path":"/v1/chat/completions","attempts":3,"status":200}
+{"ts":"2026-12-11T20:55:44.930Z","event":"retry_429","path":"/v1/chat/completions","attempt":1,"wait_ms":10000,"metric":null}
+{"ts":"2026-12-11T20:55:56.047Z","event":"recovered","path":"/v1/chat/completions","attempts":2,"status":200}

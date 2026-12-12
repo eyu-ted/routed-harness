@@ -1,0 +1,11 @@
+11:48:12 copier-org__copier-2646 <- swerebench/sweb.eval.x86_64.copier-org_1776_copier-2646:latest
+docker.io/swerebench/sweb.eval.x86_64.copier-org_1776_copier-2646:latest
+11:50:50 pyinfra-dev__pyinfra-1679_interface <- swerebench/sweb.eval.x86_64.pyinfra-dev_1776_pyinfra-1679_interface:latest
+docker.io/swerebench/sweb.eval.x86_64.pyinfra-dev_1776_pyinfra-1679_interface:latest
+11:52:48 sigma67__ytmusicapi-909_interface <- swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface:latest
+docker.io/swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface:latest
+11:54:35 olofk__fusesoc-776_interface <- swerebench/sweb.eval.x86_64.olofk_1776_fusesoc-776_interface:latest
+docker.io/swerebench/sweb.eval.x86_64.olofk_1776_fusesoc-776_interface:latest
+11:56:24 nesquena__hermes-webui-330_interface <- swerebench/sweb.eval.x86_64.nesquena_1776_hermes-webui-330_interface:latest
+docker.io/swerebench/sweb.eval.x86_64.nesquena_1776_hermes-webui-330_interface:latest
+prefetch done (0 failed)

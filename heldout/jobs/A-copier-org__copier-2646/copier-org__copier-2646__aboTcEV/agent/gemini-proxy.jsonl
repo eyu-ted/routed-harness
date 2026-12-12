@@ -1,0 +1,12 @@
+{"ts":"2026-12-11T11:55:07.414Z","event":"listening","port":8787,"upstream":"https://generativelanguage.googleapis.com","max_per_min":14}
+{"ts":"2026-12-11T11:58:37.846Z","event":"retry_429","path":"/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent","attempt":1,"wait_ms":22000,"metric":"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"}
+{"ts":"2026-12-11T11:59:01.180Z","event":"retry_429","path":"/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent","attempt":2,"wait_ms":59000,"metric":"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"}
+{"ts":"2026-12-11T12:00:03.281Z","event":"recovered","path":"/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent","attempts":3,"status":200}
+{"ts":"2026-12-11T12:00:17.995Z","event":"retry_429","path":"/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent","attempt":1,"wait_ms":42000,"metric":"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"}
+{"ts":"2026-12-11T12:01:01.425Z","event":"retry_429","path":"/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent","attempt":2,"wait_ms":59000,"metric":"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"}
+{"ts":"2026-12-11T12:02:03.224Z","event":"recovered","path":"/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent","attempts":3,"status":200}
+{"ts":"2026-12-11T12:02:16.512Z","event":"retry_429","path":"/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent","attempt":1,"wait_ms":44000,"metric":"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"}
+{"ts":"2026-12-11T12:03:02.678Z","event":"retry_429","path":"/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent","attempt":2,"wait_ms":58000,"metric":"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"}
+{"ts":"2026-12-11T12:04:02.736Z","event":"recovered","path":"/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent","attempts":3,"status":200}
+{"ts":"2026-12-11T12:04:43.528Z","event":"retry_429","path":"/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent","attempt":1,"wait_ms":17000,"metric":"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"}
+{"ts":"2026-12-11T12:05:01.633Z","event":"retry_429","path":"/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent","attempt":2,"wait_ms":58000,"metric":"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"}

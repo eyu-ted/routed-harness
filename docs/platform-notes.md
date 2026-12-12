@@ -385,6 +385,43 @@ them out of the call count and the cost, while `delegate_end.calls` counts attem
   agent running as root could still read Pi's process environment under `/proc`. Recommendation to the owner:
   rotate both keys after the runs.
 
+### A Gemini request that never answered (held-out job A-copier, 11 Dec 2026)
+
+In `heldout/jobs/A-copier-org__copier-2646` Gemini fixed the bug by 12:04:42 (tests ran, `git status`). The next
+request went through the proxy's per-minute retry (two 429s on input tokens per minute) and its third attempt, at
+about 12:06, got **no response at all**: no headers, no error. The proxy log ends there, and Pi's session ends with
+`turn_start`. Neither the proxy nor Pi had a time limit, so the run sat idle until Harbor's agent limit
+(`agent_execution` 4,431 s, `AgentTimeoutError`). The verifier still ran and the task **passed** (reward 1.0).
+→ **Fix (harness, not policy):** the proxy now aborts an upstream that sends no headers within 120 s and sends the
+request again (same retry budget; a 504 with a clear message when the budget is used up), and cuts off a response that
+stalls for 180 s. Tests: `harbor/tests/gemini-proxy-timeout.test.mjs` (a fake upstream that hangs, never answers, or
+stalls). The fix applies from the third A task on (each trial copies the proxy when it starts): A-copier and A-pyinfra
+ran without it, A-ytmusicapi was already running. Consequence for RESULTS.md: A-copier's wall-clock includes about
+63 minutes of waiting for a request that never answered.
+
+### NVIDIA without a proxy (first held-out B run, 11 Dec 2026, 14:26-17:40 UTC)
+
+All five B tasks failed on infrastructure, not on the code (jobs kept as `heldout/jobs/_infra-B-*`):
+NVIDIA `429 Too Many Requests` ended three sessions (Pi gives up after its own retries), one request hung for
+2 h 45 min, and one task lost the network (`getaddrinfo ENOTFOUND integrate.api.nvidia.com`). A test from the host at
+17:36 got a 429 on 2 of 3 single requests, so the endpoint was congested, not our process.
+-> **Fix (harness, not policy):** the same proxy now also runs in front of NVIDIA (port 8788, upstream
+`https://integrate.api.nvidia.com`, 35 requests per minute; `models.json` sets `providers.nvidia.baseUrl`). Any 429
+without a per-day marker is waited out (Retry-After, else 10 s doubling to 60 s) and resent; fetch errors are
+resent up to 6 times (5 s doubling); the 120 s / 180 s time limits apply. 503s still go to Pi, as for Gemini.
+Tests: 7/7 in `harbor/tests/`. Live: Pi in the dev container answered through it; in the rerun trial the proxy logged
+`retry_429` waits of 10 s and 20 s and the requests then succeeded.
+**Rerun B, copier:** 66 `retry_429`, 40 `recovered`, 5 `upstream_error_retry`; Pi saw 0 failed calls in 94, but
+the waits used up the 50-minute agent limit (`AgentTimeoutError`, reward 0). With the proxy, congestion turns into
+time instead of errors.
+
+### The proxy took a port the task needed (held-out B-hermes, 11 Dec 2026)
+
+hermes-webui serves on 8787 and starts a test server on 8788 (`HERMES_WEBUI_TEST_PORT`). Those were our proxy ports,
+and the proxies keep running after Pi exits, into the verifier. B-hermes' verifier: 8 errors, "Test server on port
+8788 did not start within 20s". A scan of all held-out sessions found no other task using either port.
+-> The proxies now listen on 47187 (Gemini) and 47188 (NVIDIA); B-hermes was rerun (`heldout/NOTES.md`).
+
 ### Practice results, config B (11 Dec 2026, Nemotron only; not held-out)
 
 | Task | Passed | Calls (errors) | List $ | Cache hit | Wall-clock |

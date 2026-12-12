@@ -19,9 +19,13 @@ test("per-day quota is passed back to Pi, not retried", () => {
   assert.equal(classify429("requests per day limit exceeded").retry, false);
 });
 
-test("retryDelay field is used; delay is clamped to 2-65 s; default 20 s", () => {
+test("retryDelay field is used; delay is clamped to 2-65 s; no hint: Retry-After, else 10-20-40-60 s", () => {
   assert.deepEqual(classify429('{"retryDelay": "7s"}'), { retry: true, delayMs: 8000 });
   assert.deepEqual(classify429('{"retryDelay": "0s"}'), { retry: true, delayMs: 2000 });
   assert.deepEqual(classify429('{"retryDelay": "300s"}'), { retry: true, delayMs: 65_000 });
-  assert.deepEqual(classify429("Resource exhausted"), { retry: true, delayMs: 20_000 });
+  // NVIDIA's real 429 body (held-out B, 11 Dec 2026) has no hint.
+  const nv = '{"status":429,"title":"Too Many Requests"}';
+  assert.deepEqual([0, 1, 2, 3, 9].map((a) => classify429(nv, a).delayMs), [10_000, 20_000, 40_000, 60_000, 60_000]);
+  assert.equal(classify429(nv, 0).retry, true);
+  assert.equal(classify429(nv, 0, "12").delayMs, 13_000);
 });

@@ -329,11 +329,13 @@ def money(v: float | None) -> str:
 def render_md(figs: dict[str, dict[str, Any]], rows: list[dict[str, Any]]) -> str:
     order = [c for c in ("A", "B", "Best") if c in figs] + [c for c in figs if c not in ("A", "B", "Best")]
     out = [
-        "Paid cost is $0 for every configuration (both models on free tiers). The $ columns are a",
-        "**list-price equivalent** from `plugin/prices.yaml`, per passed task.",
+        "**Actual spend is $0** for every configuration (both models on free tiers). The other $ columns are",
+        "**reference spend**: the same tokens at the published list prices in `plugin/prices.yaml` (input x input",
+        "price + cached input x cached price + output x output price). It is an estimate of what the run would",
+        "have cost, not money saved.",
         "",
-        "| Config | Passed | List $/passed task (total) | uncached in | cached in | output | Cache hit rate | Median latency/call | Wall-clock/task (median) | Switches (model / effort) | Delegations | Calls (errors) |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Config | Passed | Actual $ | Reference $ (all tasks) | Reference $/passed task | uncached in | cached in | output | Cache hit rate | Median latency/call | Wall-clock/task (median) | Switches (model / effort) | Delegations | Calls (errors) |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for c in order:
         f = figs[c]
@@ -342,12 +344,12 @@ def render_md(figs: dict[str, dict[str, Any]], rows: list[dict[str, Any]]) -> st
         lat = "n/a" if f["median_latency_ms_per_call"] is None else f"{f['median_latency_ms_per_call'] / 1000:.1f} s"
         wall = "n/a" if f["wall_clock_s_per_task_median"] is None else f"{f['wall_clock_s_per_task_median']:.0f} s"
         out.append(
-            f"| {c} | {f['passed']}/{f['tasks']} | {money(pp['total'])} | {money(pp['uncached_input'])} | "
+            f"| {c} | {f['passed']}/{f['tasks']} | $0 | {money(f['list_cost_usd_total']['total'])} | {money(pp['total'])} | {money(pp['uncached_input'])} | "
             f"{money(pp['cached_input'])} | {money(pp['output'])} | {hit} | {lat} | {wall} | "
             f"{f['switches_model']} / {f['switches_effort_only']} | {f['delegations']} | {f['calls']} ({f['error_calls']}) |"
         )
     out += ["", "Per task:", "",
-            "| Config | Task | Passed | Calls (L1+L2, errors) | List $ | Cache hit | Switches | Delegations | Notes |",
+            "| Config | Task | Passed | Calls (L1+L2, errors) | Reference $ | Cache hit | Switches | Delegations | Notes |",
             "|---|---|---|---|---|---|---|---|---|"]
     for r in sorted(rows, key=lambda r: (r["task"], order.index(r["config"]) if r["config"] in order else 9)):
         notes = []

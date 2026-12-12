@@ -1,0 +1,44 @@
+{
+    "schema_version": 1,
+    "id": "0d82e7b6-ea97-4483-b12c-2767dab78bcf",
+    "started_at": "2026-12-11T21:41:58.503267",
+    "updated_at": "2026-12-11T22:32:21.270417",
+    "finished_at": "2026-12-11T22:32:21.270417",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "pi__nvidia/nemotron-3.5-lightning-30b-a3b__swe-rebench/swe-rebench-leaderboard": {
+                "n_trials": 1,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "pyinfra-dev__pyinfra-1679_interf__CLbLsLH"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "AgentTimeoutError": [
+                        "pyinfra-dev__pyinfra-1679_interf__CLbLsLH"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 8241736,
+        "n_cache_tokens": 8044608,
+        "n_output_tokens": 57105,
+        "cost_usd": null
+    }
+}

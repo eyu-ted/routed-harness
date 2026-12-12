@@ -1,0 +1,16 @@
+{
+  "fail_to_pass": {
+    "tests/test_cleanup.py::test_cleanup_on_interrupt_during_git_clone": "NOT_FOUND"
+  },
+  "pass_to_pass": {
+    "tests/test_cleanup.py::test_no_cleanup_when_template_in_parent_folder": "NOT_FOUND",
+    "tests/test_cleanup.py::test_no_cleanup_when_folder_existed": "NOT_FOUND",
+    "tests/test_cleanup.py::test_do_not_cleanup": "NOT_FOUND",
+    "tests/test_cleanup.py::test_cleanup": "NOT_FOUND",
+    "tests/test_cleanup.py::test_cleanup_on_interrupt_during_copy_task": "NOT_FOUND",
+    "tests/test_cleanup.py::test_cleanup_on_interrupt_during_update_task": "NOT_FOUND"
+  },
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": false,
+  "resolved": false
+}

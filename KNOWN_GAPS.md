@@ -56,12 +56,36 @@ ids); finished after the held-out runs.
     early in practice.
 16. **Failed Gemini requests count against the daily quota** (seen on the AI Studio dashboard). They cost no tokens,
     but they reduce how many tasks fit in a day.
-17. **Image downloads are slow** (about 30 minutes per task on our connection). We download images first so that
-    wall-clock figures measure the agent, not the download.
+17. **The harness changed during the held-out runs** (the policy did not). One Gemini request in A-copier never
+    answered and the run sat idle about 63 minutes (the task still passed); we added time limits to the proxy, used
+    from A-fusesoc on. The first B run then lost all 5 tasks to NVIDIA: 429s, a 2 h 45 min hang, a DNS failure, with
+    no proxy in front of NVIDIA. We put the same proxy in front of NVIDIA (429s waited out, hangs cut off, network
+    errors retried) and reran B; Best ran with both. So A-copier, A-pyinfra and A-ytmusicapi ran without the time
+    limits and A never had network-error retries (it had no network errors). A-copier's wall-clock is inflated by the
+    wait. Evidence: `heldout/NOTES.md`, `heldout/jobs/_infra-B-*`.
+18. **Image downloads can be slow** (about 30 minutes per task during practice; the five held-out images took about
+    2 minutes each). We download images first, and wall-clock figures count only the agent's working time.
+
+## Provider errors
+
+20. **413 (request too big) is not handled.** We never saw one: both free tiers took Pi's full first request
+    (Gemini 42,614 tokens, Nemotron 38,005). If one came, Pi would end the session and the task would fail. pi-route
+    does not shorten requests (that would rewrite the context).
+21. **One key per provider, no key rotation.** The tutors' setup moves to a next key after a 429. We have one Google
+    key and one NVIDIA key, so a 429 is only waited out. Gemini counts limits per project anyway, so a second key in
+    the same project would not add quota.
+22. **NVIDIA's free endpoint throttled B to a timeout.** In the B rerun on copier, the proxy waited out 66 NVIDIA
+    429s and Pi saw 0 errors in 94 calls, but the waiting used up the 50-minute limit. Under this congestion, B's
+    wall-clock and pass rate measure NVIDIA's free endpoint as much as Nemotron.
+23. **The proxies share the task container.** They listened on 8787/8788 until 11 Dec 21:00 UTC, which are
+    hermes-webui's own ports: in B-hermes the verifier could not start the task's test server (rerun after moving
+    the proxies to 47187/47188; `heldout/NOTES.md`). In A-hermes the Gemini proxy held 8787, the app's default
+    server port, during the agent's run (the verifier was not affected). Any port can clash with some repo; we only
+    checked the five held-out tasks.
 
 ## Security
 
-18. **The API keys were exposed once.** In a practice run the agent ran `env`. Both keys went into three log files
+19. **The API keys were exposed once.** In a practice run the agent ran `env`. Both keys went into three log files
     (now redacted) and were sent to Google as conversation context. The agent's shell now has the keys unset, and
     every job is scanned. **Remaining gap:** the keys are still in the `pi` process's environment, so a determined
     agent could read `/proc/<pid>/environ`. The keys should be rotated after the challenge.
